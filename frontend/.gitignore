@@ -41,3 +41,38 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# --- Package-Manager zusätzliche Logs/Stores
+pnpm-debug.log*
+.pnpm-store/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# --- Lint/Build/Tooling-Caches
+.eslintcache
+.nyc_output/
+.turbo/
+.parcel-cache/
+
+# --- Testtools (falls ihr sie nutzt)
+# Cypress
+cypress/videos/
+cypress/screenshots/
+# Playwright
+playwright-report/
+test-results/
+.playwright/
+
+# --- Env/Secrets (Frontend sollte keine echten Secrets enthalten!)
+.env
+.env.*.local
+*.local.env
+# falls ihr eine .npmrc mit Token nutzt:
+.npmrc
+
+# --- Sonstiges
+coverage/           # (falls nicht bereits drin)
+*.swp
+*~                  # temporäre Editor-Dateien (Linux)
+
