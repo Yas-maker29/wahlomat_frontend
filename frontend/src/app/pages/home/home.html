@@ -1,0 +1,90 @@
+<body>
+<header class="header">
+  <div class="container">
+    <div class="logo">HTWahl-O-Mat</div>
+    <nav class="nav">
+      <a href="#warum">Warum?</a>
+      <a href="#aufbau">Aufbau</a>
+      <a href="#anforderungen">Anforderungen</a>
+      <a routerLink="/login">Login</a>
+      <button id="theme-toggle" class="theme-toggle" (click)="toggleTheme()" aria-label="Toggle theme">
+        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="hero" class="hero">
+    <div class="container">
+      <h1>Deine Stimme für die HTW Berlin</h1>
+      <p class="tagline">Finde heraus, welche Kandidat*innen am besten zu deinen hochschulpolitischen Ansichten passen.</p>
+      <a href="#" class="btn btn-primary">HTWahl-O-Mat starten</a>
+      <p class="info-text">Wahlbeteiligung 2025: 6,5% - Wir wollen das ändern!</p>
+    </div>
+  </section>
+
+  <section id="warum" class="section why-section">
+    <div class="container">
+      <h2>Warum ein Wahl-O-Mat?</h2>
+      <div class="content">
+        <p>Die studentische Wahlbeteiligung bei den Gremienwahlen an der HTW Berlin liegt seit Jahren im einstelligen Bereich. 2022 erreichte sie mit nur 2,2 % ihren Tiefpunkt. Bei einer derart geringen Beteiligung muss man von einer Dysfunktionalität der demokratischen Strukturen der HTW sprechen.</p>
+        <p>Grund dafür ist mitunter, dass Studierende die Kandidat*innen der Wahlen nicht kennen und nicht wissen, für welche Themen sie sich einsetzen. Wahlwerbung im klassischen Sinne gibt es kaum, die meisten haben nicht die Kapazitäten, sich ausführlich mit Hochschulpolitik zu beschäftigen.</p>
+        <p>Wahl-O-Maten haben sich bereits auf bundespolitischer Ebene als effektives Mittel erwiesen, um einen niedrigschwelligen Zugang zu politischer Teilhabe zu schaffen. Die Hoffnung ist, Studierende durch den HTWahl-O-Mat auf vertraute und einfache Weise an die Hochschulpolitik heranzuführen und langfristig die studentische Beteiligung zu steigern.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="aufbau" class="section structure-section">
+    <div class="container">
+      <h2>So funktioniert's</h2>
+      <div class="steps">
+        <div class="step">
+          <h3>1. Thesen beantworten</h3>
+          <p>Nimm Stellung zu 38 hochschulpolitischen Thesen mit "Zustimmung", "Ablehnung" oder "Neutral".</p>
+        </div>
+        <div class="step">
+          <h3>2. Gewichtung festlegen</h3>
+          <p>Wähle bis zu 8 Thesen aus, die dir besonders wichtig sind, um dein Ergebnis zu präzisieren.</p>
+        </div>
+        <div class="step">
+          <h3>3. Ergebnis erhalten</h3>
+          <p>Vergleiche deine Antworten mit den Positionen der Kandidat*innen und erhalte eine Wahlempfehlung.</p>
+        </div>
+      </div>
+      <a href="#" class="btn btn-secondary">Mehr erfahren</a>
+    </div>
+  </section>
+
+  <section id="anforderungen" class="section features-section">
+    <div class="container">
+      <h2>Anforderungen & Funktionen</h2>
+      <ul>
+        <li><strong>Ganzheitliche Wahlempfehlung:</strong> Top 5 Kandidat*innen pro Gremium, sortiert nach prozentualer Übereinstimmung.</li>
+        <li><strong>Gremien-Filter:</strong> Die Auswahl der wählbaren Kandidat*innen ist abhängig von deinem Fachbereich.</li>
+        <li><strong>Sprachoptionen:</strong> Verfügbar in Deutsch und Englisch.</li>
+        <li><strong>Barrierefreiheit:</strong> Kontrasteinstellungen und Screenreader-Verträglichkeit.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>&copy; 2025 HTWahl-O-Mat. Ein Projekt von Studierenden für Studierende der HTW Berlin.</p>
+  </div>
+</footer>
+</body>
