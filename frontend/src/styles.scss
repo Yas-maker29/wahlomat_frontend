@@ -1,1 +1,289 @@
-/* You can add global styles to this file, and also import other style files */
+/* ==========================================================================
+   Globale CSS-Variablen für Light Mode (Standard)
+   ========================================================================== */
+:root {
+  /* Farbpalette */
+  --color-primary: #76B900; /* Grün */
+  --color-secondary-blue: #0082D1;
+  --color-secondary-orange: #FF5F00;
+  --color-secondary-gray: #AFAFAF;
+
+  /* Neutrale Farben (Light Mode) */
+  --color-text: #333;
+  --color-text-light: #fff;
+  --color-background: #f8f8f8;
+  --color-white: #fff;
+  --color-dark: #222;
+
+  /* Formularfarben */
+  --color-input-bg: var(--color-white);
+  --color-input-border: #ddd;
+  --color-input-focus-border: var(--color-primary);
+
+  /* Typografie */
+  --font-family-primary: 'Roboto', sans-serif;
+}
+
+/* ==========================================================================
+   Dark Mode Variablen
+   ========================================================================== */
+body.dark-mode :root {
+  --color-text: #e0e0e0;
+  --color-text-light: #222;
+  --color-background: #1a1a1a;
+  --color-white: #2c2c2c;
+  --color-dark: #f0f0f0;
+  --color-input-bg: #3a3a3a;
+  --color-input-border: #555;
+  --color-input-focus-border: var(--color-primary);
+}
+
+/* ==========================================================================
+   Base Styles (gelten überall)
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-family-primary);
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-background);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   Header & Navigation (gelten überall)
+   ========================================================================== */
+.header {
+  background-color: var(--color-white);
+  border-bottom: 1px solid #eee;
+  padding: 15px 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+/* Light Mode Header Styling */
+body:not(.dark-mode) .header {
+  background-color: var(--color-primary);
+  border-bottom: none;
+}
+
+body:not(.dark-mode) .logo,
+body:not(.dark-mode) .nav a,
+body:not(.dark-mode) .theme-toggle {
+  color: var(--color-white);
+}
+
+body:not(.dark-mode) .nav a:hover {
+  color: #f0f0f0;
+}
+
+body:not(.dark-mode) .nav a::after {
+  background-color: var(--color-white);
+}
+
+.header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-transform: uppercase;
+}
+
+.nav a {
+  text-decoration: none;
+  color: var(--color-text);
+  margin-left: 25px;
+  font-weight: 400;
+  position: relative;
+  padding-bottom: 5px;
+  transition: color 0.3s;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav a:hover {
+  color: var(--color-primary);
+}
+
+.nav a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: var(--color-primary);
+  transition: width 0.3s ease-out;
+}
+
+.nav a:hover::after {
+  width: 100%;
+}
+
+/* ==========================================================================
+   Theme Toggle Button (gelten überall)
+   ========================================================================== */
+.theme-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  margin-left: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text);
+  transition: color 0.3s, transform 0.2s;
+  border-radius: 50%;
+}
+
+.theme-toggle:hover {
+  color: var(--color-primary);
+  background-color: rgba(118, 185, 0, 0.1);
+}
+
+.theme-toggle:active {
+  transform: scale(0.95);
+}
+
+.theme-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Icons je nach Theme anzeigen */
+body:not(.dark-mode) .sun-icon {
+  display: inline;
+}
+
+body:not(.dark-mode) .moon-icon {
+  display: none;
+}
+
+body.dark-mode .sun-icon {
+  display: none;
+}
+
+body.dark-mode .moon-icon {
+  display: inline;
+}
+
+/* ==========================================================================
+   Buttons (gelten überall)
+   ========================================================================== */
+.btn {
+  display: inline-block;
+  padding: 12px 30px;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 700;
+  transition: background-color 0.3s, box-shadow 0.3s, transform 0.1s;
+  text-align: center;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-text-light);
+}
+
+.btn-primary:hover {
+  background-color: #619e00;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.btn-secondary {
+  background-color: var(--color-secondary-blue);
+  color: var(--color-text-light);
+}
+
+.btn-secondary:hover {
+  background-color: #006bbd;
+}
+
+/* ==========================================================================
+   Forms (gelten überall)
+   ========================================================================== */
+.modern-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 30px;
+  background: rgba(118, 185, 0, 0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(118, 185, 0, 0.2);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  height: 550px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.modern-form label {
+  font-weight: 500;
+  margin-bottom: 8px;
+  color: #e0e0e0;
+}
+
+.modern-form input[type="text"],
+.modern-form input[type="email"],
+.modern-form input[type="password"] {
+  padding: 12px 15px;
+  border: 1px solid var(--color-input-border);
+  border-radius: 8px;
+  font-size: 1rem;
+  background-color: var(--color-input-bg);
+  color: var(--color-text);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.modern-form input:focus {
+  border-color: var(--color-input-focus-border);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(118, 185, 0, 0.2);
+}
+
+.form-footer {
+  text-align: center;
+  font-size: 0.9rem;
+  margin-top: 10px;
+}
+
+.form-footer a {
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
