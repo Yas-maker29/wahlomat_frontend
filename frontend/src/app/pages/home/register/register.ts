@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { ThemeToggle } from '../../services/theme-toggle';
+import { ThemeToggle } from '../../../services/theme-toggle';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
