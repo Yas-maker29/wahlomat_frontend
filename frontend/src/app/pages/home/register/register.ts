@@ -3,29 +3,25 @@ import { ThemeToggle } from '../../../services/theme-toggle';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
-
 import { NgForm } from '@angular/forms';
+
 @Component({
   selector: 'app-register',
   standalone: true,
-  templateUrl: './register.html',  // dein aktuelles HTML
-  styleUrls: ['./register.scss'],   // gleiche Styles wie Login
-  imports: [CommonModule, FormsModule ,RouterLink]
-
+  templateUrl: './register.html',
+  styleUrls: ['./register.scss'],
+  imports: [CommonModule, FormsModule, RouterLink]
 })
-
 export class Register {
-
-
-  name: string = '';
+  firstName: string = '';
+  lastName: string = '';
   email: string = '';
   password: string = '';
-  confirmPassword: string = '';
-  accessKey = '';          // für [(ngModel)]
-  accessGranted = false;   // zeigt Registrierung an, wenn korrekt
-  error = '';              // Fehlermeldung bei falschem Schlüssel
+  accessKey = '';
+  accessGranted = false;
+  error = '';
 
-  private validKey = 'HTW2025'; // der richtige Zugangsschlüssel
+  private validKey = 'HTW2025';
 
   constructor(private themeService: ThemeToggle) {}
 
@@ -43,12 +39,8 @@ export class Register {
   }
 
   submitRegister(form: NgForm) {
-    if (form.invalid) {
-      return; // Wenn Felder leer sind, Fehlermeldungen werden automatisch angezeigt
-    }
+    if (form.invalid) return;
 
-    // Hier kommt der Code für die Registrierung
-    console.log('Registrierung:', this.name, this.email, this.password);
+    console.log('Registrierung:', this.firstName, this.lastName, this.email, this.password);
   }
 }
-

@@ -45,16 +45,23 @@
     <div *ngIf="accessGranted" class="register-form-container">
       <h2>Registrieren</h2>
       <form #registerForm="ngForm" (ngSubmit)="submitRegister(registerForm)" class="modern-form">
+
         <div class="form-group">
-          <label for="name">Name</label>
-          <input type="text" id="name" name="name" [(ngModel)]="name" #nameRef="ngModel" required>
-          <p *ngIf="nameRef.invalid && nameRef.touched" class="error">Bitte Name eingeben</p>
+          <label for="firstName">Vorname</label>
+          <input type="text" id="firstName" name="firstName" [(ngModel)]="firstName" #firstNameRef="ngModel" required>
+          <p *ngIf="firstNameRef.invalid && firstNameRef.touched" class="error">Bitte Vorname eingeben</p>
         </div>
 
         <div class="form-group">
-          <label for="email">E-Mail Adresse</label>
+          <label for="lastName">Nachname</label>
+          <input type="text" id="lastName" name="lastName" [(ngModel)]="lastName" #lastNameRef="ngModel" required>
+          <p *ngIf="lastNameRef.invalid && lastNameRef.touched" class="error">Bitte Nachname eingeben</p>
+        </div>
+
+        <div class="form-group">
+          <label for="email">E-Mail</label>
           <input type="email" id="email" name="email" [(ngModel)]="email" #emailRef="ngModel" required>
-          <p *ngIf="emailRef.invalid && emailRef.touched" class="error">Bitte E-Mail eingeben</p>
+          <p *ngIf="emailRef.invalid && emailRef.touched" class="error">Bitte gültige E-Mail eingeben</p>
         </div>
 
         <div class="form-group">
@@ -63,16 +70,11 @@
           <p *ngIf="passwordRef.invalid && passwordRef.touched" class="error">Bitte Passwort eingeben</p>
         </div>
 
-        <div class="form-group">
-          <label for="confirm-password">Passwort bestätigen</label>
-          <input type="password" id="confirm-password" name="confirmPassword" [(ngModel)]="confirmPassword" #confirmRef="ngModel" required>
-          <p *ngIf="confirmRef.invalid && confirmRef.touched" class="error">Bitte Passwort bestätigen</p>
-        </div>
-
         <button type="submit" class="btn btn-primary">Registrieren</button>
       </form>
-
     </div>
+
+
 
     <!-- Vertical Strips wie Login-Seite -->
     <div class="strips-container">
