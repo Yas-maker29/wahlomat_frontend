@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
-import { ThemeToggle } from '../../../services/theme-toggle';
-import { FormsModule } from '@angular/forms';
+import { RouterLink, Router } from '@angular/router';
+import { FormsModule, NgForm } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
-import { NgForm } from '@angular/forms';
+import { ThemeToggle } from '../../../services/theme-toggle';
+import { AuthService } from '../../../services/auth.service';
 
 @Component({
   selector: 'app-register',
@@ -13,34 +13,54 @@ import { NgForm } from '@angular/forms';
   imports: [CommonModule, FormsModule, RouterLink]
 })
 export class Register {
-  firstName: string = '';
-  lastName: string = '';
-  email: string = '';
-  password: string = '';
+  firstName = '';
+  lastName = '';
+  email = '';
+  password = '';
   accessKey = '';
   accessGranted = false;
   error = '';
+  success = '';
+  submitting = false;
 
-  private validKey = 'HTW2025';
-
-  constructor(private themeService: ThemeToggle) {}
+  constructor(
+    private themeService: ThemeToggle,
+    private auth: AuthService,
+    private router: Router
+  ) {}
 
   toggleTheme(): void {
     this.themeService.toggleTheme();
   }
 
-  checkAccess() {
-    if (this.accessKey === this.validKey) {
-      this.accessGranted = true;
-      this.error = '';
-    } else {
-      this.error = 'Falscher Zugangsschlüssel!';
-    }
+  checkAccess(): void {
+    this.error = '';
+    this.auth.verifyAccess(this.accessKey).subscribe({
+      next: (res) => {
+        this.accessGranted = !!res?.ok;
+        if (!this.accessGranted) this.error = res?.meldung || 'Code ungültig';
+      },
+      error: () => {
+        this.error = 'Zugangsprüfung fehlgeschlagen';
+        this.accessGranted = false;
+      }
+    });
   }
 
-  submitRegister(form: NgForm) {
+  submitRegister(form: NgForm): void {
     if (form.invalid) return;
+    this.error = '';
+    this.success = '';
+    this.submitting = true;
 
-    console.log('Registrierung:', this.firstName, this.lastName, this.email, this.password);
+    this.auth.register(this.firstName, this.lastName, this.email, this.password).subscribe({
+      next: () => {
+        this.success = 'Registrierung erfolgreich';
+        setTimeout(() => this.router.navigate(['/login']), 500);
+      },
+      error: (err) => {
+        this.error = err?.error?.nachricht || err?.error || 'Registrierung fehlgeschlagen';
+      }
+    }).add(() => this.submitting = false);
   }
 }
