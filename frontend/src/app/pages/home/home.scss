@@ -1,181 +1,42 @@
-/* Hero Section */
-.hero {
-  background-color: var(--color-background);
-  padding: 100px 0;
-  text-align: center;
-  transition: background-color 0.3s;
-}
-
-.hero h1 {
-  font-size: 3rem;
-  color: var(--color-dark);
-  margin-bottom: 15px;
-  transition: color 0.3s;
-}
-
-.hero .tagline {
-  font-size: 1.25rem;
-  color: var(--color-text);
-  margin-bottom: 40px;
-  max-width: 700px;
-  margin-left: auto;
-  margin-right: auto;
-  transition: color 0.3s;
-}
-
-.hero .info-text {
-  margin-top: 30px;
-  font-size: 0.9rem;
-  color: var(--color-secondary-gray);
-  transition: color 0.3s;
-}
-
-/* General Section Styles */
-.section {
-  padding: 80px 0;
-}
-
-.section h2 {
-  font-size: 2rem;
-  text-align: center;
-  color: var(--color-dark);
-  margin-bottom: 50px;
-  position: relative;
-  transition: color 0.3s;
-}
-
-.section h2::after {
-  content: '';
-  display: block;
-  width: 60px;
-  height: 4px;
-  background-color: var(--color-primary);
-  margin: 10px auto 0;
-  border-radius: 2px;
-}
-
-/* Why Section */
-.why-section {
-  background-color: var(--color-white);
-  transition: background-color 0.3s;
-}
-
-.why-section .content {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 30px;
-  text-align: justify;
-}
-
-.why-section p {
-  margin-bottom: 15px;
-  transition: color 0.3s;
-}
-
-/* Structure Section (How it works) */
-.structure-section {
-  background-color: var(--color-background);
-  text-align: center;
-  transition: background-color 0.3s;
-}
-
-.structure-section .steps {
+.minimal-main {
   display: flex;
-  justify-content: space-between;
-  gap: 30px;
-  margin-bottom: 50px;
-}
-
-.structure-section .step {
-  flex: 1;
-  padding: 30px;
-  background-color: var(--color-white);
-  border-radius: 8px;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-  border-top: 5px solid var(--color-secondary-blue);
-  transition: background-color 0.3s, box-shadow 0.3s;
-}
-
-.structure-section .step h3 {
-  color: var(--color-secondary-blue);
-  margin-bottom: 15px;
-  font-size: 1.25rem;
-  transition: color 0.3s;
-}
-
-.structure-section .step:nth-child(2) {
-  border-top-color: var(--color-secondary-orange);
-}
-
-.structure-section .step:nth-child(3) {
-  border-top-color: var(--color-primary);
-}
-
-/* Features Section */
-.features-section {
-  background-color: var(--color-white);
-  transition: background-color 0.3s;
-}
-
-.features-section ul {
-  list-style: none;
-  padding: 0;
-  max-width: 800px;
-  margin: 0 auto;
-}
-
-.features-section li {
-  background-color: var(--color-background);
-  padding: 20px;
-  margin-bottom: 10px;
-  border-left: 5px solid var(--color-primary);
-  border-radius: 4px;
-  font-size: 1.1rem;
-  transition: background-color 0.3s, border-color 0.3s;
-}
-
-.features-section li strong {
-  color: var(--color-dark);
-  transition: color 0.3s;
-}
-
-/* Footer */
-.footer {
-  background-color: var(--color-dark);
-  color: var(--color-secondary-gray);
-  padding: 30px 0;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
   text-align: center;
-  font-size: 0.9rem;
+  background-color: black; /* White background */
+  color: white; /* Black text */
+}
+
+.minimal-main .container {
+  padding: 40px;
+  border: 1px solid white; /* Simple black border */
+}
+
+.minimal-main h1 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  color: white;
+}
+
+.minimal-main p {
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+  color: white;
+}
+
+/* Override global button styles for a simple black and white look */
+.minimal-main .btn-primary {
+  background-color: white;
+  color: black;
+  border: 1px solid white;
+  padding: 10px 25px;
+  text-transform: uppercase;
+  font-weight: bold;
   transition: background-color 0.3s, color 0.3s;
 }
 
-/* Responsiveness */
-@media (max-width: 768px) {
-  .header .container {
-    flex-direction: column;
-  }
-
-  .nav {
-    margin-top: 15px;
-  }
-
-  .nav a {
-    margin: 0 10px;
-  }
-
-  .hero {
-    padding: 60px 0;
-  }
-
-  .hero h1 {
-    font-size: 2.5rem;
-  }
-
-  .section {
-    padding: 60px 0;
-  }
-
-  .structure-section .steps {
-    flex-direction: column;
-  }
+.minimal-main .btn-primary:hover {
+  background-color: black;
+  color: white;
 }
