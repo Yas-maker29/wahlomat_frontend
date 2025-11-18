@@ -1,3 +1,4 @@
+// Diese Datei ist die Logik-Datei (TypeScript) fuer die Registrierungsseite.
 // Sie verwaltet die Benutzereingaben, die Ueberpruefung des Zugangscodes und die Registrierung beim Backend.
 
 // Importiert 'Component' von Angular.
@@ -11,22 +12,23 @@ import { CommonModule } from '@angular/common';
 import { ThemeToggle } from '../../../services/theme-toggle';
 // Importiert den 'AuthService', der die Verbindung zum Backend herstellt. DIES IST DIE WICHTIGSTE VERKNUEPFUNG ZUM BACKEND.
 import { AuthService } from '../../../services/auth.service';
+
 // @Component definiert die Metadaten der Komponente
 @Component({
-// Der HTML-Tag, mit dem diese Komponente in anderen Dateien verwendet wird
+  // Der HTML-Tag, mit dem diese Komponente in anderen Dateien verwendet wird
   selector: 'app-register',
-// Standalone-Komponente
+  // Standalone-Komponente
   standalone: true,
-// Verknuepfung zur HTML-Datei
+  // Verknuepfung zur HTML-Datei
   templateUrl: './register.html',
   // Verknuepfung zur SCSS-Datei
   styleUrls: ['./register.scss'],
-// Importiert die benoetigten Module
+  // Importiert die benoetigten Module
   imports: [CommonModule, FormsModule, RouterLink]
 })
 // Definition der Komponenten-Klasse.
 export class Register {
-// Variablen für die Formularfelder
+  // Variablen für die Formularfelder
   firstName = '';
   lastName = '';
   email = '';
@@ -34,78 +36,65 @@ export class Register {
   accessKey = '';
   // Flag, das anzeigt, ob der Zugangscode erfolgreich ueberprueft wurde.
   accessGranted = false;
-// Variablen fuer Fehler, Erfolgsmeldungen und den Submitting-Status.
-  accessError = '';    // nur für Zugangsschlüssel
-  registerError = '';  // nur für Registrierungsformular
+  // Variablen fuer Fehler, Erfolgsmeldungen und den Submitting-Status.
+  error = '';
   success = '';
   submitting = false;
+
   // Der Konstruktor: Injektion der Services 'ThemeToggle', 'AuthService' und 'Router'
   constructor(
     private themeService: ThemeToggle,
     private auth: AuthService,
     private router: Router
   ) {}
-// Methode zum Umschalten des Themes
+
+  // Methode zum Umschalten des Themes
   toggleTheme(): void {
     this.themeService.toggleTheme();
   }
+
   // Methode zur Ueberpruefung des Zugangscodes
   checkAccess(): void {
-    this.accessError = ''; // reset
-// BACKEND-ANBINDUNG: Ruft die 'verifyAccess'-Methode des 'AuthService' auf
+    this.error = '';
+    // BACKEND-ANBINDUNG: Ruft die 'verifyAccess'-Methode des 'AuthService' auf
     // Diese Methode sendet den 'accessKey' an den Backend-Endpunkt "/einmalpasswort/pruefen".
     this.auth.verifyAccess(this.accessKey).subscribe({
-// Bei Erfolg wird geprueft, ob die Antwort des Backends 'ok' ist.
+      // Bei Erfolg wird geprueft, ob die Antwort des Backends 'ok' ist.
       // Wenn ja, wird 'accessGranted' auf true gesetzt, was wahrscheinlich das Registrierungsformular freischaltet
       next: (res) => {
         this.accessGranted = !!res?.ok;
-        if (!this.accessGranted) this.accessError = res?.meldung || 'Code ungültig';
+        if (!this.accessGranted) this.error = res?.meldung || 'Code ungültig';
       },
-// Bei einem Fehler wird eine Fehlermeldung gesetzt.
+      // Bei einem Fehler wird eine Fehlermeldung gesetzt.
       error: () => {
-        this.accessError = 'Zugangsprüfung fehlgeschlagen';
+        this.error = 'Zugangsprüfung fehlgeschlagen';
         this.accessGranted = false;
       }
     });
   }
+
   // Methode fuer die eigentliche Registrierung
   submitRegister(form: NgForm): void {
-// Prueft, ob das Formular gueltig ist (z.B. alle Pflichtfelder ausgefuellt).
+    // Prueft, ob das Formular gueltig ist (z.B. alle Pflichtfelder ausgefuellt).
     if (form.invalid) return;
-// Setzt Statusvariablen
-    this.registerError = '';
+    // Setzt Statusvariablen
+    this.error = '';
     this.success = '';
     this.submitting = true;
-// BACKEND-ANBINDUNG: Ruft die 'register'-Methode des 'AuthService' auf
+
+    // BACKEND-ANBINDUNG: Ruft die 'register'-Methode des 'AuthService' auf
     // Diese Methode sendet die Benutzerdaten an den Backend-Endpunkt "/registrieren".
     this.auth.register(this.firstName, this.lastName, this.email, this.password).subscribe({
-
-      next: (res: any) => {
-        // Prüfe ob das Backend-Objekt eine Nachricht hat
-        if (res?.nachricht) {
-          // Bei erfolgreicher Registrierung wird eine Erfolgsmeldung gesetzt und nach 0.5 Sekunden zum Login weitergeleitet
-          this.success = res.nachricht; // grüne Erfolgsmeldung
-        } else if (typeof res === 'string') {
-          this.success = res; // Fallback falls String
-        } else {
-          this.success = 'Registrierung erfolgreich ✔';
-        }
-
-        // Optional: nach kurzer Zeit weiterleiten
+      // Bei erfolgreicher Registrierung wird eine Erfolgsmeldung gesetzt und nach 0.5 Sekunden zum Login weitergeleitet
+      next: () => {
+        this.success = 'Registrierung erfolgreich';
         setTimeout(() => this.router.navigate(['/login']), 500);
       },
       // Bei einem Fehler (z.B. E-Mail bereits registriert) wird die Fehlermeldung vom Backend uebernommen und angezeigt
       error: (err) => {
-        if (err?.error?.nachricht) {
-          this.registerError = err.error.nachricht;
-        } else if (typeof err?.error === 'string') {
-          this.registerError = err.error;
-        } else {
-          this.registerError = 'Registrierung fehlgeschlagen';
-        }
+        this.error = err?.error?.nachricht || err?.error || 'Registrierung fehlgeschlagen';
       }
       // Setzt das 'submitting'-Flag zurueck
     }).add(() => this.submitting = false);
   }
 }
-
