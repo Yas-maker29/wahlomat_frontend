@@ -17,6 +17,16 @@ export const routes: Routes = [
       import('./pages/home/register/register').then(m => m.Register)
   },
   {
+    path: 'admin',
+    loadComponent: () =>
+      import('./pages/admin/admin').then(m => m.AdminComponent)
+  },
+  {
+    path: 'admin/aussagen',
+    loadComponent: () =>
+      import('./pages/admin/admin-aussagen/admin-aussagen').then(m => m.AdminAussagenComponent)
+  },
+  {
     path: '**',
     redirectTo: ''
   }

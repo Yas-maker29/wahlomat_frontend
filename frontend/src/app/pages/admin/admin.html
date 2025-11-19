@@ -1,0 +1,22 @@
+<div class="admin-page">
+  <div class="admin-card">
+    <div class="admin-container">
+      <div class="admin-header">
+        <h1>Admin - Profil</h1>
+      </div>
+
+      <div class="admin-content">
+        <p class="admin-info">
+          <strong>Email:</strong> {{ adminEmail }}
+        </p>
+        <p class="admin-greeting">
+          Hallo Admin {{ adminName }}!
+        </p>
+
+        <button class="btn-primary" (click)="goToAussagen()">
+          Aussagen verwalten
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
