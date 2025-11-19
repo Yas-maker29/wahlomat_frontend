@@ -37,7 +37,8 @@ export class Register {
   // Flag, das anzeigt, ob der Zugangscode erfolgreich ueberprueft wurde.
   accessGranted = false;
   // Variablen fuer Fehler, Erfolgsmeldungen und den Submitting-Status.
-  error = '';
+  accessError = '';    // nur für Zugangsschlüssel
+  registerError = '';  // nur für Registrierungsformular
   success = '';
   submitting = false;
 
@@ -55,7 +56,7 @@ export class Register {
 
   // Methode zur Ueberpruefung des Zugangscodes
   checkAccess(): void {
-    this.error = '';
+    this.accessError = ''; // reset
     // BACKEND-ANBINDUNG: Ruft die 'verifyAccess'-Methode des 'AuthService' auf
     // Diese Methode sendet den 'accessKey' an den Backend-Endpunkt "/einmalpasswort/pruefen".
     this.auth.verifyAccess(this.accessKey).subscribe({
@@ -63,11 +64,11 @@ export class Register {
       // Wenn ja, wird 'accessGranted' auf true gesetzt, was wahrscheinlich das Registrierungsformular freischaltet
       next: (res) => {
         this.accessGranted = !!res?.ok;
-        if (!this.accessGranted) this.error = res?.meldung || 'Code ungültig';
+        if (!this.accessGranted) this.accessError = res?.meldung || 'Code ungültig';
       },
       // Bei einem Fehler wird eine Fehlermeldung gesetzt.
       error: () => {
-        this.error = 'Zugangsprüfung fehlgeschlagen';
+        this.accessError = 'Zugangsprüfung fehlgeschlagen';
         this.accessGranted = false;
       }
     });
@@ -78,7 +79,7 @@ export class Register {
     // Prueft, ob das Formular gueltig ist (z.B. alle Pflichtfelder ausgefuellt).
     if (form.invalid) return;
     // Setzt Statusvariablen
-    this.error = '';
+    this.registerError = '';
     this.success = '';
     this.submitting = true;
 
@@ -88,11 +89,11 @@ export class Register {
       // Bei erfolgreicher Registrierung wird eine Erfolgsmeldung gesetzt und nach 0.5 Sekunden zum Login weitergeleitet
       next: () => {
         this.success = 'Registrierung erfolgreich';
-        setTimeout(() => this.router.navigate(['/login']), 500);
+        setTimeout(() => this.router.navigate(['/login']), 1500);
       },
       // Bei einem Fehler (z.B. E-Mail bereits registriert) wird die Fehlermeldung vom Backend uebernommen und angezeigt
       error: (err) => {
-        this.error = err?.error?.nachricht || err?.error || 'Registrierung fehlgeschlagen';
+        this.registerError = err?.error?.nachricht || err?.error || 'Registrierung fehlgeschlagen';
       }
       // Setzt das 'submitting'-Flag zurueck
     }).add(() => this.submitting = false);
