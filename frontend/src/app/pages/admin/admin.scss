@@ -3,6 +3,7 @@
    ========================================================================== */
 
 .admin-page {
+  // Stellt sicher, dass die Seite den gesamten Bildschirm fuellt
   min-height: 100vh;
   min-width: 100vw;
   display: flex;
@@ -14,7 +15,7 @@
   overflow: hidden;
 }
 
-/* Unscharfer Hintergrund */
+// Unscharfer Hintergrund
 .admin-page::before {
   content: '';
   position: absolute;
@@ -22,12 +23,14 @@
   left: 0;
   width: 100%;
   height: 100%;
+  // Hintergrundbild mit festem Scroll-Verhalten
   background: url('../../../../public/img/background.png') center/cover fixed;
   filter: blur(5px);
   z-index: -1;
 }
 
 .admin-card {
+  // Halbtransparenter Hintergrund fuer den Glas-Effekt
   background: rgba(44, 44, 44, 0.5);
   backdrop-filter: blur(15px);
   -webkit-backdrop-filter: blur(15px);
@@ -37,7 +40,7 @@
   padding: 40px;
   width: 100%;
   max-width: 600px;
-  color: #f0f0f0;
+  color: #f0f0f0; // Standard-Textfarbe hell
   position: relative;
   z-index: 1;
 }
@@ -50,7 +53,7 @@
 }
 
 .admin-header h1 {
-  color: #fff;
+  color: #fff; // Helle Ueberschrift fuer helles Design
   margin-bottom: 30px;
   font-size: 2em;
   border-bottom: 2px solid rgba(255, 255, 255, 0.2);
@@ -65,16 +68,16 @@
 .admin-info, .admin-greeting {
   margin-bottom: 15px;
   font-size: 1.1em;
-  color: #e0e0e0;
+  color: #e0e0e0; // Helle Textfarbe
 }
 
 .admin-greeting {
   font-weight: bold;
-  color: #56b6f6;
+  color: #56b6f6; // Hellblaue Akzentfarbe
 }
 
 .btn-primary {
-  background-color: var(--color-primary);
+  background-color: var(--color-primary); // Nutzt CSS-Variable für einheitliche Farben
   color: var(--color-text-light);
   border: none;
   padding: 10px 20px;
@@ -86,42 +89,44 @@
 }
 
 .btn-primary:hover {
-  background-color: #619e00; // Dunkleres Grün
+  background-color: #619e00; // Dunkleres Gruen bei Hover
 }
 
 /* Dark Mode */
 body.dark-mode .admin-page {
-  background: #1a1a1a;
+  background: #1a1a1a; // Dunkler Hintergrund im Dark Mode
 }
 
 body.dark-mode .admin-page::before {
   background: url('../../../../public/img/background.png') center/cover fixed;
+  // Dunklerer Filter im Dark Mode
   filter: blur(5px) brightness(0.8);
 }
 
 body.dark-mode .admin-card {
+  // Dunklere Karte mit leicht transparenter Faerbung
   background: rgba(44, 44, 44, 0.7);
   border: 1px solid rgba(68, 68, 68, 0.7);
   box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
 }
 
 body.dark-mode .admin-header h1 {
-  color: #fff;
+  color: #fff; // Weisse Ueberschrift bleibt erhalten
 }
 
 body.dark-mode .admin-info, body.dark-mode .admin-greeting {
-  color: #e0e0e0;
+  color: #e0e0e0; // Helles Grau fuer Text im Dark Mode
 }
 
 body.dark-mode .admin-greeting {
-  color: #0082D1;
+  color: #0082D1; // Dunkleres Blau im Dark Mode
 }
 
 body.dark-mode .btn-primary {
-  background-color: var(--color-primary);
+  background-color: var(--color-primary); // Nutzt CSS-Variable
   color: var(--color-text-light);
 }
 
 body.dark-mode .btn-primary:hover {
-  background-color: #619e00;
+  background-color: #619e00; // Dunkleres Grün bleibt erhalten
 }

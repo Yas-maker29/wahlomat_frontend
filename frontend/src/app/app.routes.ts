@@ -19,12 +19,12 @@ export const routes: Routes = [
   {
     path: 'admin',
     loadComponent: () =>
-      import('./pages/admin/admin').then(m => m.AdminComponent)
+      import('./pages/admin/admin').then(m => m.Admin)
   },
   {
     path: 'admin/aussagen',
     loadComponent: () =>
-      import('./pages/admin/admin-aussagen/admin-aussagen').then(m => m.AdminAussagenComponent)
+      import('./pages/admin/admin-aussagen/admin-aussagen').then(m => m.AdminAussagen)
   },
   {
     path: '**',
