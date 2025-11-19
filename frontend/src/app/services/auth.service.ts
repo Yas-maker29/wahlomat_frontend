@@ -8,6 +8,15 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 // Importiert 'Observable' aus der RxJS-Bibliothek. Alle asynchronen Operationen (wie HTTP-Anfragen ) geben ein Observable zurueck, das man "abonnieren" muss, um die Antwort zu erhalten
 import { Observable } from 'rxjs';
 
+
+export interface LoginAntwort {
+  ok: boolean;
+  rolle: 'ADMIN' | 'KANDIDAT' | null;
+  nachricht: string;
+  benutzerId: string | null;
+}
+
+
 // '@Injectable' markiert die Klasse als Service. 'providedIn: 'root'' bedeutet, dass dieser Service in der gesamten Anwendung (global) verfuegbar ist.
 @Injectable({ providedIn: 'root' })
 // Definition der Service-Klasse
@@ -18,6 +27,12 @@ export class AuthService {
 
   // Der Konstruktor: Hier wird der 'HttpClient' injiziert. Das bedeutet, Angular stellt uns automatisch eine fertige Instanz des Clients zur Verfuegung, um HTTP-Anfragen zu senden.
   constructor(private http: HttpClient ) {}
+
+
+  login(email: string, passwort: string): Observable<LoginAntwort> {
+    return this.http.post<LoginAntwort>(`${this.apiUrl}/login`, { email, passwort });
+  }
+
 
   // Methode zur Ueberpruefung eines Einmalpassworts (Access Code)
   // Sie nimmt den 'code' als String und gibt ein 'Observable' zurueck, das die Antwort des Backends enthaelt.
@@ -45,31 +60,29 @@ export class AuthService {
     // Das Backend (LoginController.java oder ein aehnlicher Service) verarbeitet diese Anfrage.
     return this.http.post(`${this.apiUrl}/registrieren`, null, { params } );
   }
-
-  // Methode fuer den Login eines bestehenden Benutzers
-  // Sie nimmt die 'email' und das 'passwort' entgegen.
-  login(email: string, passwort: string): Observable<any> {
-    // Fuehrt eine HTTP POST-Anfrage an das Backend durch
-    // URL: ${this.apiUrl}/login -> http://localhost:8080/api/login
-    // Die Anmeldedaten werden im Body der Anfrage als JSON gesendet: { "email": "...", "passwort": "..." }.
-    // Das Backend (LoginController.java ) prueft die Daten und gibt bei Erfolg einen Token zurueck.
-    return this.http.post(`${this.apiUrl}/login`, { email, passwort } );
+  saveLoginInfo(email: string, rolle: string, benutzerId: string | null): void {
+    localStorage.setItem('auth_email', email);
+    localStorage.setItem('auth_rolle', rolle);
+    if (benutzerId) {
+      localStorage.setItem('auth_id', benutzerId);
+    }
   }
 
-  // Speichert den vom Backend erhaltenen Authentifizierungs-Token im lokalen Speicher des Browsers (localStorage)
-  // Dies ist wichtig, um den Benutzer über verschiedene Seiten hinweg als eingeloggt zu erkennen.
-  saveToken(token: string): void {
-    localStorage.setItem('auth_token', token);
+  getEmail(): string | null {
+    return localStorage.getItem('auth_email');
   }
 
-  // Ruft den gespeicherten Token aus dem lokalen Speicher ab
-  // Dieser Token wird oft in nachfolgenden Anfragen an das Backend gesendet, um zu beweisen, dass der Benutzer eingeloggt ist (Authentifizierung).
-  getToken(): string | null {
-    return localStorage.getItem('auth_token');
+  getRolle(): string | null {
+    return localStorage.getItem('auth_rolle');
   }
 
-  // Entfernt den Token aus dem lokalen Speicher, was effektiv den Benutzer ausloggt.
-  clearToken(): void {
-    localStorage.removeItem('auth_token');
+  getId(): string | null {
+    return localStorage.getItem('auth_id');
+  }
+
+  clearLoginInfo(): void {
+    localStorage.removeItem('auth_email');
+    localStorage.removeItem('auth_rolle');
+    localStorage.removeItem('auth_id');
   }
 }
