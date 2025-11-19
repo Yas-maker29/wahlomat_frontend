@@ -4,7 +4,7 @@ import { ThemeToggle } from '../../../services/theme-toggle';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../../services/auth.service';
-
+//login komponente: -hält die felder email/password, -sendet beim Submit die Daten an AuthService.login() -sendet fehler bei misserfolg
 @Component({
   selector: 'app-login',
   standalone: true,
@@ -13,20 +13,21 @@ import { AuthService } from '../../../services/auth.service';
   imports: [RouterLink, CommonModule, FormsModule]
 })
 export class Login {
-  email = '';
-  password = '';
-  error = '';
+  email = '';// wird in login html via ngModel gebunden
+  password = '';//dto
+  error = '';//platz für fehlermeldung
   submitting = false;
 
   constructor(private themeService: ThemeToggle, private auth: AuthService) {}
-
+//schaltet dark light mode um (css klasse auf <body>)
   toggleTheme(): void {
     this.themeService.toggleTheme();
   }
-
+//wird via ngSubmit aus template aufgerufen
   onSubmit(): void {
     this.error = '';
     this.submitting = true;
+    //aufruf ans backend (POST/api/login)
     this.auth.login(this.email, this.password).subscribe({
       next: () => {},
       error: (e) => this.error = e?.error || 'Login fehlgeschlagen'

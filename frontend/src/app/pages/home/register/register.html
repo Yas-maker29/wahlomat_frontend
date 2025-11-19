@@ -1,3 +1,7 @@
+<!-- Diese Datei beinhaltet den HTML-Code fuer die Registrierungsseite. -->
+<!-- Sie enthaelt zwei Hauptformulare: eines zur Ueberpruefung des Zugangsschluessels und eines fuer die eigentliche Registrierung. -->
+
+<!-- Header und Navigation sind identisch zur Login-Seite -->
 <body class="auth-page">
 <header class="header">
   <div class="container">
@@ -30,46 +34,66 @@
   <div class="auth-content">
 
     <!-- Zugangsschlüssel-Form -->
+    <!-- Formular zur Eingabe des Zugangsschluessels (Einmalpasswort) -->
     <div class="register-form-container">
       <h2>Zugangsschlüssel eingeben</h2>
       <form class="modern-form">
         <div class="form-group">
+          <!-- Eingabefeld fuer den Schluessel. '[(ngModel)]="accessKey"' bindet den Wert an die Variable 'accessKey' in register.ts -->
           <input type="password" placeholder="Zugangsschlüssel" [(ngModel)]="accessKey" name="accessKey" required>
         </div>
+        <!-- Button zur Bestaetigung. '(click)="checkAccess()"' ruft die Methode in register.ts auf, die den Schluessel an das Backend sendet. -->
         <button type="button" class="btn btn-primary" (click)="checkAccess()">Bestätigen</button>
-        <p *ngIf="error" class="error">{{ error }}</p>
+        <!-- Fehlermeldung. '*ngIf="error"' zeigt den Absatz nur an, wenn die Variable 'error' in register.ts einen Wert hat. -->
+        <p *ngIf="accessError" class="error">{{ accessError }}</p>
       </form>
     </div>
 
     <!-- Registrierung erscheint nur, wenn Zugang korrekt -->
+    <!-- Formular fuer die eigentliche Registrierung. -->
+    <!-- '*ngIf="accessGranted"' zeigt diesen Container nur an, wenn die Variable 'accessGranted' (nach erfolgreicher Schluesselpruefung) true ist. -->
     <div *ngIf="accessGranted" class="register-form-container">
       <h2>Registrieren</h2>
+      <!-- Das Registrierungsformular. -->
+      <!-- '#registerForm="ngForm"' erstellt eine lokale Variable, die das Formular-Objekt repraesentiert. -->
+      <!-- '(ngSubmit)="submitRegister(registerForm)"' ruft die Methode 'submitRegister' in register.ts auf, wenn das Formular abgeschickt wird. -->
       <form #registerForm="ngForm" (ngSubmit)="submitRegister(registerForm)" class="modern-form">
-
+        <!-- Eingabefeld fuer den Vornamen -->
+        <!-- '[(ngModel)]="firstName"' bindet den Wert. -->
+        <!-- '#firstNameRef="ngModel"' erstellt eine Referenz auf das Input-Feld, um dessen Status zu pruefen. -->
+        <!-- '*ngIf="firstNameRef.invalid && firstNameRef.touched"' zeigt eine Fehlermeldung, wenn das Feld ungueltig und beruehrt wurde. -->
         <div class="form-group">
-          <label for="firstName">Vorname</label>
           <input type="text" id="firstName" name="firstName" [(ngModel)]="firstName" #firstNameRef="ngModel" required>
+          <label for="firstName">Vorname</label>
           <p *ngIf="firstNameRef.invalid && firstNameRef.touched" class="error">Bitte Vorname eingeben</p>
         </div>
-
+        <!-- Eingabefeld fuer den Nachnamen (gleiche Logik wie Vorname) -->
         <div class="form-group">
-          <label for="lastName">Nachname</label>
           <input type="text" id="lastName" name="lastName" [(ngModel)]="lastName" #lastNameRef="ngModel" required>
+          <label for="lastName">Nachname</label>
           <p *ngIf="lastNameRef.invalid && lastNameRef.touched" class="error">Bitte Nachname eingeben</p>
         </div>
 
+        <!-- Eingabefeld für die E-Mail (gleiche Logik) -->
         <div class="form-group">
-          <label for="email">E-Mail</label>
           <input type="email" id="email" name="email" [(ngModel)]="email" #emailRef="ngModel" required>
+          <label for="email">E-Mail</label>
           <p *ngIf="emailRef.invalid && emailRef.touched" class="error">Bitte gültige E-Mail eingeben</p>
         </div>
 
+        <!-- Eingabefeld für das Passwort (gleiche Logik) -->
         <div class="form-group">
-          <label for="password">Passwort</label>
           <input type="password" id="password" name="password" [(ngModel)]="password" #passwordRef="ngModel" required>
+          <label for="password">Passwort</label>
           <p *ngIf="passwordRef.invalid && passwordRef.touched" class="error">Bitte Passwort eingeben</p>
         </div>
 
+        <!-- Allgemeine Fehlermeldung vom Server -->
+        <p *ngIf="registerError" class="error">{{ registerError }}</p>
+
+        <!-- Erfolgsmeldung -->
+        <p *ngIf="success" class="success">{{ success }}</p>
+        <!-- Der Submit-Button für die Registrierung -->
         <button type="submit" class="btn btn-primary">Registrieren</button>
       </form>
     </div>
