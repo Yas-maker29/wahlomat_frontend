@@ -1,0 +1,239 @@
+/* ==========================================================================
+   Profil-Seite an Login/Design anpassen
+   ========================================================================== */
+
+.auth-page {
+  background-color: var(--color-background);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background-color 0.3s;
+}
+
+.auth-main {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 50px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Gleiche Hintergrund-Glas-Effekt wie Login */
+.auth-main::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('../../../../public/img/background.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  filter: blur(5px);
+  opacity: 1;
+  z-index: 0;
+  transform: scale(1.05);
+}
+
+.auth-content.profile-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: 1000px;
+  padding: 20px;
+}
+
+/* Gleiche Form wie Login */
+.profile-container {
+  width: 100%;
+  max-width: 1000px; // wie Login-Form
+  padding: 50px;
+  display: flex;
+  flex-direction: column;
+  background: rgba(44, 44, 44, 0.5);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(68, 68, 68, 0.5);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+  border-radius: 15px;
+}
+
+.profile-body {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+.profile-image-section {
+  flex-shrink: 0;
+}
+.profile-image-box {
+  width: 250px;   // vorher 180px
+  height: 250px;  // gleich groß, bleibt quadratisch
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: white;
+}
+
+
+.profile-info-section {
+  flex-grow: 1;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  color: #f0f0f0;
+  font-size: 0.9rem;
+  margin-bottom: 5px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #555;
+  border-radius: 5px;
+  background-color: #3a3a3a;
+  color: #e0e0e0;
+  font-size: 1rem;
+}
+
+.info-section {
+  margin-top: 20px;
+}
+
+.info-section h3 {
+  color: #f0f0f0;
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #555;
+  padding-bottom: 5px;
+}
+
+.info-section input {
+  width: 100%;
+  padding: 60px;
+  border: 1px solid #555;
+  border-radius: 5px;
+  background-color: #3a3a3a;
+  color: #e0e0e0;
+  font-size: 1rem;
+  resize: vertical;
+}
+
+.profile-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.btn-secondary {
+  background-color: #555;
+  color: #fff;
+}
+
+.btn-secondary:hover {
+  background-color: #777;
+}
+
+/* Dark Mode */
+body.dark-mode .auth-page {
+  background-color: #1a1a1a;
+}
+
+body.dark-mode .auth-main::before {
+  opacity: 0.8;
+}
+
+body.dark-mode .profile-container {
+  background: rgba(44, 44, 44, 0.7);
+  border: 1px solid rgba(68, 68, 68, 0.7);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode .form-group input {
+  background-color: #3a3a3a;
+  border-color: #555;
+  color: #e0e0e0;
+}
+
+body.dark-mode .info-section h3 {
+  color: #fff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .profile-body {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .profile-container {
+    width: 100%;
+    max-width: 900px;   // Größer machen
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    background: rgba(44, 44, 44, 0.5);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(68, 68, 68, 0.5);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    border-radius: 15px;
+  }
+
+
+  .profile-actions {
+    justify-content: center;
+  }
+
+
+  .profile-actions .btn {
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s ease;
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  .profile-actions .btn:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+  }
+
+  /* Für Dark Mode */
+  body.dark-mode .profile-actions .btn {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+
+  body.dark-mode .profile-actions .btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+
+}
