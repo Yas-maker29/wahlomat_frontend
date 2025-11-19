@@ -1,18 +1,26 @@
+<!-- Hauptcontainer für die Admin-Seite -->
 <div class="admin-page">
+  <!-- Karten-aehnliches Element fuer das Admin-Layout -->
   <div class="admin-card">
+    <!-- Innerer Container fuer das Admin-Profil -->
     <div class="admin-container">
+      <!-- Kopfzeile mit der Ueberschrift -->
       <div class="admin-header">
         <h1>Admin - Profil</h1>
       </div>
 
+      <!-- Hauptinhalt mit Admin-Informationen und Aktionen -->
       <div class="admin-content">
+        <!-- Anzeige der Admin-E-Mail -->
         <p class="admin-info">
           <strong>Email:</strong> {{ adminEmail }}
         </p>
+        <!-- Begruessungstext mit dynamischem Namen -->
         <p class="admin-greeting">
           Hallo Admin {{ adminName }}!
         </p>
 
+        <!-- Button zum Navigieren zu Aussagen -->
         <button class="btn-primary" (click)="goToAussagen()">
           Aussagen verwalten
         </button>
