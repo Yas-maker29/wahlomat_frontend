@@ -123,6 +123,16 @@
 .column-2 .strip-content {
   animation: scroll-down 30s linear infinite;
 }
+.success {
+  color: #4BB543; /* kräftiges Grün */
+  font-weight: 600;
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px; /* Abstand zwischen Haken und Text */
+  font-size: 1rem;
+}
+
 
 @keyframes scroll-up {
   0% { transform: translateY(0); }
@@ -247,5 +257,4 @@ body.dark-mode .strip-item {
   font-weight: bold;
   margin-left: 5px;
 }
-
 

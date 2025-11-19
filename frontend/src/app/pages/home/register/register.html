@@ -45,7 +45,7 @@
         <!-- Button zur Bestaetigung. '(click)="checkAccess()"' ruft die Methode in register.ts auf, die den Schluessel an das Backend sendet. -->
         <button type="button" class="btn btn-primary" (click)="checkAccess()">Bestätigen</button>
         <!-- Fehlermeldung. '*ngIf="error"' zeigt den Absatz nur an, wenn die Variable 'error' in register.ts einen Wert hat. -->
-        <p *ngIf="error" class="error">{{ error }}</p>
+        <p *ngIf="accessError" class="error">{{ accessError }}</p>
       </form>
     </div>
 
@@ -88,6 +88,13 @@
           <input type="password" id="password" name="password" [(ngModel)]="password" #passwordRef="ngModel" required>
           <p *ngIf="passwordRef.invalid && passwordRef.touched" class="error">Bitte Passwort eingeben</p>
         </div>
+        <!-- Allgemeine Fehlermeldung vom Server -->
+        <p *ngIf="registerError" class="error">{{ registerError }}</p>
+
+        <p *ngIf="success" class="success">
+          <span style="font-size:1.2rem;">✔</span> {{ success }} für {{ email }}
+        </p>
+
 
         <!-- Der Submit-Button für die Registrierung -->
         <button type="submit" class="btn btn-primary">Registrieren</button>
