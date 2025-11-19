@@ -10,10 +10,10 @@ import { Observable } from 'rxjs';
 
 
 export interface LoginAntwort {
-  ok: boolean;
-  rolle: 'ADMIN' | 'KANDIDAT' | null;
-  nachricht: string;
-  benutzerId: string | null;
+  ok: boolean;//gibt an ob login erfolgreich war
+  rolle: 'ADMIN' | 'KANDIDAT' | null;//weiterleitung
+  nachricht: string;//fehler oder erfolgstext vom backend
+  benutzerId: string | null;//benutzer id für spätere requests
 }
 
 
@@ -30,6 +30,7 @@ export class AuthService {
 
 
   login(email: string, passwort: string): Observable<LoginAntwort> {
+    //post login request email und passwort ans backend senden
     return this.http.post<LoginAntwort>(`${this.apiUrl}/login`, { email, passwort });
   }
 
@@ -61,13 +62,14 @@ export class AuthService {
     return this.http.post(`${this.apiUrl}/registrieren`, null, { params } );
   }
   saveLoginInfo(email: string, rolle: string, benutzerId: string | null): void {
+    //login daten lokal speichern damit der user eingeloggt bleibt
     localStorage.setItem('auth_email', email);
     localStorage.setItem('auth_rolle', rolle);
     if (benutzerId) {
-      localStorage.setItem('auth_id', benutzerId);
+      localStorage.setItem('auth_id', benutzerId);//nur speichern wenn vorhanden
     }
   }
-
+//aus localstorage auslesen:
   getEmail(): string | null {
     return localStorage.getItem('auth_email');
   }
@@ -81,6 +83,7 @@ export class AuthService {
   }
 
   clearLoginInfo(): void {
+    //alle gespeicherten login infos entfernen
     localStorage.removeItem('auth_email');
     localStorage.removeItem('auth_rolle');
     localStorage.removeItem('auth_id');

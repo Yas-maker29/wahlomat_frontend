@@ -18,10 +18,11 @@ export class Login {
   error = '';//platz für fehlermeldung
   submitting = false;
 
+
   constructor(
     private themeService: ThemeToggle,
     private auth: AuthService,
-    private router: Router
+    private router: Router // Router  zugefügt für weiterleitung nach login
   ) { }
 
 
@@ -36,17 +37,17 @@ export class Login {
     this.submitting = true;
     //aufruf ans backend (POST/api/login)
     this.auth.login(this.email, this.password).subscribe({
-      next: (antwort) => {
+      next: (antwort) => {//backend antwort wird geprüft wenn ok=false also fehlermeldung anzeigen
         if (!antwort.ok){
           this.error = antwort.nachricht||'Login fehlgeschlagen';
           return;
         }
-
+//Login-Infos im localStorage speichern (Email, Rolle, ID)
         this.auth.saveLoginInfo(this.email, antwort.rolle!, antwort.benutzerId);
-        if (antwort.rolle==='ADMIN'){
-          this.router.navigate(['/admin']);}
+        if (antwort.rolle==='ADMIN'){//Routig hängt ab von Benutzerrolle (admin oder kandidat)
+          this.router.navigate(['/admin']);}//weiterleitung admin
         else {
-          this.router.navigate(['/profil']);
+          this.router.navigate(['/profil']);//weiterleitung kandidat
         }
       },
       error: (e) => this.error = e?.error || 'Login fehlgeschlagen'
