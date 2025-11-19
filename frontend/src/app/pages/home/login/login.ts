@@ -50,7 +50,28 @@ export class Login {
           this.router.navigate(['/profil']);//weiterleitung kandidat
         }
       },
-      error: (e) => this.error = e?.error || 'Login fehlgeschlagen'
+      error: (e) => {
+        if (typeof e?.error === 'string') {
+          this.error = e.error;
+          return;
+        }
+
+        // Wenn Backend ein Objekt liefert → nachricht oder message nehmen
+        if (e?.error?.nachricht) {
+          //wenn backend text liefert anzeigen
+          this.error = e.error.nachricht;
+          return;
+        }
+//wenn backend objekt liefert nachritcht oder messag nehmene
+        if (e?.error?.message) {
+          this.error = e.error.message;
+          return;
+        }
+
+        // Fallback: generische Meldung
+        this.error = 'Login fehlgeschlagen';
+      }
+
     }).add(() => this.submitting = false);
   }
 }

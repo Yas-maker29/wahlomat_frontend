@@ -33,23 +33,50 @@
   <div class="auth-content">
     <div class="login-form-container">
       <h2>Anmelden</h2>
-      <!--formular wird in logints via onSubmit verarbeitet-->
-      <form class="modern-form">
+
+      <form (ngSubmit)="onSubmit()" class="modern-form">
+
+        <div *ngIf="error" class="alert alert-danger">
+          {{ error }}
+        </div>
+
         <div class="form-group">
           <label for="email">E-Mail Adresse</label>
-          <!--ngModel bindet Wert an login.ts ->this.email-->
-          <input type="email" id="email" name="email" required>
+
+
+          <input
+            type="email"
+            id="email"
+            name="email"
+            [(ngModel)]="email"
+            placeholder="Gib bitte deine E-Mail ein"
+            required
+          >
         </div>
+
         <div class="form-group">
           <label for="password">Passwort</label>
-          <input type="password" id="password" name="password" required>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            [(ngModel)]="password"
+            placeholder="Gib bitte dein Passwort ein"
+            required
+          >
         </div>
-        <button type="submit" class="btn btn-primary">Login</button>
-        <p class="form-footer"><span class="text-light">Noch kein Konto? </span> <a href="register">Jetzt registrieren</a></p>
+
+        <button type="submit" class="btn btn-primary" [disabled]="submitting">
+          Login
+        </button>
+
+        <p class="form-footer">
+          <span class="text-light">Noch kein Konto? </span>
+          <a routerLink="/register">Jetzt registrieren</a>
+        </p>
       </form>
     </div>
 
-    <!--//rechtes deko panel mit bildern-->
     <div class="strips-container">
       <div class="strip-column column-1">
         <div class="strip-content">
@@ -58,7 +85,7 @@
           <div class="strip-item"><img src="/img/strip_5.jpg" alt="Image 5"></div>
           <div class="strip-item"><img src="/img/strip_2.jpg" alt="Image 2"></div>
           <div class="strip-item"><img src="/img/strip_4.jpg" alt="Image 4"></div>
-          <!-- duplikate für enndlos scroll effekt -->
+
           <div class="strip-item"><img src="/img/strip_1.jpg" alt="Image 1"></div>
           <div class="strip-item"><img src="/img/strip_3.jpg" alt="Image 3"></div>
           <div class="strip-item"><img src="/img/strip_5.jpg" alt="Image 5"></div>
