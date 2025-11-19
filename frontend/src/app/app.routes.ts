@@ -27,6 +27,11 @@ export const routes: Routes = [
       import('./pages/admin/admin-aussagen/admin-aussagen').then(m => m.AdminAussagenComponent)
   },
   {
+    path: 'profil',
+    loadComponent: () =>
+      import('./pages/profil/profil').then(m => m.ProfilComponent)
+  },
+  {
     path: '**',
     redirectTo: ''
   }
