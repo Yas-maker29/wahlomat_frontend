@@ -1,18 +1,16 @@
-
-
 <body class="auth-page">
 <header class="header">
   <div class="container">
     <div class="logo">HTWahl-O-Mat</div>
     <nav class="nav">
-      <!--routerlink steuert angular nav ohne seitenreload-->
       <a routerLink="/">Startseite </a>
       <a routerLink="/register">Registrieren</a>
       <a routerLink="/login">Login</a>
-      <!--theme umschaltung-->
+
       <button id="theme-toggle" class="theme-toggle" (click)="toggleTheme()" aria-label="Toggle theme">
-        <!--icons: anzeige nacg light dark mode gesteuert in styles css-->
-        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+             viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="5"></circle>
           <line x1="12" y1="1" x2="12" y2="3"></line>
           <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -23,7 +21,9 @@
           <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
           <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
         </svg>
-        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+             viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
         </svg>
       </button>
@@ -35,17 +35,17 @@
   <div class="auth-content profile-content">
     <div class="profile-container">
       <div class="profile-header">
-        <!-- The HTW title from the sketch is implicitly covered by the header/logo -->
+        <!-- Titel ist im Header/Logo abgedeckt -->
       </div>
 
       <div class="profile-body">
+        <!-- Linke Seite: Bild + Upload -->
         <div class="profile-image-section">
           <div class="profile-image-box">
             <img *ngIf="profileImage" [src]="profileImage" class="uploaded-image" />
             <span *ngIf="!profileImage">Bild</span>
           </div>
 
-          <!-- hübscher Upload-Button unter dem Bild -->
           <label class="upload-btn">
             Bild auswählen
             <input
@@ -56,7 +56,7 @@
           </label>
         </div>
 
-
+        <!-- Rechte Seite: Name, E-Mail, Info-Box -->
         <div class="profile-info-section">
           <div class="form-group">
             <label for="name">Name und Nachname</label>
@@ -66,7 +66,9 @@
               name="name"
               [value]="firstName + ' ' + lastName"
               readonly
-            > </div>
+            >
+          </div>
+
           <div class="form-group">
             <label for="email">Email</label>
             <input
@@ -75,25 +77,37 @@
               name="email"
               [value]="email"
               readonly
-            > </div>
+            >
+          </div>
 
           <div class="info-section">
             <h3>Info :</h3>
-
             <div class="form-group">
-
-              <input id="info" name="info" rows="4" >
+              <!-- Freitext: wird über infoText gebunden, und über infoLocked gesperrt -->
+              <textarea
+                id="info"
+                name="info"
+                rows="4"
+                [(ngModel)]="infoText"
+                [readonly]="infoLocked"
+                placeholder="Stell dich kurz vor (Studiengang, Semester, Interessen)…"
+              ></textarea>
             </div>
           </div>
-
-
         </div>
       </div>
 
       <div class="profile-actions">
+
         <button class="btn btn-primary">Kandidaten bewerten</button>
         <button class="btn btn-primary">Aussage bewerten</button>
-        <button class="btn btn-secondary" (click)="saveInfo()">Speichern</button>
+<button>
+          *ngIf="!infoLocked"
+          class="btn btn-secondary"
+          (click)="saveInfo()"
+        >
+          Speichern
+        </button>
 
       </div>
     </div>

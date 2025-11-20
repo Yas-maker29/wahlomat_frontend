@@ -1,76 +1,56 @@
 // Diese Datei ist ein Angular Service, der fuer die gesamte Kommunikation mit dem Backend (API) zustaendig ist.
-// Sie beinhaltet die Logik fuer Registrierung, Login und Token-Verwaltung.
+// Sie beinhaltet die Logik fuer Registrierung, Login und Profil-Zugriff (Name / Freitext).
 
-// Importiert 'Injectable' von Angular. Dies ist notwendig, um diesen Service in anderen Teilen der Anwendung verwenden zu koennen (Dependency Injection).
 import { Injectable } from '@angular/core';
-// Importiert 'HttpClient' für HTTP-Anfragen (Kommunikation mit dem Backend) und 'HttpParams' fuer das Senden von Daten in der URL (Query-Parameter)
 import { HttpClient, HttpParams } from '@angular/common/http';
-// Importiert 'Observable' aus der RxJS-Bibliothek. Alle asynchronen Operationen (wie HTTP-Anfragen ) geben ein Observable zurueck, das man "abonnieren" muss, um die Antwort zu erhalten
 import { Observable } from 'rxjs';
 
-
+// Antwortstruktur vom /login-Endpunkt
 export interface LoginAntwort {
-  ok: boolean;                 // gibt an ob login erfolgreich war
-  rolle: 'ADMIN' | 'KANDIDAT' | null; // weiterleitung
-  nachricht: string;           // fehler oder erfolgstext vom backend
-  benutzerId: string | null;   // benutzer id für spätere requests
+  ok: boolean;                       // gibt an ob login erfolgreich war
+  rolle: 'ADMIN' | 'KANDIDAT' | null;// rolle für weiterleitung
+  nachricht: string;                 // fehler oder erfolgstext vom backend
+  benutzerId: string | null;         // benutzer-id für spätere requests (UUID als String)
 }
 
-
-
-// '@Injectable' markiert die Klasse als Service. 'providedIn: 'root'' bedeutet, dass dieser Service in der gesamten Anwendung (global) verfuegbar ist.
 @Injectable({ providedIn: 'root' })
-// Definition der Service-Klasse
 export class AuthService {
-  // Dies ist die Basis-URL unseres Backends. Wichtig: Der Frontend-Code weiss, dass das Backend unter dieser Adresse laeuft.
-  // Wenn das Backend auf einem anderen Server oder Port laeuft, muss diese Zeile angepasst werden.
+
+  // Basis-URL des Backends
   private apiUrl = 'http://localhost:8080/api';
 
-  // Der Konstruktor: Hier wird der 'HttpClient' injiziert. Das bedeutet, Angular stellt uns automatisch eine fertige Instanz des Clients zur Verfuegung, um HTTP-Anfragen zu senden.
-  constructor(private http: HttpClient ) {}
+  constructor(private http: HttpClient) {}
 
-
+  //Login: schickt email + passwort ans Backend
   login(email: string, passwort: string): Observable<LoginAntwort> {
-    //post login request email und passwort ans backend senden
     return this.http.post<LoginAntwort>(`${this.apiUrl}/login`, { email, passwort });
   }
 
-
-  // Methode zur Ueberpruefung eines Einmalpassworts (Access Code)
-  // Sie nimmt den 'code' als String und gibt ein 'Observable' zurueck, das die Antwort des Backends enthaelt.
+  //Einmalpasswort prüfen (Zugangsschlüssel)
   verifyAccess(code: string): Observable<any> {
-    // Fuehrt eine HTTP POST-Anfrage an das Backend durch
-    // URL: ${this.apiUrl}/einmalpasswort/pruefen -> http://localhost:8080/api/einmalpasswort/pruefen
-    // Der Code wird im Body der Anfrage als JSON gesendet: { "code": "..." }.
-    // Das Backend (EinmalPasswortController.java ) verarbeitet diese Anfrage
-    return this.http.post(`${this.apiUrl}/einmalpasswort/pruefen`, { code } );
+    return this.http.post(`${this.apiUrl}/einmalpasswort/pruefen`, { code });
   }
 
-  // Methode zur Registrierung eines neuen Benutzers
-  // Sie nimmt alle notwendigen Benutzerdaten entgegen.
+  // Registrierung eines neuen Kandidaten
   register(vorname: string, nachname: string, email: string, passwort: string): Observable<any> {
-    // Erstellt 'HttpParams', um die Registrierungsdaten als Query-Parameter in der URL zu senden
-    // Das ist eine alternative Methode zur Datenuebertragung an das Backend, anstatt sie im Body zu senden.
     const params = new HttpParams()
       .set('vorname', vorname)
       .set('nachname', nachname)
       .set('email', email)
       .set('passwort', passwort);
-    // Fuehrt eine HTTP POST-Anfrage an das Backend durch
-    // URL: ${this.apiUrl}/registrieren -> http://localhost:8080/api/registrieren
-    // Die Daten werden ueber die 'params' (Query-Parameter ) gesendet. Der Body ist 'null'.
-    // Das Backend (LoginController.java oder ein aehnlicher Service) verarbeitet diese Anfrage.
-    return this.http.post(`${this.apiUrl}/registrieren`, null, { params } );
+
+    return this.http.post(`${this.apiUrl}/registrieren`, null, { params });
   }
+
+  // Login-Infos lokal speichern (damit der User eingeloggt bleibt)
   saveLoginInfo(email: string, rolle: string, benutzerId: string | null): void {
-    //login daten lokal speichern damit der user eingeloggt bleibt
     localStorage.setItem('auth_email', email);
     localStorage.setItem('auth_rolle', rolle);
     if (benutzerId) {
-      localStorage.setItem('auth_id', benutzerId);//nur speichern wenn vorhanden
+      localStorage.setItem('auth_id', benutzerId);
     }
   }
-//aus localstorage auslesen:
+
   getEmail(): string | null {
     return localStorage.getItem('auth_email');
   }
@@ -83,31 +63,42 @@ export class AuthService {
     return localStorage.getItem('auth_id');
   }
 
-  getVorname(): string | null {
-    return localStorage.getItem('auth_vorname');
-  }
-
-  getNachname(): string | null {
-    return localStorage.getItem('auth_nachname');
-  }
-
   clearLoginInfo(): void {
-    //alle gespeicherten login infos entfernen
     localStorage.removeItem('auth_email');
     localStorage.removeItem('auth_rolle');
     localStorage.removeItem('auth_id');
+    // falls später Vorname/Nachname lokal gespeichert werden:
+    localStorage.removeItem('auth_vorname');
+    localStorage.removeItem('auth_nachname');
   }
 
-
-  getKandidatenName() {
+  // Holt Vorname + Nachname des Kandidaten über die gespeicherte ID
+  // Erwartete Backend-Route: GET /api/profil/kandidaten/{id}/name
+  getKandidatenName(): Observable<{ vorname: string; nachname: string }> {
     const id = this.getId();
-
-    // wir gehen hier davon aus, dass die Id existiert,
-    // weil das Profil nur nach Login erreichbar ist
+    // wir gehen davon aus, dass die Id gesetzt ist, weil Profil nur nach Login erreichbar ist
     return this.http.get<{ vorname: string; nachname: string }>(
       `${this.apiUrl}/profil/kandidaten/${id}/name`
     );
   }
 
+  // Freitext laden Info-Box im Profil
+  //Backend-Route: GET /api/profil/kandidaten/{id}/freitext
+  holeFreitext(): Observable<{ freitext: string | null }> {
+    const id = this.getId();
+    return this.http.get<{ freitext: string | null }>(
+      `${this.apiUrl}/profil/kandidaten/${id}/freitext`
+    );
+  }
 
+  // Freitext einmalig setzen
+  // Erwartete Backend-Route: POST /api/profil/kandidaten/{id}/freitext
+  // Backend soll KandidatenService.setzeFreitextEinmalig(...) benutzen.
+  setzeFreitextEinmalig(freitext: string): Observable<any> {
+    const id = this.getId();
+    return this.http.post(
+      `${this.apiUrl}/profil/kandidaten/${id}/freitext`,
+      { freitext }
+    );
+  }
 }
