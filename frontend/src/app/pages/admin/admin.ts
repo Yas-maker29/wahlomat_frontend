@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 // Stellt Funktionen wie *ngIf, *ngFor usw. zur Verfuegung
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
+import { AuthService } from '../../services/auth.service'; // NEU: AuthService importieren
 
 @Component({
   // Der Selektor, unter dem diese Komponente im HTML verwendet werden kann
@@ -17,13 +18,16 @@ import { Router, RouterModule } from '@angular/router';
 // Exportiert die Klasse, sodass sie in anderen Dateien verwendet werden kann
 export class Admin {
   // Dummy-E-Mail-Adresse des Admins
-  adminEmail: string = 'admin.max@wahlomat.de';
+  adminEmail: string | null = null;
   // Dummy-Name des Admins
   adminName: string = 'Max Mustermann';
 
   // Der Konstruktor injiziert den Router, um zu anderen Seiten navigieren zu koennen
-  constructor(private router: Router) {}
-
+  constructor(private router: Router, private auth: AuthService) {
+    // E-Mail aus dem Login übernehmen (wurde in saveLoginInfo gespeichert)
+    this.adminEmail = this.auth.getEmail();
+    // TODO morgen mit Backend: adminName dynamisch setzen (Vorname/Nachname)
+  }
   // Methode, die bei Aufruf zur Route /admin/aussagen weiterleitet
   goToAussagen(): void {
     this.router.navigate(['/admin/aussagen']);
