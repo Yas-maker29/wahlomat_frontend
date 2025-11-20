@@ -10,11 +10,12 @@ import { Observable } from 'rxjs';
 
 
 export interface LoginAntwort {
-  ok: boolean;//gibt an ob login erfolgreich war
-  rolle: 'ADMIN' | 'KANDIDAT' | null;//weiterleitung
-  nachricht: string;//fehler oder erfolgstext vom backend
-  benutzerId: string | null;//benutzer id für spätere requests
+  ok: boolean;                 // gibt an ob login erfolgreich war
+  rolle: 'ADMIN' | 'KANDIDAT' | null; // weiterleitung
+  nachricht: string;           // fehler oder erfolgstext vom backend
+  benutzerId: string | null;   // benutzer id für spätere requests
 }
+
 
 
 // '@Injectable' markiert die Klasse als Service. 'providedIn: 'root'' bedeutet, dass dieser Service in der gesamten Anwendung (global) verfuegbar ist.
@@ -96,4 +97,17 @@ export class AuthService {
     localStorage.removeItem('auth_rolle');
     localStorage.removeItem('auth_id');
   }
+
+
+  getKandidatenName() {
+    const id = this.getId();
+
+    // wir gehen hier davon aus, dass die Id existiert,
+    // weil das Profil nur nach Login erreichbar ist
+    return this.http.get<{ vorname: string; nachname: string }>(
+      `${this.apiUrl}/profil/kandidaten/${id}/name`
+    );
+  }
+
+
 }

@@ -21,12 +21,37 @@ export class ProfilComponent {
   // E-Mail kommt dynamisch aus AuthService
   email = '';
 
-  constructor(private themeService: ThemeToggle, private auth: AuthService) {
-    this.firstName = this.auth.getVorname() || '';
-    this.lastName = this.auth.getNachname() || '';
+  constructor(
+    private themeService: ThemeToggle,
+    public auth: AuthService
+  ) {}
+
+  ngOnInit(): void {
     this.email = this.auth.getEmail() || '';
-    // Namen hängen wir morgen ans Backend dran
+    if (this.auth.getRolle() === 'KANDIDAT' && this.auth.getId()) {
+      this.auth.getKandidatenName().subscribe({
+        next: (daten) => {
+          this.firstName = daten.vorname;
+          this.lastName = daten.nachname;
+        },
+        error: (err) => {
+          console.error('Fehler beim Laden des Kandidaten-Namens', err);
+          // Optional: Fallback-Anzeige
+          this.firstName = '';
+          this.lastName = '';
+        }
+      });
+    }
+
+
+
+
   }
+
+
+
+
+
 
   toggleTheme(): void {
     this.themeService.toggleTheme();
