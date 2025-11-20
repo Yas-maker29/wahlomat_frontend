@@ -237,3 +237,45 @@ body.dark-mode .info-section h3 {
   }
 
 }
+.uploaded-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+.file-input {
+  margin-top: 10px;
+  color: white;
+}
+.profile-image-section {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.uploaded-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+/* "Datei auswählen" Button wie ein normaler Button */
+.upload-btn {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 6px;
+  background-color: var(--color-primary);
+  color: var(--color-text-light);
+  font-size: 0.9rem;
+  cursor: pointer;
+  border: none;
+  text-align: center;
+}
+
+/* echtes <input type="file"> verstecken */
+.upload-btn input[type='file'] {
+  display: none;
+}

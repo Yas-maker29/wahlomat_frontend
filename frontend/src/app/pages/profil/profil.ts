@@ -3,23 +3,35 @@ import { FormsModule } from '@angular/forms';
 import { ThemeToggle } from '../../services/theme-toggle';
 import { AuthService } from '../../services/auth.service';
 import { RouterLink } from '@angular/router';
+import { CommonModule } from '@angular/common';
+
 @Component({
   selector: 'app-profil',
   standalone: true,
-
   templateUrl: './profil.html',
   styleUrls: ['./profil.scss'],
-  imports: [RouterLink,  FormsModule]
-})export class ProfilComponent {
+  imports: [RouterLink, FormsModule, CommonModule]
 
-  firstName = 'Max';
-  lastName = 'Braun';
-  email = 'max.braun@student.htw-berlin.de';
-  constructor(private themeService: ThemeToggle, private auth: AuthService) {}
-//schaltet dark light mode um (css klasse auf <body>)
+})
+export class ProfilComponent {
+
+  firstName = '';
+  lastName = '';
+
+  // E-Mail kommt dynamisch aus AuthService
+  email = '';
+
+  constructor(private themeService: ThemeToggle, private auth: AuthService) {
+    this.firstName = this.auth.getVorname() || '';
+    this.lastName = this.auth.getNachname() || '';
+    this.email = this.auth.getEmail() || '';
+    // Namen hängen wir morgen ans Backend dran
+  }
+
   toggleTheme(): void {
     this.themeService.toggleTheme();
   }
+
   info1 = "Studiengang: Wirtschaftsinformatik";
   info2 = "Semester: 4";
   info3 = "Interessen: KI, Webentwicklung";
@@ -41,6 +53,11 @@ import { RouterLink } from '@angular/router';
 
   saveInfo() {
     console.log("Info gespeichert:", this.info1, this.info2, this.info3);
-    // Hier kannst du später ein Backend anschließen
+    // später ans Backend
   }
 }
+
+
+
+
+
