@@ -82,6 +82,14 @@ export class AuthService {
     return localStorage.getItem('auth_id');
   }
 
+  getVorname(): string | null {
+    return localStorage.getItem('auth_vorname');
+  }
+
+  getNachname(): string | null {
+    return localStorage.getItem('auth_nachname');
+  }
+
   clearLoginInfo(): void {
     //alle gespeicherten login infos entfernen
     localStorage.removeItem('auth_email');

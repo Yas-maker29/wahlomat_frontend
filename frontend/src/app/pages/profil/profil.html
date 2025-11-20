@@ -1,3 +1,5 @@
+
+
 <body class="auth-page">
 <header class="header">
   <div class="container">
@@ -39,19 +41,41 @@
       <div class="profile-body">
         <div class="profile-image-section">
           <div class="profile-image-box">
-            Bild
+            <img *ngIf="profileImage" [src]="profileImage" class="uploaded-image" />
+            <span *ngIf="!profileImage">Bild</span>
           </div>
+
+          <!-- hübscher Upload-Button unter dem Bild -->
+          <label class="upload-btn">
+            Bild auswählen
+            <input
+              type="file"
+              accept="image/*"
+              (change)="onFileSelected($event)"
+            />
+          </label>
         </div>
+
 
         <div class="profile-info-section">
           <div class="form-group">
             <label for="name">Name und Nachname</label>
-            <input type="text" id="name" name="name" value="Max Mustermann" readonly>
-          </div>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              [value]="firstName + ' ' + lastName"
+              readonly
+            > </div>
           <div class="form-group">
             <label for="email">Email</label>
-            <input type="email" id="email" name="email" value="max.mustermann@htw-berlin.de" readonly>
-          </div>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              [value]="email"
+              readonly
+            > </div>
 
           <div class="info-section">
             <h3>Info :</h3>
@@ -61,12 +85,16 @@
               <input id="info" name="info" rows="4" >
             </div>
           </div>
+
+
         </div>
       </div>
 
       <div class="profile-actions">
         <button class="btn btn-primary">Kandidaten bewerten</button>
         <button class="btn btn-primary">Aussage bewerten</button>
+        <button class="btn btn-secondary" (click)="saveInfo()">Speichern</button>
+
       </div>
     </div>
   </div>
