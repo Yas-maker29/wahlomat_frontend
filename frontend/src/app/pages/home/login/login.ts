@@ -34,44 +34,71 @@ export class Login {
 //wird via ngSubmit aus template aufgerufen
   onSubmit(): void {
     this.error = '';
+    const emailTrimmed = this.email.trim();
+    const passwordTrimmed = this.password.trim();
+
+    //Frontend-Validierung
+    if (!emailTrimmed) {
+      this.error = 'Bitte gib deine E-Mail-Adresse ein.';
+      return;
+    }
+
+    if (!passwordTrimmed) {
+      this.error = 'Bitte gib dein Passwort ein.';
+      return;
+    }
+
+    //  E-Mail-Formatprüfung
+    const simpleEmailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!simpleEmailRegex.test(emailTrimmed)) {
+      this.error = 'Bitte gib eine gültige E-Mail-Adresse ein.';
+      return;
+    }
+
+    // wenn alles okayRequest schicken
     this.submitting = true;
-    //aufruf ans backend (POST/api/login)
-    this.auth.login(this.email, this.password).subscribe({
+
+    //aufruf backend (POST/api/login)
+    this.auth.login(emailTrimmed, passwordTrimmed).subscribe({
       next: (antwort) => {//backend antwort wird geprüft wenn ok=false also fehlermeldung anzeigen
         if (!antwort.ok){
-          this.error = antwort.nachricht||'Login fehlgeschlagen';
+          this.error = antwort.nachricht || 'Login fehlgeschlagen';
           return;
         }
-//Login-Infos im localStorage speichern (Email, Rolle, ID)
-        this.auth.saveLoginInfo(this.email, antwort.rolle!, antwort.benutzerId);
-        if (antwort.rolle==='ADMIN'){//Routig hängt ab von Benutzerrolle (admin oder kandidat)
+        //Login-Infos localStorage speichern
+        this.auth.saveLoginInfo(emailTrimmed, antwort.rolle!, antwort.benutzerId);
+        if (antwort.rolle === 'ADMIN'){//Routig hängt ab von Benutzerrolle (admin oder kandidat)
           this.router.navigate(['/admin']);}//weiterleitung admin
         else {
           this.router.navigate(['/profil']);//weiterleitung kandidat
         }
       },
       error: (e) => {
-        if (typeof e?.error === 'string') {
-          this.error = e.error;
+        const err = e?.error;
+
+        // wenn Backend nur einen Text schickt → nicht den hässlichen Spring-Text anzeigen
+        if (typeof err === 'string') {
+          this.error = 'Login fehlgeschlagen. Bitte überprüfe deine Eingaben.';
           return;
         }
 
-        // Wenn Backend ein Objekt liefert → nachricht oder message nehmen
-        if (e?.error?.nachricht) {
-          //wenn backend text liefert anzeigen
-          this.error = e.error.nachricht;
-          return;
-        }
-//wenn backend objekt liefert nachritcht oder messag nehmene
-        if (e?.error?.message) {
-          this.error = e.error.message;
+        //Backend Objekt liefertdannachricht oder message nehmen
+        if (err?.nachricht) {
+          this.error = err.nachricht;
           return;
         }
 
-        // Fallback: generische Meldung
+        if (err?.message) {
+          this.error = err.message;
+          return;
+        }
+
+        //generische Meldung
         this.error = 'Login fehlgeschlagen';
       }
 
     }).add(() => this.submitting = false);
   }
+
+
 }
