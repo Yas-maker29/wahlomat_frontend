@@ -83,33 +83,27 @@ export class AuthService {
   }
 
 
-  
+
   // Freitext laden Info-Box im Profil
   //Backend-Route: GET /api/profil/kandidaten/{id}/freitext
   holeFreitext(): Observable<any> {
-    const email = this.getEmail();
-    if (!email) {
-      throw new Error('Kein Login: E-Mail fehlt im LocalStorage');
+    const id = this.getId();
+    if (!id) {
+      throw new Error('Kein Login: Benutzer-ID fehlt im LocalStorage');
     }
 
-    const params = new HttpParams().set('email', email);
-    return this.http.get(`${this.apiUrl}/kandidaten/freitext`, { params });
+    return this.http.get(`${this.apiUrl}/profil/kandidaten/${id}/freitext`);
   }
-
 
   // Freitext einmalig setzen
   // Backend soll KandidatenService.setzeFreitextEinmalig(...) benutzen.
   setzeFreitextEinmalig(freitext: string): Observable<any> {
-    const email = this.getEmail();
-    if (!email) {
-      throw new Error('Kein Login: E-Mail fehlt im LocalStorage');
+    const id = this.getId();
+    if (!id) {
+      throw new Error('Kein Login: Benutzer-ID fehlt im LocalStorage');
     }
 
-    const params = new HttpParams()
-      .set('email', email)
-      .set('freitext', freitext);
-
-    // Body ist null, alles läuft über RequestParams, so wie im Backend
-    return this.http.post(`${this.apiUrl}/kandidaten/freitext`, null, { params });
+    const params = new HttpParams().set('freitext', freitext);
+    return this.http.post(`${this.apiUrl}/profil/kandidaten/${id}/freitext`, null, { params });
   }
 }
