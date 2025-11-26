@@ -88,6 +88,15 @@
               ></textarea>
             </div>
           </div>
+
+          <p
+            class="info-message"
+            [class.info-locked]="infoLocked"
+            *ngIf="infoMessage">
+            {{ infoMessage }}
+          </p>
+
+
         </div>
       </div>
 
