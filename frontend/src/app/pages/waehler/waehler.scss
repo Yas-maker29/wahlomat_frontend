@@ -1,0 +1,72 @@
+
+/* Background Image */
+.auth-main::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('../../../../public/img/background.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  filter: blur(5px);
+  opacity: 1;
+  z-index: 0;
+  transform: scale(1.05);
+}
+.auth-page {
+  background-color: var(--color-background);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background-color 0.3s;
+}
+
+.wahl-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  color: #000;
+}
+.wahl-container h1 {
+  font-size: 40px;
+  margin-bottom: 20px;
+  color: #000;
+}
+
+.aussagen-liste {
+  margin-top: 20px;
+}
+
+.aussage {
+  background: rgba(44, 44, 44, 0.5);
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+}
+
+.aussage h3 {
+  margin-bottom: 15px;
+  font-size: 22px;
+  color: black;
+}
+
+.buttons button {
+  margin-right: 10px;
+  padding: 10px 20px;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: none;
+  background: #ccc;
+  transition: background 0.3s;
+}
+
+.buttons button.active {
+  background: #007bff;
+  color: white;
+}
+
