@@ -21,6 +21,11 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/admin/admin').then(m => m.Admin)
   },
+   {
+    path: 'voting',
+    loadComponent: () =>
+      import('./pages/voting/voting').then(m => m.Voting)
+  },
   {
     path: 'admin/aussagen',
     loadComponent: () =>
@@ -39,4 +44,5 @@ export const routes: Routes = [
     path: '**',
     redirectTo: ''
   }
+   
 ];

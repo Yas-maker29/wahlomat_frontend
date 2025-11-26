@@ -3,10 +3,10 @@
    ========================================================================== */
 :root {
   /* Farbpalette */
-  --color-primary: #76B900; /* Grün */
-  --color-secondary-blue: #0082D1;
-  --color-secondary-orange: #FF5F00;
-  --color-secondary-gray: #AFAFAF;
+  --color-primary: #76b900; /* Grün */
+  --color-secondary-blue: #0082d1;
+  --color-secondary-orange: #ff5f00;
+  --color-secondary-gray: #afafaf;
 
   /* Neutrale Farben (Light Mode) */
   --color-text: #333;
@@ -57,12 +57,28 @@ body {
   color: var(--color-text);
   background-color: var(--color-background);
   transition: background-color 0.3s, color 0.3s;
+  min-height: 100vh; 
+  position: relative;
+  overflow-x: hidden;
 }
 
-.container {
-  width: 90%;
-  max-width: 1200px;
-  margin: 0 auto;
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  
+  background-image: url('/img/background.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  filter: blur(5px);
+  opacity: 1;
+  z-index: -1; 
+  transform: scale(1.05);
 }
 
 /* ==========================================================================
@@ -257,9 +273,9 @@ body.dark-mode .moon-icon {
   color: #e0e0e0;
 }
 
-.modern-form input[type="text"],
-.modern-form input[type="email"],
-.modern-form input[type="password"] {
+.modern-form input[type='text'],
+.modern-form input[type='email'],
+.modern-form input[type='password'] {
   padding: 12px 15px;
   border: 1px solid var(--color-input-border);
   border-radius: 8px;
@@ -286,4 +302,3 @@ body.dark-mode .moon-icon {
   text-decoration: none;
   font-weight: 500;
 }
-
