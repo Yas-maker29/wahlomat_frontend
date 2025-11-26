@@ -36,6 +36,9 @@
 
       <form (ngSubmit)="onSubmit()" class="modern-form">
 
+        <div *ngIf="success" class="alert alert-success">
+          {{ success }}
+        </div>
         <div *ngIf="error" class="alert alert-danger">
           {{ error }}
         </div>
