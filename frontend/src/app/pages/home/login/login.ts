@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
-import {Router, RouterLink} from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { ThemeToggle } from '../../../services/theme-toggle';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../../services/auth.service';
-//login komponente: -hält die felder email/password, -sendet beim Submit die Daten an AuthService.login() -sendet fehler bei misserfolg
+
 @Component({
   selector: 'app-login',
   standalone: true,
@@ -13,31 +13,39 @@ import { AuthService } from '../../../services/auth.service';
   imports: [RouterLink, CommonModule, FormsModule]
 })
 export class Login {
-  email = '';// wird in login html via ngModel gebunden
-  password = '';//dto
-  error = '';//platz für fehlermeldung
-  submitting = false;
+  //eingabefelder ngmodel
+  email = '';
+  password = '';
 
+  //fehlermeldung vom backend
+  error = '';
+
+  //erfolgsmeldung also login erfolgreich vom backend
+  success = '';
+
+  //button ist deaktiviert wähend login
+  submitting = false;
 
   constructor(
     private themeService: ThemeToggle,
-    private auth: AuthService,
-    private router: Router // Router  zugefügt für weiterleitung nach login
-  ) { }
+    private auth: AuthService, //backend communic
+    private router: Router//navigation
+  ) {}
 
-
-  //schaltet dark light mode um (css klasse auf <body>)
   toggleTheme(): void {
     this.themeService.toggleTheme();
   }
-
-//wird via ngSubmit aus template aufgerufen
+//löscht alte mmeldungen vor neuem versuch
   onSubmit(): void {
     this.error = '';
+    this.success = '';
+
+
+    //pflichtfeldprüfung: damit keine leere eingaben an backend gehen
     const emailTrimmed = this.email.trim();
     const passwordTrimmed = this.password.trim();
 
-    //Frontend-Validierung
+    // 👉 Nur Pflichtfeld-Prüfungen (dürfen im Frontend bleiben)
     if (!emailTrimmed) {
       this.error = 'Bitte gib deine E-Mail-Adresse ein.';
       return;
@@ -48,57 +56,74 @@ export class Login {
       return;
     }
 
-    //  E-Mail-Formatprüfung
-    const simpleEmailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!simpleEmailRegex.test(emailTrimmed)) {
-      this.error = 'Bitte gib eine gültige E-Mail-Adresse ein.';
-      return;
-    }
-
-    // wenn alles okayRequest schicken
+    //post request an api login
     this.submitting = true;
 
-    //aufruf backend (POST/api/login)
+   //reagiert auf anwort oder fehler
     this.auth.login(emailTrimmed, passwordTrimmed).subscribe({
-      next: (antwort) => {//backend antwort wird geprüft wenn ok=false also fehlermeldung anzeigen
-        if (!antwort.ok){
-          this.error = antwort.nachricht || 'Login fehlgeschlagen';
+
+     //backend meldet login fehlgeschlagen und erfolg zeigt erfolgstext an
+      next: (antwort) => {
+        // 👉 Alles aus dem Backend kommt hier
+        if (!antwort.ok) {
+          this.error = antwort.nachricht || '';
           return;
         }
-        //Login-Infos localStorage speichern
+
+        this.success = antwort.nachricht || '';
+        this.error = '';
+
+
+        //lokaler speicher
+        //
         this.auth.saveLoginInfo(emailTrimmed, antwort.rolle!, antwort.benutzerId);
-        if (antwort.rolle === 'ADMIN'){//Routig hängt ab von Benutzerrolle (admin oder kandidat)
-          this.router.navigate(['/admin']);}//weiterleitung admin
-        else {
-          this.router.navigate(['/profil']);//weiterleitung kandidat
-        }
+
+        setTimeout(() => {
+          this.success = '';
+          if (antwort.rolle === 'ADMIN') {
+            this.router.navigate(['/admin']);
+          } else {
+            this.router.navigate(['/profil']);
+          }
+        }, 1500);
       },
+
+
+      //alle fehlermeldungen vom backend
       error: (e) => {
         const err = e?.error;
+        console.log('Login-Fehler vom Backend:', err);
 
-        // wenn Backend nur einen Text schickt → nicht den hässlichen Spring-Text anzeigen
-        if (typeof err === 'string') {
-          this.error = 'Login fehlgeschlagen. Bitte überprüfe deine Eingaben.';
+        //objekt nachricht
+        if (err && typeof err === 'object' && 'nachricht' in err && err.nachricht) {
+          this.error = err.nachricht as string;
           return;
         }
 
-        //Backend Objekt liefertdannachricht oder message nehmen
-        if (err?.nachricht) {
-          this.error = err.nachricht;
+        // standard validtaion
+        if (err && Array.isArray(err.errors) && err.errors.length > 0 && err.errors[0].defaultMessage) {
+          this.error = err.errors[0].defaultMessage;
           return;
         }
 
-        if (err?.message) {
-          this.error = err.message;
+        // generisches message feld
+        if (err && typeof err === 'object' && 'message' in err && err.message) {
+          this.error = err.message as string;
           return;
         }
 
-        //generische Meldung
-        this.error = 'Login fehlgeschlagen';
+        //backend gibt nur text zurück
+        if (typeof err === 'string' && err.trim().length > 0) {
+          this.error = err;
+          return;
+        }
+
+        //wenn kein klarer fehlertext erkennbar
+        this.error = '';
       }
-
-    }).add(() => this.submitting = false);
+      //submitting wieder auf false egal ob erfolg oder fehler damit button wieder aktiv ist
+    }).add(() => {
+      this.submitting = false;
+    });
   }
-
-
 }
