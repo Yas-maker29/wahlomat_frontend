@@ -30,6 +30,10 @@ export const routes: Routes = [
     path: 'profil',
     loadComponent: () =>
       import('./pages/profil/profil').then(m => m.ProfilComponent)
+  },{
+    path: 'waehler',
+    loadComponent: () =>
+      import('./pages/waehler/waehler').then(m => m.WaehlerComponent)
   },
   {
     path: '**',
