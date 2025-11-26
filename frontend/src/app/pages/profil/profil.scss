@@ -17,7 +17,7 @@
   overflow: hidden;
 }
 
-
+/* Gleicher Hintergrund-Glas-Effekt wie Login */
 .auth-main::before {
   content: '';
   position: absolute;
@@ -45,10 +45,10 @@
   padding: 20px;
 }
 
-
+/* Gleiche Form wie Login */
 .profile-container {
   width: 100%;
-  max-width: 1000px; 
+  max-width: 1000px; // wie Login-Form
   padding: 50px;
   display: flex;
   flex-direction: column;
@@ -107,7 +107,7 @@
   font-size: 1rem;
 }
 
-
+/* ==== HÜBSCHE INFO-BOX (textarea statt input) ==== */
 .info-section {
   margin-top: 20px;
 
@@ -175,6 +175,32 @@
   background-color: #777;
 }
 
+/* Dark Mode */
+body.dark-mode .auth-page {
+  background-color: #1a1a1a;
+}
+
+body.dark-mode .auth-main::before {
+  opacity: 0.8;
+}
+
+body.dark-mode .profile-container {
+  background: rgba(44, 44, 44, 0.7);
+  border: 1px solid rgba(68, 68, 68, 0.7);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode .form-group input {
+  background-color: #3a3a3a;
+  border-color: #555;
+  color: #e0e0e0;
+}
+
+body.dark-mode .info-section h3 {
+  color: #fff;
+}
+
+/* Responsive */
 @media (max-width: 768px) {
   .profile-body {
     flex-direction: column;
@@ -216,7 +242,7 @@
     background-color: rgba(255, 255, 255, 0.3);
   }
 
-
+  /* Für Dark Mode */
   body.dark-mode .profile-actions .btn {
     background-color: rgba(255, 255, 255, 0.1);
   }
@@ -258,7 +284,7 @@
   text-align: center;
 }
 
-
+/* echtes <input type="file"> verstecken */
 .upload-btn input[type='file'] {
   display: none;
 }

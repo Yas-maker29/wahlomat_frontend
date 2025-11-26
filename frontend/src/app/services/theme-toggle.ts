@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class ThemeToggle {
   private readonly THEME_KEY = 'theme';
@@ -23,8 +23,10 @@ export class ThemeToggle {
     const savedTheme = localStorage.getItem(this.THEME_KEY);
 
     if (savedTheme) {
+      // Der Benutzer hat bereits ein Theme gewählt → verwende das
       this.applyTheme(savedTheme as 'light' | 'dark');
     } else {
+      // Kein eigenes Theme gewählt → verwende Systemvoreinstellung
       const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
       const systemTheme = systemPrefersDark ? 'dark' : 'light';
       this.applyTheme(systemTheme);

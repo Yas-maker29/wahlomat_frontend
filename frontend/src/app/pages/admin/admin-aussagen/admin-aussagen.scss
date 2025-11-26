@@ -1,6 +1,10 @@
+/* ==========================================================================
+   Admin Aussagen Page Styles (vereinfacht & sicher)
+   ========================================================================== */
 
+// Hauptcontainer fuer die Seite
 .admin-page {
-
+  // Stellt sicher, dass die Seite mindestens den gesamten Bildschirmfuellbereich einnimmt
   min-height: 100vh;
   min-width: 100vw;
   display: flex;
@@ -12,7 +16,7 @@
   overflow: hidden;
 }
 
-
+// Unscharfer Hintergrund
 .admin-page::before {
   content: '';
   position: absolute;
@@ -20,16 +24,16 @@
   left: 0;
   width: 100%;
   height: 100%;
-
+  // Hintergrundbild zentriert, deckend, mit festem Scroll-Verhalten
   background: url('../../../../../public/img/background.png') center/cover fixed;
-
+  // Filter fuer unscharfen Effekt (Glas-Design)
   filter: blur(5px);
   z-index: -1;
 }
 
-
+// Karte fuer die Aussagenverwaltung
 .admin-card {
-
+  // Halbtransparenter Hintergrund fuer Glas-Effekt
   background: rgba(44, 44, 44, 0.5);
   backdrop-filter: blur(15px);
   -webkit-backdrop-filter: blur(15px);
@@ -38,39 +42,39 @@
   border-radius: 15px;
   padding: 40px;
   width: 100%;
-  max-width: 800px; 
-  color: #f0f0f0; 
+  max-width: 800px; // Maximalbreite fuer bessere Lesbarkeit
+  color: #f0f0f0; // Helle Textfarbe
   position: relative;
   z-index: 1;
 }
 
-
+// Stil fuer die Ueberschrift innerhalb der Karte
 .admin-card h1 {
   font-size: 2rem;
   margin-bottom: 10px;
-  color: #fff; 
+  color: #fff; // Weiße Farbe fuer Kontrast
 }
 
-
+// Stil fuer den Informations-Text unter der Ueberschrift
 .admin-card .info-text {
   color: #e0e0e0; // Helle Graufarbe
   margin-bottom: 30px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1); 
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1); // Duenne Trennlinie
   padding-bottom: 15px;
 }
 
-
+// Container fuer die Steuerungselemente (Buttons)
 .controls {
   display: flex;
-  gap: 15px; 
+  gap: 15px; // Abstand zwischen den Buttons
   margin-bottom: 25px;
 }
 
-
+// Allgemeiner Button-Stil fuer Symbol-Buttons
 .btn-icon {
   display: flex;
   align-items: center;
-  background-color: var(--color-primary); 
+  background-color: var(--color-primary); // Nutzt CSS-Variable fuer einheitliche Farben
   color: var(--color-text-light);
   border: none;
   padding: 10px 15px;
@@ -86,27 +90,27 @@
   }
 }
 
-
+// Hover-Effekt fuer Buttons, aber nur wenn nicht deaktiviert
 .btn-icon:hover:not([disabled]) {
-  background-color: #619e00; 
+  background-color: #619e00; // Dunkleres Grün
 }
 
-
+// Spezieller Stil fuer den Loeschmodus-Button
 .delete-mode {
-  background-color: #dc3545; 
+  background-color: #dc3545; // Rot
 }
 
 .delete-mode:hover:not([disabled]) {
-  background-color: #c82333; 
+  background-color: #c82333; // Dunkleres Rot
 }
 
-
+// Deaktivierter Button-Stil
 .btn-icon[disabled] {
   opacity: 0.6;
   cursor: not-allowed;
 }
 
-
+// Formular fuer das Hinzufuegen einer Aussage
 .add-form {
   display: flex;
   flex-direction: column;
@@ -115,13 +119,13 @@
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 5px;
   margin-bottom: 20px;
-  background-color: rgba(255, 255, 255, 0.1); 
+  background-color: rgba(255, 255, 255, 0.1); // Leicht transparenter Hintergrund
 }
 
-
+// Eingabefeld fuer die neue Aussage
 .aussage-input {
   padding: 10px;
-  border: 1px solid var(--color-input-border); 
+  border: 1px solid var(--color-input-border); // Nutzt CSS-Variable
   border-radius: 4px;
   font-size: 1em;
   background-color: var(--color-input-bg);
@@ -129,21 +133,21 @@
   transition: border-color 0.3s, box-shadow 0.3s;
 }
 
-
+// Fokus-Stil fuer das Eingabefeld
 .aussage-input:focus {
   border-color: var(--color-input-focus-border);
   outline: none;
   box-shadow: 0 0 0 3px rgba(118, 185, 0, 0.2);
 }
 
-
+// Container fuer die Aktionen im Formular (Speichern/Abbrechen)
 .form-actions {
   display: flex;
-  justify-content: flex-end; 
+  justify-content: flex-end; // Buttons rechtsbuendig
   gap: 10px;
 }
 
-
+// Stil fuer den Speichern-Button
 .btn-primary {
   background-color: var(--color-primary);
   color: var(--color-text-light);
@@ -163,7 +167,7 @@
   cursor: not-allowed;
 }
 
-
+// Stil fuer den Abbrechen-Button
 .btn-secondary {
   background-color: var(--color-secondary-gray);
   color: var(--color-text-light);
@@ -178,17 +182,17 @@
   background-color: #959595;
 }
 
-
+// Container fuer die Liste der Aussagen
 .aussagen-list {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-
+// Einzelnes Aussagen-Element
 .aussage-item {
   display: flex;
-  justify-content: space-between; 
+  justify-content: space-between; // Text links, Button rechts
   align-items: center;
   padding: 10px 15px;
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -201,19 +205,19 @@
   background-color: rgba(255, 255, 255, 0.1);
 }
 
-
+// Stil fuer den Text der Aussage
 .aussage-text {
-  flex-grow: 1; 
+  flex-grow: 1; // Nimmt den verfuegbaren Platz ein
   color: #f0f0f0;
 }
 
-
+// Container fuer Loesch-Buttons (falls spaeter mehrere Aktionen kommen)
 .delete-actions {
   display: flex;
   gap: 10px;
 }
 
-
+// Button fuer das Loeschen einer Aussage
 .btn-danger {
   background-color: #dc3545;
   color: var(--color-text-light);
@@ -228,7 +232,7 @@
   background-color: #c82333;
 }
 
-
+// Nachricht, wenn keine Aussagen vorhanden sind
 .no-aussagen {
   text-align: center;
   color: #b0b0b0;
@@ -238,7 +242,8 @@
   margin-top: 20px;
 }
 
-
+/* Modal Styles */
+// Container fuer das Bestaetigungsmodal
 .confirm-modal {
   position: fixed;
   top: 0;
@@ -248,12 +253,12 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 1000; 
+  z-index: 1000; // Sehr hoher Index, damit es ueber allem steht
 }
 
-
+// Inhalt des Modals
 .modal-content {
-  background: rgba(44, 44, 44, 0.9); 
+  background: rgba(44, 44, 44, 0.9); // Dunkler Hintergrund mit Transparenz
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   padding: 20px;
@@ -265,7 +270,7 @@
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
-
+// Container fuer die Buttons im Modal
 .modal-buttons {
   margin-top: 20px;
   display: flex;
@@ -299,14 +304,54 @@
   background-color: #5a6268;
 }
 
-
+// Hintergrund-Dunkelung fuer das Modal
 .modal-backdrop {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0,0,0,0.6); 
-  z-index: 999; 
+  background: rgba(0,0,0,0.6); // Dunkler Hintergrund fuer Modal
+  z-index: 999; // Etwas niedriger als das Modal
 }
 
+/* Dark Mode */
+// Anpassungen fuer den Dark Mode
+body.dark-mode .admin-page {
+  background: #1a1a1a;
+}
+
+body.dark-mode .admin-page::before {
+  background: url('../../../../../public/img/background.png') center/cover fixed;
+  filter: blur(5px) brightness(0.8); // Dunklerer Filter
+}
+
+body.dark-mode .admin-card {
+  background: rgba(44, 44, 44, 0.7);
+  border: 1px solid rgba(68, 68, 68, 0.7);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode .aussage-item {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+body.dark-mode .aussage-item:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+body.dark-mode .aussage-text {
+  color: #e0e0e0; // Hellgraue Textfarbe
+}
+
+body.dark-mode .no-aussagen {
+  color: #a0a0a0;
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+body.dark-mode .aussage-input {
+  background-color: #3a3a3a;
+  border-color: #555;
+  color: #e0e0e0;
+}

@@ -1,0 +1,129 @@
+<!-- Diese Datei beinhaltet den HTML-Code fuer die Registrierungsseite. -->
+<!-- Sie enthaelt zwei Hauptformulare: eines zur Ueberpruefung des Zugangsschluessels und eines fuer die eigentliche Registrierung. -->
+
+<!-- Header und Navigation sind identisch zur Login-Seite -->
+<body class="auth-page">
+<header class="header">
+  <div class="container">
+    <div class="logo">HTWahl-O-Mat</div>
+    <nav class="nav">
+      <a routerLink="/">Startseite </a>
+      <a routerLink="/register">Registrieren</a>
+      <a routerLink="/login">Login</a>
+      <!-- Button zum Umschalten des Themes. '(click)="toggleTheme()"' ruft die Methode in register.ts auf. -->
+      <button id="theme-toggle" class="theme-toggle" (click)="toggleTheme()" aria-label="Toggle theme">
+        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="auth-main">
+  <div class="auth-content">
+
+    <!-- Formular zur Eingabe des Zugangsschluessels (Einmalpasswort) -->
+    <div class="register-form-container">
+      <h2>Zugangsschlüssel eingeben</h2>
+      <form class="modern-form">
+        <div class="form-group">
+          <!-- Eingabefeld fuer den Schluessel. '[(ngModel)]="accessKey"' bindet den Wert an die Variable 'accessKey' in register.ts -->
+          <input type="password" placeholder="Zugangsschlüssel" [(ngModel)]="accessKey" name="accessKey" required>
+        </div>
+        <!-- Button zur Bestaetigung. '(click)="checkAccess()"' ruft die Methode in register.ts auf, die den Schluessel an das Backend sendet. -->
+        <button type="button" class="btn btn-primary" (click)="checkAccess()">Bestätigen</button>
+        <!-- Fehlermeldung. '*ngIf="error"' zeigt den Absatz nur an, wenn die Variable 'error' in register.ts einen Wert hat. -->
+        <p *ngIf="accessError" class="error">{{ accessError }}</p>
+      </form>
+    </div>
+
+    <!-- Formular fuer die eigentliche Registrierung. -->
+    <!-- '*ngIf="accessGranted"' zeigt diesen Container nur an, wenn die Variable 'accessGranted' (nach erfolgreicher Schluesselpruefung) true ist. -->
+    <div *ngIf="accessGranted" class="register-form-container">
+      <h2>Registrieren</h2>
+      <!-- Das Registrierungsformular. -->
+      <!-- '#registerForm="ngForm"' erstellt eine lokale Variable, die das Formular-Objekt repraesentiert. -->
+      <!-- '(ngSubmit)="submitRegister(registerForm)"' ruft die Methode 'submitRegister' in register.ts auf, wenn das Formular abgeschickt wird. -->
+      <form #registerForm="ngForm" (ngSubmit)="submitRegister(registerForm)" class="modern-form">
+
+        <!-- Eingabefeld fuer den Vornamen -->
+        <!-- '[(ngModel)]="firstName"' bindet den Wert. -->
+        <!-- '#firstNameRef="ngModel"' erstellt eine Referenz auf das Input-Feld, um dessen Status zu pruefen. -->
+        <!-- '*ngIf="firstNameRef.invalid && firstNameRef.touched"' zeigt eine Fehlermeldung, wenn das Feld ungueltig und beruehrt wurde. -->
+        <div class="form-group">
+          <label for="firstName">Vorname</label>
+          <input type="text" id="firstName" name="firstName" [(ngModel)]="firstName" #firstNameRef="ngModel" required>
+          <p *ngIf="firstNameRef.invalid && firstNameRef.touched" class="error">Bitte Vorname eingeben</p>
+        </div>
+
+        <!-- Eingabefeld fuer den Nachnamen (gleiche Logik wie Vorname) -->
+        <div class="form-group">
+          <label for="lastName">Nachname</label>
+          <input type="text" id="lastName" name="lastName" [(ngModel)]="lastName" #lastNameRef="ngModel" required>
+          <p *ngIf="lastNameRef.invalid && lastNameRef.touched" class="error">Bitte Nachname eingeben</p>
+        </div>
+
+        <!-- Eingabefeld für die E-Mail (gleiche Logik) -->
+        <div class="form-group">
+          <label for="email">E-Mail</label>
+          <input type="email" id="email" name="email" [(ngModel)]="email" #emailRef="ngModel" required>
+          <p *ngIf="emailRef.invalid && emailRef.touched" class="error">Bitte gültige E-Mail eingeben</p>
+        </div>
+
+        <!-- Eingabefeld für das Passwort (gleiche Logik) -->
+        <div class="form-group">
+          <label for="password">Passwort</label>
+          <input type="password" id="password" name="password" [(ngModel)]="password" #passwordRef="ngModel" required>
+          <p *ngIf="passwordRef.invalid && passwordRef.touched" class="error">Bitte Passwort eingeben</p>
+        </div>
+        <!-- Allgemeine Fehlermeldung vom Server -->
+        <p *ngIf="registerError" class="error">{{ registerError }}</p>
+
+        <p *ngIf="success" class="success">
+          <span style="font-size:1.2rem;">✔</span> {{ success }} für {{ email }}
+        </p>
+
+
+        <!-- Der Submit-Button für die Registrierung -->
+        <button type="submit" class="btn btn-primary">Registrieren</button>
+      </form>
+    </div>
+
+
+    <!-- Bilderstreifen -->
+    <div class="strips-container">
+      <div class="strip-column column-1">
+        <div class="strip-content">
+          <div class="strip-item"><img src="/img/strip_1.jpg" alt="Image 1"></div>
+          <div class="strip-item"><img src="/img/strip_3.jpg" alt="Image 3"></div>
+          <div class="strip-item"><img src="/img/strip_5.jpg" alt="Image 5"></div>
+          <div class="strip-item"><img src="/img/strip_2.jpg" alt="Image 2"></div>
+          <div class="strip-item"><img src="/img/strip_4.jpg" alt="Image 4"></div>
+        </div>
+      </div>
+      <div class="strip-column column-2">
+        <div class="strip-content">
+          <div class="strip-item"><img src="/img/strip_2.jpg" alt="Image 2"></div>
+          <div class="strip-item"><img src="/img/strip_4.jpg" alt="Image 4"></div>
+          <div class="strip-item"><img src="/img/strip_1.jpg" alt="Image 1"></div>
+          <div class="strip-item"><img src="/img/strip_3.jpg" alt="Image 3"></div>
+          <div class="strip-item"><img src="/img/strip_5.jpg" alt="Image 5"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+</body>

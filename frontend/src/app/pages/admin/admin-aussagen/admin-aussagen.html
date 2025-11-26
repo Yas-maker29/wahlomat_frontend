@@ -1,30 +1,64 @@
+<!-- header der Anwendung mit Logo, Navigation und Theme-Toggle -->
+<header class="header">
+  <div class="container">
+    <div class="logo">HTWahl-O-Mat</div>
+    <nav class="nav">
+      <a routerLink="/">Startseite </a>
+      <a routerLink="/register">Registrieren</a>
+      <a routerLink="/login">Login</a>
+      <!-- Button zum Umschalten des Themes. '(click)="toggleTheme()"'  -->
+      <button id="theme-toggle" class="theme-toggle" (click)="toggleTheme()" aria-label="Toggle theme">
+        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<!-- Hauptcontainer fuer die Admin-Seite -->
 <div class="admin-page">
-
+  <!-- Karte fuer das Design der Aussagenverwaltung -->
   <div class="admin-card">
-
+    <!-- Innerer Container fuer die Aussagen -->
     <div class="aussagen-container">
-
+      <!-- Kopfzeile mit Titel und Erklaerung -->
       <div class="aussagen-header">
         <h1>Aussagen verwalten</h1>
         <p class="info-text">Hier können Sie die Aussagen für den HTWahl-O-Mat hinzufügen und löschen.</p>
       </div>
 
+      <!-- Steuerungselemente fuer Hinzufuegen und Loeschen -->
       <div class="controls">
-
+        <!-- Button zum Starten des Hinzufuege-Modus -->
+        <!-- Ist deaktiviert, wenn gerade hinzugefuegt oder geloescht wird -->
         <button class="btn-icon"
                 (click)="startAdding()"
                 [disabled]="isAdding || isDeleting">
           <span class="icon">+</span> Aussage hinzufügen
         </button>
 
-
+        <!-- Button zum Starten des Loesch-Modus -->
+        <!-- Ist deaktiviert, wenn hinzugefuegt wird, geloescht wird oder keine Aussagen vorhanden sind -->
         <button class="btn-icon delete-mode"
                 (click)="startDeleting()"
                 [disabled]="isAdding || isDeleting || aussagen.length === 0">
           <span class="icon">X</span> Löschmodus
         </button>
 
-
+        <!-- Abbrechen-Button, der direkt neben dem Löschmodus-Button erscheint, wenn isDeleting true ist -->
+        <!-- Wird nur angezeigt, wenn der Loeschmodus aktiv ist -->
         <button class="btn-icon abbrechen"
                 (click)="cancelDeleting()"
                 *ngIf="isDeleting"
@@ -33,7 +67,7 @@
         </button>
       </div>
 
-
+      <!-- Neue Aussage -->
       <div *ngIf="isAdding" class="add-form">
         <input type="text"
                [(ngModel)]="newAussage"
@@ -47,11 +81,12 @@
         </div>
       </div>
 
+      <!-- Liste -->
       <div class="aussagen-list">
         <div *ngFor="let aussage of aussagen" class="aussage-item">
           <span class="aussage-text">{{ aussage.inhalt }}</span>
 
-
+          <!-- Loeschen-Button erscheint direkt neben der Aussage, sobald Loeschmodus aktiv ist -->
           <button class="btn-danger"
                   *ngIf="isDeleting"
                   (click)="deleteAussage(aussage)">
@@ -66,7 +101,7 @@
     </div>
   </div>
 
-
+  <!-- Bestaetigungsmodal -->
   <div *ngIf="showConfirmDelete" class="confirm-modal">
     <div class="modal-content">
       <h3>Sind Sie sich sicher?</h3>
@@ -78,6 +113,6 @@
     </div>
   </div>
 
-
+  <!-- Dunkle Hintergrund-Dunkelung -->
   <div *ngIf="showConfirmDelete" class="modal-backdrop" (click)="cancelDeleteModal()"></div>
 </div>
