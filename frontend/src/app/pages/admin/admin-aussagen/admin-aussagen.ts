@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { ThemeToggle } from '../../../services/theme-toggle';
 import { AuthService } from '../../../services/auth.service';
 import { Aussage, AussageService } from '../../../services/aussage.service'; // Importieret den neuen Service und das Interface
@@ -38,6 +38,7 @@ export class AdminAussagen implements OnInit { // Implementiere OnInit fuer das 
   // - AuthService: um die Admin-ID zu erhalten
   // - AussageService: um mit dem Backend zu kommunizieren
   constructor(
+    private router: Router,
     private themeService: ThemeToggle,
     private auth: AuthService,
     private aussageService: AussageService // Injiziere den neuen AussageService
@@ -168,5 +169,11 @@ export class AdminAussagen implements OnInit { // Implementiere OnInit fuer das 
   // Ruft den ThemeToggle-Service auf, um zwischen Hell- und Dunkelmodus zu wechseln
   toggleTheme(): void {
     this.themeService.toggleTheme();
+  }
+
+  // Methode zum Ausloggen des Admins
+  logout(): void {
+    this.auth.logout();
+    this.router.navigate(['/login']);
   }
 }

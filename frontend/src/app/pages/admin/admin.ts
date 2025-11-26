@@ -40,4 +40,10 @@ export class Admin {
   goToAussagen(): void {
     this.router.navigate(['/admin/aussagen']);
   }
+
+  // Methode zum Ausloggen des Admins
+  logout(): void {
+    this.auth.logout();
+    this.router.navigate(['/login']);
+  }
 }

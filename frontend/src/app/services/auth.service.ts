@@ -72,6 +72,11 @@ export class AuthService {
     localStorage.removeItem('auth_nachname');
   }
 
+  // Logout: Löscht alle gespeicherten Login-Informationen
+  logout(): void {
+    this.clearLoginInfo();
+  }
+
   // Holt Vorname + Nachname des Kandidaten über die gespeicherte ID
   // Erwartete Backend-Route: GET /api/profil/kandidaten/{id}/name
   getKandidatenName(): Observable<{ vorname: string; nachname: string }> {
