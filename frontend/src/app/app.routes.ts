@@ -1,42 +1,35 @@
 import { Routes } from '@angular/router';
-
+import { Home } from './pages/home/home';
+import { Login } from './pages/login/login';
+import { Register } from './pages/register/register';
+import { Voting } from './pages/voting/voting';
+import { Admin } from './pages/admin/admin';
+import { AdminAussagen } from './pages/admin/admin-aussagen/admin-aussagen';
+import { ProfilComponent } from './pages/profil/profil';
+import { NoNavbar } from './Layouts/no-navbar/no-navbar';
+import { YesNavbar } from './Layouts/yes-navbar/yes-navbar';
 export const routes: Routes = [
+  { path: '', component: Home },
   {
     path: '',
-    loadComponent: () =>
-      import('./pages/home/home').then(m => m.Home)
+    component: YesNavbar,
+    children: [
+      { path: 'login', component: Login },
+      { path: 'register', component: Register },
+      { path: 'profil', component: ProfilComponent },
+      { path: 'vote', component: Voting },
+    ],
   },
+
   {
-    path: 'login',
-    loadComponent: () =>
-      import('./pages/home/login/login').then(m => m.Login)
+    path: '',
+    component: NoNavbar,
+    children: [
+      { path: 'home', component: Home },
+      { path: 'admin', component: Admin },
+      { path: 'admin/aussagen', component: AdminAussagen },
+    ],
   },
-  {
-    path: 'register',
-    loadComponent: () =>
-      import('./pages/home/register/register').then(m => m.Register)
-  },
-  {
-    path: 'admin',
-    loadComponent: () =>
-      import('./pages/admin/admin').then(m => m.Admin)
-  },
-  {
-    path: 'admin/aussagen',
-    loadComponent: () =>
-      import('./pages/admin/admin-aussagen/admin-aussagen').then(m => m.AdminAussagen)
-  },
-  {
-    path: 'profil',
-    loadComponent: () =>
-      import('./pages/profil/profil').then(m => m.ProfilComponent)
-  },{
-    path: 'waehler',
-    loadComponent: () =>
-      import('./pages/waehler/waehler').then(m => m.WaehlerComponent)
-  },
-  {
-    path: '**',
-    redirectTo: ''
-  }
+
+  { path: '**', redirectTo: '/home' },
 ];

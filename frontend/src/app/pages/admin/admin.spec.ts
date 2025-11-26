@@ -14,7 +14,7 @@ describe('Admin', () => {
 
     fixture = TestBed.createComponent(Admin);
     component = fixture.componentInstance;
-    fixture.detectChanges();
+    await fixture.whenStable();
   });
 
   it('should create', () => {
