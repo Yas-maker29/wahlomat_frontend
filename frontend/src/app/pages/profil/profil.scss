@@ -288,3 +288,13 @@ body.dark-mode .info-section h3 {
 .upload-btn input[type='file'] {
   display: none;
 }
+
+.info-message {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: #d9534f; /* Standard rot für Fehler */
+}
+
+.info-locked .info-message {
+  color: #28a745; /* grün bei Erfolg, wenn Freitext gespeichert */
+}
