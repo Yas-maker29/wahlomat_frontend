@@ -6,8 +6,9 @@ import { Observable } from 'rxjs';
 export interface Aussage {
   id: string;
   inhalt: string;
-  answer?: 'zustimmung' | 'neutral' | 'ablehnung' | null;
-  
+  punktzahl: number;
+  maxPunktzahl: number;
+  answer: number | null;
 }
 
 @Injectable({ providedIn: 'root' })
