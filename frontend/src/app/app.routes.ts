@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { authGuard, adminGuard, kandidatGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
   {
@@ -19,9 +20,10 @@ export const routes: Routes = [
   {
     path: 'admin',
     loadComponent: () =>
-      import('./pages/admin/admin').then(m => m.Admin)
+      import('./pages/admin/admin').then(m => m.Admin),
+    canActivate: [adminGuard]
   },
-   {
+  {
     path: 'voting',
     loadComponent: () =>
       import('./pages/voting/voting').then(m => m.Voting)
@@ -29,12 +31,14 @@ export const routes: Routes = [
   {
     path: 'admin/aussagen',
     loadComponent: () =>
-      import('./pages/admin/admin-aussagen/admin-aussagen').then(m => m.AdminAussagen)
+      import('./pages/admin/admin-aussagen/admin-aussagen').then(m => m.AdminAussagen),
+    canActivate: [adminGuard]
   },
   {
     path: 'profil',
     loadComponent: () =>
-      import('./pages/profil/profil').then(m => m.ProfilComponent)
+      import('./pages/profil/profil').then(m => m.ProfilComponent),
+    canActivate: [kandidatGuard]
   },{
     path: 'waehler',
     loadComponent: () =>
@@ -44,5 +48,5 @@ export const routes: Routes = [
     path: '**',
     redirectTo: ''
   }
-   
+
 ];
