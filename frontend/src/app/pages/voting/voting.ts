@@ -1,68 +1,63 @@
-import { Component, OnInit, HostListener } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { ThemeToggle } from '../../services/theme-toggle';
+import { AuthService } from '../../services/auth.service';
 import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
-interface Aussage {
-  id: number;
-  name: string;
-  punktzahl: number;
-  maxPunktzahl: number;
-}
+import { Aussage, AussageService } from '../../services/aussage.service';
 
 @Component({
-  selector: 'app-voting',
+  selector: 'app-waehler',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [RouterLink, FormsModule, CommonModule],
   templateUrl: './voting.html',
-  styleUrl: './voting.scss',
+  styleUrls: ['./voting.scss']
 })
 export class Voting implements OnInit {
-  maxGesamtPunkte: number = 30;
-  aussagen: Aussage[] = [
-    { id: 1, name: '1. Erste Aussage: Bau eines neuen Parks', punktzahl: 0, maxPunktzahl: 10 },
-    {
-      id: 2,
-      name: '2. Zweite Aussage: Einführung von mehr Online-Kursen',
-      punktzahl: 0,
-      maxPunktzahl: 10,
-    },
-    {
-      id: 3,
-      name: '3. Dritte Aussage: Modernisierung der Bibliothek',
-      punktzahl: 0,
-      maxPunktzahl: 10,
-    },
-    {
-      id: 4,
-      name: '4. Vierte Aussage: Verbesserung der Mensa-Qualität',
-      punktzahl: 0,
-      maxPunktzahl: 10,
-    },
-  ];
+
   genutztePunkte: number = 0;
   isBewertungAbgeschlossen: boolean = false;
   isScrolledToBottom: boolean = false;
-  initialAussagen: Aussage[] = [];
 
-  constructor(private themeService: ThemeToggle) {}
+  statements: Aussage[] = [];
+  initialStatements: Aussage[] = [];   // <-- NEU
+  maxGesamtPunkte: number = 30;
+
+  constructor(
+    private themeService: ThemeToggle,
+    public auth: AuthService,
+    private aussagenService: AussageService
+  ) {}
 
   ngOnInit(): void {
-    // Deep copy the initial state of aussagen
-    this.initialAussagen = JSON.parse(JSON.stringify(this.aussagen));
-    this.berechneGenutztePunkte();
+    this.loadAussagen();
   }
 
-  @HostListener('window:scroll', ['$event'])
-  onScroll(event: Event) {
-    const windowHeight = window.innerHeight;
-    const documentHeight = document.documentElement.scrollHeight;
-    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+  loadAussagen() {
+    this.aussagenService.holeAlleAussagen().subscribe({
+      next: (data) => {
 
-    this.isScrolledToBottom = scrollTop + windowHeight >= documentHeight - 100;
+        // Statements laden
+        this.statements = data.map(a => ({
+          id: a.id,
+          inhalt: a.inhalt,
+          punktzahl: 0,
+          maxPunktzahl: 10,
+          answer: null
+        }));
+
+        // Kopie speichern für Reset
+        this.initialStatements = JSON.parse(JSON.stringify(this.statements));  // <-- NEU
+      },
+      error: (err) => console.error("Fehler beim Laden der Aussagen:", err)
+    });
   }
 
   berechneGenutztePunkte(): void {
-    this.genutztePunkte = this.aussagen.reduce((sum, aussage) => sum + aussage.punktzahl, 0);
+    this.genutztePunkte = this.statements.reduce(
+      (sum, aussage) => sum + aussage.punktzahl,
+      0
+    );
   }
 
   bewerteAussage(aussage: Aussage, punktzahl: number): void {
@@ -73,13 +68,18 @@ export class Voting implements OnInit {
       this.berechneGenutztePunkte();
     } else {
       alert(
-        `Sie können die maximale Gesamtpunktzahl von ${
-          this.maxGesamtPunkte
-        } nicht überschreiten. Verfügbare Punkte: ${
-          this.maxGesamtPunkte - (this.genutztePunkte - aussage.punktzahl)
-        }`
+        `Sie können die maximale Gesamtpunktzahl von ${this.maxGesamtPunkte} nicht überschreiten.
+        Verfügbare Punkte: ${this.maxGesamtPunkte - (this.genutztePunkte - aussage.punktzahl)}`
       );
     }
+  }
+
+  toggleTheme(): void {
+    this.themeService.toggleTheme();
+  }
+
+  select(index: number, answer: number) {
+    this.statements[index].answer = answer;
   }
 
   speichereBewertung(): void {
@@ -89,14 +89,10 @@ export class Voting implements OnInit {
     );
   }
 
-  toggleTheme(): void {
-    this.themeService.toggleTheme();
-  }
-
   abbrechen(): void {
-    // Reset aussagen to the initial state
-    this.aussagen = JSON.parse(JSON.stringify(this.initialAussagen));
+    this.statements = JSON.parse(JSON.stringify(this.initialStatements));  // <-- FIX
     this.berechneGenutztePunkte();
+
     alert('Die Bewertung wurde zurückgesetzt. Punkte und Kreise sind auf den Anfangszustand zurückgesetzt.');
   }
 }
