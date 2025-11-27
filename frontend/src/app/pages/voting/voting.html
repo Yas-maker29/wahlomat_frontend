@@ -48,22 +48,22 @@
       </div>
     </div>
 
-    <div *ngFor="let aussage of aussagen" class="glass-card aussage-item">
-      <div class="aussage-title">{{ aussage.name }}</div>
+    <div *ngFor="let item of statements; let index = index" class="glass-card aussage-item">
+      <div class="aussage-title">{{ item.inhalt }}</div>
       <div class="rating-circles">
         <div
-          *ngFor="let i of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]"
+          *ngFor="let punkt of [1,2,3,4,5,6,7,8,9,10]"
           class="circle"
-          [class.rated]="i <= aussage.punktzahl"
-          (click)="bewerteAussage(aussage, i)"
+          [class.rated]="punkt <= item.punktzahl"
+          (click)="bewerteAussage(item, punkt)"
         ></div>
       </div>
-      <b class="text-light">Aktuelle Punktzahl: {{ aussage.punktzahl }} / 10</b>
+      <b class="text-light">Aktuelle Punktzahl: {{ item.punktzahl }} / 10</b>
     </div>
   </div>
 </main>
 
-<button
+<button routerLink="/profil"
   class="btn btn-success reset-button"
   (click)="abbrechen()"
 >
