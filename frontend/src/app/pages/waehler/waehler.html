@@ -1,4 +1,4 @@
-<script src="waehler.ts"></script>
+
 <body class="auth-page">
 <header class="header">
   <div class="container">
@@ -33,37 +33,58 @@
 
 
 <main class="auth-main">
-<div class="wahl-container">
-  <h1>Wähle deine Positionen</h1>
-  <p>Bitte wähle deine Meinung zu den folgenden Aussagen:</p>
+  <div class="wahl-container">
+    <div class="page-header">
+      <h1 class="page-title">Aussage bewerten</h1>
 
-  <div class="aussagen-liste">
-    <div class="aussage" *ngFor="let item of statements; let i = index">
-      <h3>{{ item.inhalt }}</h3>
+      <div class="points-display-body">
+        <span class="points-text">genutzte Punkte:</span>
+        <span class="points-value">{{ genutztePunkte }} / {{ maxGesamtPunkte }}</span>
 
-      <div class="buttons">
-        <button
-          (click)="select(i, 'zustimmung')"
-          [class.active]="item.answer === 'zustimmung'">
-          Zustimmung
-        </button>
-
-        <button
-          (click)="select(i, 'neutral')"
-          [class.active]="item.answer === 'neutral'">
-          Neutral
-        </button>
-
-        <button
-          (click)="select(i, 'ablehnung')"
-          [class.active]="item.answer === 'ablehnung'">
-          Ablehnung
-        </button>
+        <div class="help-button-container">
+          <div class="help-button">
+            ?
+            <span class="tooltip-text"
+            >Dies ist die Abstimmungsseite. Sie haben maximal 30 Punkte, wählen Sie weise!</span
+            >
+          </div>
+        </div>
       </div>
     </div>
-  </div>
 
-  <button class="btn btn-primary" (click)="finish()">Weiter</button>
-</div>
+    <div class="aussagen-liste">
+      <div class="aussage" *ngFor="let item of statements; let index = index">
+        <h3>{{ item.inhalt }}</h3>
+
+        <div class="rating-circles">
+          <div
+            *ngFor="let punkt of [1,2,3,4,5,6,7,8,9,10]"
+            class="circle"
+            [class.rated]="punkt <= item.punktzahl"
+            (click)="bewerteAussage(item, punkt)"
+          ></div>
+        </div>
+
+        <b class="text-light">Aktuelle Punktzahl: {{ item.punktzahl }} / 10</b>
+      </div>
+
+    </div>
+
+
+  </div>
 </main>
-</body>
+<button routerLink="/"
+  class="btn btn-success reset-button"
+  (click)="abbrechen()"
+>
+  Abbrechen
+</button>
+
+<button
+  class="btn btn-primary save-button"
+  [class.center-button]="isScrolledToBottom"
+  (click)="speichereBewertung()"
+>
+  Matches anzeigen
+</button>
+
