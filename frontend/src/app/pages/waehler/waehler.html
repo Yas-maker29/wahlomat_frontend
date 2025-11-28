@@ -1,16 +1,18 @@
-
 <body class="auth-page">
+<!-- Hauptkopfbereich der Seite, enthält Logo, Navigation und Theme-Umschalter -->
 <header class="header">
   <div class="container">
     <div class="logo">HTWahl-O-Mat</div>
+
+    <!-- Navigation mit Angular routerLink für seitenloses Navigieren -->
     <nav class="nav">
-      <!--routerlink steuert angular nav ohne seitenreload-->
       <a routerLink="/">Startseite </a>
       <a routerLink="/register">Registrieren</a>
       <a routerLink="/login">Login</a>
-      <!--theme umschaltung-->
+
+      <!-- Button zum Umschalten zwischen Light- und Darkmode -->
       <button id="theme-toggle" class="theme-toggle" (click)="toggleTheme()" aria-label="Toggle theme">
-        <!--icons: anzeige nacg light dark mode gesteuert in styles css-->
+        <!-- Sonnen-Icon für Light Mode -->
         <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="5"></circle>
           <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -22,6 +24,8 @@
           <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
           <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
         </svg>
+
+        <!-- Mond-Icon für Dark Mode -->
         <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
         </svg>
@@ -31,55 +35,70 @@
 </header>
 
 
-
+<!-- Hauptbereich der Bewertungsseite -->
 <main class="auth-main">
   <div class="wahl-container">
+
+    <!-- Kopfzeile der Seite mit Titel und Punkteübersicht -->
     <div class="page-header">
       <h1 class="page-title">Aussage bewerten</h1>
 
       <div class="points-display-body">
+        <!-- Anzeige der bisher verwendeten Punkte -->
         <span class="points-text">genutzte Punkte:</span>
         <span class="points-value">{{ genutztePunkte }} / {{ maxGesamtPunkte }}</span>
 
+        <!-- Tooltip zur Erklärung des Punktesystems -->
         <div class="help-button-container">
           <div class="help-button">
             ?
-            <span class="tooltip-text"
-            >Dies ist die Abstimmungsseite. Sie haben maximal 30 Punkte, wählen Sie weise!</span
-            >
+            <span class="tooltip-text">
+                Dies ist die Abstimmungsseite. Sie haben maximal 30 Punkte, wählen Sie weise!
+              </span>
           </div>
         </div>
       </div>
     </div>
 
+
+    <!-- Liste aller Aussagen, die der Benutzer bewerten kann -->
     <div class="aussagen-liste">
+
+      <!-- Einzelne Aussage, Darstellung erfolgt dynamisch durch *ngFor -->
       <div class="aussage" *ngFor="let item of statements; let index = index">
         <h3>{{ item.inhalt }}</h3>
 
+        <!-- Bewertungskreise von 1 bis 10 -->
         <div class="rating-circles">
           <div
             *ngFor="let punkt of [1,2,3,4,5,6,7,8,9,10]"
             class="circle"
             [class.rated]="punkt <= item.punktzahl"
-            (click)="bewerteAussage(item, punkt)"
+          (click)="bewerteAussage(item, punkt)"
           ></div>
-        </div>
-
-        <b class="text-light">Aktuelle Punktzahl: {{ item.punktzahl }} / 10</b>
+        <!-- Markiert aktive Punkte -->
+        <!-- Klick setzt Punktzahl -->
       </div>
 
+      <!-- Aktuell zugewiesene Punkte pro Aussage -->
+      <b class="text-light">Aktuelle Punktzahl: {{ item.punktzahl }} / 10</b>
     </div>
+
+  </div>
 
 
   </div>
 </main>
+
+<!-- Abbrechen-Button, führt zur Startseite zurück -->
 <button routerLink="/"
-  class="btn btn-success reset-button"
-  (click)="abbrechen()"
+        class="btn btn-success reset-button"
+        (click)="abbrechen()"
 >
   Abbrechen
 </button>
 
+<!-- Button zum Speichern der Bewertung und Anzeigen der Matches -->
 <button
   class="btn btn-primary save-button"
   [class.center-button]="isScrolledToBottom"
@@ -87,4 +106,4 @@
 >
   Matches anzeigen
 </button>
-
+</body>
