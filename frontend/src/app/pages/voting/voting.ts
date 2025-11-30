@@ -1,123 +1,201 @@
-import { Component, OnInit } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { ThemeToggle } from '../../services/theme-toggle';
-import { AuthService } from '../../services/auth.service';
-import { RouterLink } from '@angular/router';
-import { CommonModule } from '@angular/common';
-import { Aussage, AussageService } from '../../services/aussage.service';
+import { Component, HostListener, OnInit } from '@angular/core'
+import { CommonModule } from '@angular/common'
+import { RouterModule } from '@angular/router'
+import { HttpClient } from '@angular/common/http'
+import { AuthService } from '../../services/auth.service'
+import { ThemeToggle } from '../../services/theme-toggle'
+
+
+//beide interface zeigen quasi wie der datensatz aussehen soll
+//also aussagetdo zb wie die aussage aus dem backend geliefert wird und statement auch bloß mit der eigenene punktzahl dazu
+interface AussageDto { id:string; inhalt:string }
+interface Statement extends AussageDto { punktzahl:number }
 
 @Component({
-  selector: 'app-waehler',
-  standalone: true,
-  imports: [RouterLink, FormsModule, CommonModule],
-  templateUrl: './voting.html',
-  styleUrls: ['./voting.scss']
+  selector:'app-voting',
+  standalone:true,
+  imports:[CommonModule,RouterModule],
+  templateUrl:'./voting.html',
+  styleUrl:'./voting.scss'
 })
 export class Voting implements OnInit {
+  //server
+  private readonly apiBase='http://localhost:8080'
+  private readonly apiApi=this.apiBase+'/api'
 
-  // Anzahl der bisher vergebenen Punkte (über alle Aussagen)
-  genutztePunkte: number = 0;
+//liste mit allen aussagen die man bewerten kann
+  statements:Statement[]=[]
 
-  // Wird gesetzt, nachdem der User auf "Bewertung speichern" klickt
-  isBewertungAbgeschlossen: boolean = false;
+  //wv punkte der kandidat bisher verteilt hat
+  genutztePunkte=0
 
-  // Steuert Styling des Buttons, wenn ans Seitenende gescrollt wird
-  isScrolledToBottom: boolean = false;
+ //höchstens 30 puntke insg verteilbar
+  maxGesamtPunkte=30
 
-  // Liste aller Aussagen, die bewertet werden sollen
-  statements: Aussage[] = [];
+  //ob button speichern ode rabrechen angezeigt wird  egrade
+  buttonsVisible=false
 
-  // Kopie der ursprünglichen Statements, um Reset zu ermöglichen
-  initialStatements: Aussage[] = [];
+//ob man aktuell speichern darf also nur genau dann wenn 30 punkte verteilt
+  darfSpeichern=false
 
-  // Maximal verfügbare Gesamtpunkte
-  maxGesamtPunkte: number = 30;
+  //wenn einmal endgültig gespeichert darf nichts mehr verändert werden
+  private bewertungFinal=false
 
-  constructor(
-    private themeService: ThemeToggle,
-    public auth: AuthService,
-    private aussagenService: AussageService
-  ) {}
+//genutzt erst wenn man ganz runter scrollt
+  isScrolledToBottom=false
 
-  ngOnInit(): void {
-    // Beim Laden der Seite direkt alle Aussagen vom Backend holen
-    this.loadAussagen();
+
+  //texte die oben als rückmeldung gezeigt werden
+  saveSuccessMessage:string|null=null
+  saveErrorMessage:string|null=null
+
+  //zugriff aud hilfsdienste
+  constructor(private http:HttpClient, private auth:AuthService, private themeService:ThemeToggle){}
+
+  ngOnInit(){ this.ladeAussagen() }//holt ausagen aus server
+
+//darkmode knopf
+  toggleTheme(){ this.themeService.toggleTheme() }
+
+  //erkennt ob ganz nach unten gescrollt
+  @HostListener('window:scroll',[]) onWindowScroll(){
+    const pos=window.innerHeight+window.scrollY
+    const height=document.body.offsetHeight
+    this.isScrolledToBottom = height-pos < 50
   }
 
-  // Lädt alle Aussagen über den Service
-  loadAussagen() {
-    this.aussagenService.holeAlleAussagen().subscribe({
-      next: (data) => {
+  //holt alle ausagen vom server und legt in die liste
+  private ladeAussagen(){
+    this.http.get<AussageDto[]>(`${this.apiApi}/aussagen`).subscribe({
+      next:data=>{
+        //jede aussage bekommt zusätzlich ein startwert für 0 punkte zb
+        this.statements=data.map(a=>({...a,punktzahl:0}))
 
-        // Backend-Daten mappen und lokale Struktur initialisieren
-        this.statements = data.map(a => ({
-          id: a.id,
-          inhalt: a.inhalt,
-          punktzahl: 0,       // Startpunktzahl = 0
-          maxPunktzahl: 10,   // Jede Aussage kann max. 10 Punkte erhalten
-          answer: null
-        }));
-
-        // Tiefenkopie speichern, um später zurücksetzen zu können
-        this.initialStatements = JSON.parse(JSON.stringify(this.statements));
+//dalls es schon gespeicherte bewertungen gib aus dem browser
+        this.ladeBewertungenAusLocalStorage()
+  //falls schon einmal final gespeichert wurde
+        this.ladeFinalStatusAusLocalStorage()
+//rechnet aus wv punkte bisher genutzt wurden
+        this.berechneGenutztePunkte()
       },
-      error: (err) => console.error("Fehler beim Laden der Aussagen:", err)
-    });
+      error:err=>console.error('Fehler beim Laden der Aussagen:',err)
+    })
+  }
+//schlüsselname im speicher für bewertungen
+  private getRatingsKey(){ const id=this.auth.getId(); return id?`kandidat-ratings-${id}`:null }
+  //schlüsselname für finalen status
+  private getFinalKey(){ const id=this.auth.getId(); return id?`kandidat-ratings-final-${id}`:null }
+
+  //lädt alte bewertungen aus dem browser falls es diese gab
+  private ladeBewertungenAusLocalStorage(){
+    const key=this.getRatingsKey(); if(!key)return
+    const raw=localStorage.getItem(key); if(!raw)return
+    try{
+      const saved=JSON.parse(raw)
+      //man geht jede aussage durch und setzen die punktzahl
+      for(const s of this.statements) s.punktzahl=saved[s.id]??0
+    }catch(e){ console.warn('Fehler beim Lesen von LocalStorage',e) }
   }
 
-  // Summiert alle vergebenen Punkte der User-Bewertung
-  berechneGenutztePunkte(): void {
-    this.genutztePunkte = this.statements.reduce(
-      (sum, aussage) => sum + aussage.punktzahl,
-      0
-    );
+  //prüft ob man früher schonmal final gepspeichert hat
+  private ladeFinalStatusAusLocalStorage(){
+    const k=this.getFinalKey(); if(!k)return
+    this.bewertungFinal=localStorage.getItem(k)==='true'
+    if(this.bewertungFinal) this.buttonsVisible=false
+  }
+//speichert die aktuelle punktebverteilung im browser
+  private speichereBewertungenInLocalStorage(){
+    const k=this.getRatingsKey(); if(!k)return
+    const daten:any={}
+    for(const s of this.statements){ if(s.punktzahl>0) daten[s.id]=s.punktzahl }
+    localStorage.setItem(k,JSON.stringify(daten))
   }
 
-  // Wird aufgerufen, wenn der User auf einen Bewertungskreis klickt
-  bewerteAussage(aussage: Aussage, punktzahl: number): void {
+  //merkt sich dass final gespeichert wurde
+  private speichereFinalStatusInLocalStorage(){
+    const k=this.getFinalKey(); if(!k)return
+    localStorage.setItem(k,'true')
+  }
 
-    // Berechnung, ob die neue Bewertung das Punktelimit überschreiten würde
-    const neueGesamtPunkte = this.genutztePunkte - aussage.punktzahl + punktzahl;
+  //wenn man auf kreis klickt:
+  bewerteAussage(item:Statement,p:number){
+    if(this.bewertungFinal)return//nichts mehr ändern nach final speichern
+    if(p<0||p>10)return//nur zahlen zwischen 0-10 erlaubt
 
-    if (neueGesamtPunkte <= this.maxGesamtPunkte) {
-      // Bewertung ist gültig → Punkten übernehmen
-      aussage.punktzahl = punktzahl;
-      this.berechneGenutztePunkte();
-    } else {
-      // Nutzer wurde über das Punktelimit informiert
-      alert(
-        `Sie können die maximale Gesamtpunktzahl von ${this.maxGesamtPunkte} nicht überschreiten.
-        Verfügbare Punkte: ${this.maxGesamtPunkte - (this.genutztePunkte - aussage.punktzahl)}`
-      );
+    //wenn zb auf 1 klickt und da aber 1 schon war dann auf 0 zurücksetzen
+    const ziel=(p===1&&item.punktzahl===1)?0:p
+
+    //neue gesamtsumme berechnen
+    const neu=this.genutztePunkte - (item.punktzahl||0) + ziel
+    if(neu>this.maxGesamtPunkte)return//nicht über 30 hinaus
+
+    item.punktzahl=ziel
+    this.saveSuccessMessage=null
+    this.saveErrorMessage=null
+    this.berechneGenutztePunkte()//neu berechnen
+    this.speichereBewertungenInLocalStorage()//und dann merken
+  }
+//rechnet zsm wv punkte isgesamt vergeben wurden
+  private berechneGenutztePunkte(){
+    this.genutztePunkte=this.statements.map(s=>s.punktzahl||0).reduce((a,b)=>a+b,0)
+    //darf speihern nur wenn man genau 30 pkt verteilt
+    this.darfSpeichern=this.genutztePunkte===this.maxGesamtPunkte
+
+    //anzeigen falls etwas bewertet wurde und noch nicht final ist
+    this.buttonsVisible=!this.bewertungFinal && this.genutztePunkte>0
+  }
+//ausgeführt wenn man auf bewertung speichern klick
+  speichereBewertung(){
+    const id=this.auth.getId()
+    if(!id){ this.saveErrorMessage='Keine Kandidaten-ID gefunden. Bitte erneut einloggen.'; return }
+
+    //falls nicht genau 30 pkt vergeben sind
+    if(!this.darfSpeichern){
+      this.saveErrorMessage=`Sie müssen genau ${this.maxGesamtPunkte} Punkte verteilen.`; return
+    }
+
+    //liste aller aussagen die pkt bekommen haben
+    const liste=this.statements.filter(s=>s.punktzahl>0)
+    const sum=liste.map(s=>s.punktzahl).reduce((a,b)=>a+b,0)
+
+    //wenn summe der punkte nicht 30 its
+    if(sum!==this.maxGesamtPunkte){
+      this.saveErrorMessage=`Sie müssen genau ${this.maxGesamtPunkte} Punkte verteilen.`; return
+    }
+
+    //wenn überhaupt keine aussage bewertet wurte
+    if(liste.length===0){ this.saveErrorMessage='Keine Bewertungen gesetzt.'; return }
+
+    //erfolgsmeldungz zeigen
+    this.saveErrorMessage=null
+    this.saveSuccessMessage='Bewertungen wurden gespeichert.'
+    this.bewertungFinal=true
+    this.buttonsVisible=false
+
+    //im browser merken dass endgültig gspeichert wurde
+    this.speichereFinalStatusInLocalStorage()
+    this.speichereBewertungenInLocalStorage()
+
+
+    //jetzt jede bewertung einzeln ans backend schicken
+    //falls server fehler UI trz gesperrt
+    for(const s of liste){
+      const body={ kandidatId:id, aussageId:s.id, punkte:s.punktzahl }
+      this.http.post(`${this.apiBase}/bewertungen`,body).subscribe({
+        next:()=>{},
+        error:err=>console.error('Fehler beim Speichern',s.id,err)
+      })
     }
   }
-
-  // Schaltet das Farbschema (Light/Dark Mode)
-  toggleTheme(): void {
-    this.themeService.toggleTheme();
-  }
-
-  // Alternative Auswahlmethode (falls irgendwo benutzt)
-  select(index: number, answer: number) {
-    this.statements[index].answer = answer;
-  }
-
-  // Speichert die Bewertung des Users (aktuell nur UI-basiert)
-  speichereBewertung(): void {
-    this.isBewertungAbgeschlossen = true;
-    alert(
-      `Bewertung erfolgreich gespeichert! Genutzte Punkte: ${this.genutztePunkte} von ${this.maxGesamtPunkte}.`
-    );
-  }
-
-  // Setzt alle Punkte, Kreise und Bewertungen zurück
-  abbrechen(): void {
-    // Wiederherstellen der gespeicherten Tiefenkopie
-    this.statements = JSON.parse(JSON.stringify(this.initialStatements));
-
-    // Punkte erneut berechnen (werden wieder 0 sein)
-    this.berechneGenutztePunkte();
-
-    alert('Die Bewertung wurde zurückgesetzt. Punkte und Kreise sind auf den Anfangszustand zurückgesetzt.');
+//wenn man abrechen klickt alles wieder wie a anfang
+  abbrechen(){
+    if(this.bewertungFinal)return
+    this.statements.forEach(s=>s.punktzahl=0)
+    this.genutztePunkte=0
+    this.darfSpeichern=false
+    this.buttonsVisible=false
+    this.saveSuccessMessage=null
+    this.saveErrorMessage=null
+    const k=this.getRatingsKey(); if(k)localStorage.removeItem(k)
   }
 }

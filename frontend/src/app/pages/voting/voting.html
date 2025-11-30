@@ -1,19 +1,16 @@
 <!-- Header-Bereich mit Navigation und Theme-Umschaltung -->
 <header class="header">
   <div class="container">
-    <!-- Logo des Projekts -->
     <div class="logo">HTWahl-O-Mat</div>
 
     <nav class="nav">
-      <!-- Navigation über Angular Router ohne Seiten-Reload -->
+      <!-- einfache Seitenlinks -->
       <a routerLink="/">Startseite </a>
       <a routerLink="/register">Registrieren</a>
       <a routerLink="/login">Login</a>
 
-      <!-- Button zum Umschalten zwischen Light und Dark Mode -->
       <button id="theme-toggle" class="theme-toggle" (click)="toggleTheme()" aria-label="Toggle theme">
-
-        <!-- Sonne-Icon wird im Light-Mode angezeigt -->
+        <!-- Sonne -->
         <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
              stroke-linecap="round" stroke-linejoin="round">
@@ -27,80 +24,62 @@
           <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
           <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
         </svg>
-
-        <!-- Mond-Icon wird im Dark-Mode angezeigt -->
+        <!-- Mond -->
         <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
              stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
         </svg>
-
       </button>
     </nav>
   </div>
 </header>
 
-<!-- Hauptbereich der Bewertungsseite -->
+<!-- Hauptteil mit den Aussagen -->
 <main class="voting-page-main">
   <div class="voting-content">
-
-    <!-- Überschrift und Punkteanzeige -->
     <div class="page-header">
       <h1 class="page-title">Aussage bewerten</h1>
-
-      <!-- Anzeige der bereits vergebenen Punkte -->
       <div class="points-display-body">
         <span class="points-text">genutzte Punkte:</span>
-        <!-- Dynamische Anzeige der Summen -->
         <span class="points-value">{{ genutztePunkte }} / {{ maxGesamtPunkte }}</span>
-
-        <!-- Hilfe-Tooltip, erklärt das Punktesystem -->
         <div class="help-button-container">
-          <div class="help-button">
-            ?
-            <span class="tooltip-text">
-              Dies ist die Abstimmungsseite. Sie haben maximal 30 Punkte, wählen Sie weise!
-            </span>
+          <div class="help-button">?
+            <span class="tooltip-text">Dies ist die Abstimmungsseite. Sie haben maximal 30 Punkte, wählen Sie weise!</span>
           </div>
         </div>
       </div>
     </div>
+    <!-- kurzer Info-Text für Kandidat -->
+    <div class="intro-text">
+      <p>Unten sehen Sie verschiedene Aussagen zur HTW. Als Kandidat bewerten Sie jede Aussage von 0 bis 10 Punkten, um zu zeigen, wie wichtig Ihnen dieses Thema ist.</p>
+      <p>Sie haben insgesamt <strong>30 Punkte</strong>, die Sie frei auf die Aussagen verteilen können. Die Bewertung kann <strong>nur einmalig gespeichert</strong> werden und ist danach <strong>nicht mehr änderbar</strong>.</p>
+    </div>
 
-    <!-- Liste aller Aussagen (Statements) -->
-    <!-- Jede Aussage erhält ihre eigene Bewertungsleiste -->
+    <div *ngIf="saveSuccessMessage" class="message success">
+      {{ saveSuccessMessage }} – Ihre Antworten sind nun endgültig gespeichert.
+    </div>
+    <div *ngIf="saveErrorMessage" class="message error">
+      {{ saveErrorMessage }}
+    </div>
+    <!-- hier alle Aussagen aufgelistet -->
     <div *ngFor="let item of statements; let index = index" class="glass-card aussage-item">
-      <!-- Inhalt der aktuellen Aussage -->
       <div class="aussage-title">{{ item.inhalt }}</div>
-      <!-- Punktekreise von 1 bis 10 -->
-      <!-- Auswahl wird über Klick registriert -->
+      <!-- 10 Kreise für Punkte -->
       <div class="rating-circles">
-        <div
-          *ngFor="let punkt of [1,2,3,4,5,6,7,8,9,10]"
-          class="circle"
-          [class.rated]="punkt <= item.punktzahl"
-          (click)="bewerteAussage(item, punkt)"
-        ></div>
-        <!-- Zeigt gefüllten Status an -->
-        <!-- Nutzer bewertet per Klick -->
+        <div *ngFor="let punkt of [1,2,3,4,5,6,7,8,9,10]" class="circle" [class.rated]="punkt <= item.punktzahl" (click)="bewerteAussage(item, punkt)"></div>
       </div>
-      <!-- Anzeige der aktuell vergebenen Punkte für dieses Statement -->
+      <!-- aktuell vergebene Punkte -->
       <b class="text-light">Aktuelle Punktzahl: {{ item.punktzahl }} / 10</b>
+    </div>
+    <!-- unten Buttons zum Speichern/Zurücksetzen -->
+    <div *ngIf="buttonsVisible" class="buttons-container">
+      <button class="btn btn-primary save-button"
+              [class.disabled-button]="!darfSpeichern"
+              [attr.disabled]="!darfSpeichern ? '' : null"
+              (click)="speichereBewertung()">Bewertung speichern</button>
+
+      <button class="btn btn-success reset-button" (click)="abbrechen()">Abbrechen</button>
     </div>
   </div>
 </main>
-
-<!-- Abbrechen-Button (führt zurück zum Profil) -->
-<button routerLink="/profil"
-        class="btn btn-success reset-button"
-        (click)="abbrechen()">
-  Abbrechen
-</button>
-
-<!-- Speichern-Button -->
-<!-- Wird ggf. zentriert, wenn der Nutzer ganz unten ist -->
-<button
-  class="btn btn-primary save-button"
-  [class.center-button]="isScrolledToBottom"
-  (click)="speichereBewertung()">
-  Bewertung speichern
-</button>
