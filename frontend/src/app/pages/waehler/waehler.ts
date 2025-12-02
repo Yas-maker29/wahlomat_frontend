@@ -2,9 +2,10 @@ import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ThemeToggle } from '../../services/theme-toggle';
 import { AuthService } from '../../services/auth.service';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { Aussage, AussageService } from '../../services/aussage.service';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-waehler',
@@ -15,108 +16,184 @@ import { Aussage, AussageService } from '../../services/aussage.service';
 })
 export class WaehlerComponent implements OnInit {
 
-  // Anzahl der Punkte, die der Benutzer bisher vergeben hat
+  // Aktuell vom Nutzer vergebene Punkte insgesamt
   genutztePunkte: number = 0;
 
-  // Wird true, sobald der Benutzer seine Bewertung gespeichert hat
+  // Flag, ob die Bewertung abgeschlossen wurde
   isBewertungAbgeschlossen: boolean = false;
 
-  // Kann später genutzt werden, um den "Speichern"-Button dynamisch zu positionieren
+  // Flag für Scroll-Status (optional für UI)
   isScrolledToBottom: boolean = false;
 
-  // Liste aller Aussagen, die bewertet werden sollen
+  // Array der Aussagen, die bewertet werden
   statements: Aussage[] = [];
 
-  // Speichert den Anfangszustand der Aussagen, um bei Abbrechen alles zurücksetzen zu können
-  initialStatements: Aussage[] = [];   // <-- NEU
+  // Kopie der ursprünglichen Aussagen, um Abbrechen zu ermöglichen
+  initialStatements: Aussage[] = [];
 
-  // Maximale Punktzahl, die der Benutzer insgesamt verteilen darf
+  // Maximale Punkte, die vergeben werden dürfen
   maxGesamtPunkte: number = 30;
 
+  // ID des aktuellen Wählers, vom Backend generiert
+  waehlerId: string | null = null;
+
+  // Basis-URL des Backends
+  private api = 'http://localhost:8080';
+
   constructor(
-    private themeService: ThemeToggle,      // Service für Dark/Light Mode
-    public auth: AuthService,               // Infos zum aktuellen Benutzer
-    private aussagenService: AussageService // Backend-Anfragen zu Aussagen
+    private themeService: ThemeToggle,   // Service für Theme-Umschaltung
+    public auth: AuthService,            // Auth-Service für Nutzerinformationen
+    private aussagenService: AussageService, // Service zum Laden der Aussagen
+    private http: HttpClient,            // HttpClient für Backend-Requests
+    private router: Router               // Router für Navigation
   ) {}
 
   ngOnInit(): void {
-    // Beim Laden der Seite sofort die Aussagen vom Backend abrufen
+    // 1. Lade alle Aussagen vom Backend, wenn die Seite initialisiert wird
     this.loadAussagen();
+
+    // 2. Erzeuge einmalig eine neue Wähler-ID für diese Sitzung
+    //    Solange der Nutzer auf der Seite bleibt, verwenden wir diese gleiche ID
+    this.erzeugeNeuenWaehler();
   }
 
+  /**
+   * Lädt alle Aussagen vom Backend
+   * und initialisiert die Arrays für die Bewertung.
+   */
   loadAussagen() {
-    // Backend-Request zum Abrufen aller Aussagen
     this.aussagenService.holeAlleAussagen().subscribe({
       next: (data) => {
-
-        // Daten aus dem Backend werden auf unser gewünschtes Format gemappt
+        // Mappt die Backend-Daten in lokale Aussagen-Objekte
         this.statements = data.map(a => ({
           id: a.id,
-          inhalt: a.inhalt,     // Text der Aussage
-          punktzahl: 0,         // Anfangspunktzahl (immer 0)
-          maxPunktzahl: 10,     // Maximalvergabe je Aussage
-          answer: null          // Für spätere Auswertungen (z.B. Klick auf Option)
+          inhalt: a.inhalt,
+          punktzahl: 0,     // Startwert für die Bewertung
+          maxPunktzahl: 10, // Maximalpunkte pro Aussage
+          answer: null      // Platzhalter für Auswahl (optional)
         }));
 
-        // Eine vollständige Kopie speichern, damit "Abbrechen" wieder alles zurücksetzt
-        this.initialStatements = JSON.parse(JSON.stringify(this.statements));  // <-- NEU
+        // Kopie der initialen Aussagen für "Abbrechen"-Funktion
+        this.initialStatements = JSON.parse(JSON.stringify(this.statements));
       },
       error: (err) => console.error("Fehler beim Laden der Aussagen:", err)
     });
   }
 
+  /**
+   * Berechnet die Summe aller vergebenen Punkte
+   * und aktualisiert die Variable genutztePunkte.
+   */
   berechneGenutztePunkte(): void {
-    // Summiert alle vergebenen Punkte über alle Aussagen
     this.genutztePunkte = this.statements.reduce(
       (sum, aussage) => sum + aussage.punktzahl,
       0
     );
   }
 
+  /**
+   * Ruft das Backend auf, um eine neue Wähler-ID zu erzeugen.
+   * Diese ID wird für alle Bewertungen in dieser Sitzung verwendet.
+   */
+  erzeugeNeuenWaehler() {
+    this.http.post<any>(`${this.api}/waehler`, {})
+      .subscribe({
+        next: (response) => {
+          this.waehlerId = response.waehlerId;
+          console.log("Neue Wähler-ID:", this.waehlerId);
+        },
+        error: (err) => console.error("Fehler beim Erzeugen des Wählers:", err)
+      });
+  }
+
+  /**
+   * Bewertet eine einzelne Aussage mit der angegebenen Punktzahl.
+   * Prüft, ob die Gesamtpunktzahl die maximal erlaubten Punkte überschreitet.
+   */
   bewerteAussage(aussage: Aussage, punktzahl: number): void {
-    // Berechnet, wie viele Punkte es wären, wenn der Benutzer die neue Punktzahl setzt
     const neueGesamtPunkte = this.genutztePunkte - aussage.punktzahl + punktzahl;
 
-    // Prüft, ob die maximale Punktzahl nicht überschritten wird
     if (neueGesamtPunkte <= this.maxGesamtPunkte) {
+      // Punktzahl setzen und Summe aktualisieren
       aussage.punktzahl = punktzahl;
-      this.berechneGenutztePunkte(); // Punkte neu berechnen
+      this.berechneGenutztePunkte();
     } else {
-      // Benutzer erhält klare Erklärung, wie viele Punkte übrig sind
+      // Meldung, falls die maximale Punktzahl überschritten wird
       alert(
-        `Sie können die maximale Gesamtpunktzahl von ${this.maxGesamtPunkte} nicht überschreiten.
-        Verfügbare Punkte: ${this.maxGesamtPunkte - (this.genutztePunkte - aussage.punktzahl)}`
+        `Maximal ${this.maxGesamtPunkte} Punkte erlaubt!\n` +
+        `Verfügbare Punkte: ${this.maxGesamtPunkte - (this.genutztePunkte - aussage.punktzahl)}`
       );
     }
   }
 
+  /**
+   * Schaltet das Theme zwischen Hell und Dunkel um.
+   */
   toggleTheme(): void {
-    // Schaltet zwischen Dark- und Light-Theme um
     this.themeService.toggleTheme();
   }
 
+  /**
+   * Optional: Speichert die Antwort (z. B. Multiple Choice)
+   */
   select(index: number, answer: number) {
-    // Speichert eine Antwort / Auswahloption für spätere Analyse (z. B. Matching)
     this.statements[index].answer = answer;
   }
 
-  speichereBewertung(): void {
-    // Markiert die Bewertung als abgeschlossen
-    this.isBewertungAbgeschlossen = true;
+  /**
+   * Speichert alle Bewertungen beim Backend.
+   * - Verwendet die einmal erzeugte Wähler-ID.
+   * - Sendet nur Aussagen, die Punkte > 0 haben.
+   * - Zeigt nach Abschluss eine Bestätigung und navigiert zurück zur Startseite.
+   */
+  speichernBewertung(): void {
+    // Prüfen, ob Wähler-ID vorhanden ist
+    if (!this.waehlerId) {
+      console.error("Keine Wähler-ID vorhanden!");
+      return;
+    }
 
-    // Feedback für den Benutzer
-    alert(
-      `Bewertung erfolgreich gespeichert! Genutzte Punkte: ${this.genutztePunkte} von ${this.maxGesamtPunkte}.`
-    );
+    // Prüfen, ob genau die erlaubten Punkte vergeben wurden
+    if (this.genutztePunkte !== this.maxGesamtPunkte) {
+      alert(`Bitte genau ${this.maxGesamtPunkte} Punkte vergeben.`);
+      return;
+    }
+
+    // Iteriere über alle bewerteten Aussagen
+    for (const aussage of this.statements.filter(s => s.punktzahl > 0)) {
+      const body = {
+        aussageId: aussage.id,   // ID der Aussage
+        punkte: aussage.punktzahl, // vergeben Punkte
+        waehlerId: this.waehlerId // ID des aktuellen Wählers
+      };
+
+      // POST-Request zum Backend, speichert die Bewertung
+      this.http.post(`${this.api}/waehler-bewertungen`, body)
+        .subscribe({
+          next: () => console.log(`Bewertung für Aussage ${aussage.id} gespeichert`),
+          error: (err) => console.error(`Fehler beim Speichern für Aussage ${aussage.id}:`, err)
+        });
+    }
+
+    // Alles gespeichert → Benutzer informieren und zurück zur Startseite
+    alert("Alle Bewertungen wurden gespeichert!");
+    this.router.navigate(['/home']);
   }
 
+  /**
+   * Bricht die Bewertung ab:
+   * - Setzt alle Werte zurück auf den Ursprungszustand
+   * - Löscht die Wähler-ID, damit beim nächsten Einstieg eine neue erzeugt wird
+   * - Navigiert zurück zur Startseite
+   */
   abbrechen(): void {
-    // Setzt alle Aussagen auf den ursprünglichen Zustand zurück
-    this.statements = JSON.parse(JSON.stringify(this.initialStatements));  // <-- FIX
-
-    // Punkte danach neu berechnen
+    this.statements = JSON.parse(JSON.stringify(this.initialStatements));
     this.berechneGenutztePunkte();
 
-    alert('Die Bewertung wurde zurückgesetzt. Punkte und Kreise sind auf den Anfangszustand zurückgesetzt.');
+    // Wähler-ID verwerfen
+    this.waehlerId = null;
+
+    alert("Bewertung abgebrochen.");
+    this.router.navigate(['/home']);
   }
 }
