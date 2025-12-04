@@ -6,6 +6,7 @@ import { Router, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { Aussage, AussageService } from '../../services/aussage.service';
 import { HttpClient } from '@angular/common/http';
+import { forkJoin } from 'rxjs';
 
 @Component({
   selector: 'app-waehler',
@@ -36,7 +37,8 @@ export class WaehlerComponent implements OnInit {
 
   // ID des aktuellen Wählers, vom Backend generiert
   waehlerId: string | null = null;
-
+ saveSuccessMessage :string|null=null
+  saveErrorMessage:string|null=null
   // Basis-URL des Backends
   private api = 'http://localhost:8080';
 
@@ -147,37 +149,47 @@ export class WaehlerComponent implements OnInit {
    * - Zeigt nach Abschluss eine Bestätigung und navigiert zurück zur Startseite.
    */
   speichernBewertung(): void {
-    // Prüfen, ob Wähler-ID vorhanden ist
     if (!this.waehlerId) {
       console.error("Keine Wähler-ID vorhanden!");
       return;
     }
 
-    // Prüfen, ob genau die erlaubten Punkte vergeben wurden
     if (this.genutztePunkte !== this.maxGesamtPunkte) {
-      alert(`Bitte genau ${this.maxGesamtPunkte} Punkte vergeben.`);
+      this.saveErrorMessage = `Bitte genau ${this.maxGesamtPunkte} Punkte vergeben.`;
       return;
     }
 
-    // Iteriere über alle bewerteten Aussagen
-    for (const aussage of this.statements.filter(s => s.punktzahl > 0)) {
-      const body = {
-        aussageId: aussage.id,   // ID der Aussage
-        punkte: aussage.punktzahl, // vergeben Punkte
-        waehlerId: this.waehlerId // ID des aktuellen Wählers
-      };
+    this.saveErrorMessage = null;
+    this.saveSuccessMessage = null;
 
-      // POST-Request zum Backend, speichert die Bewertung
-      this.http.post(`${this.api}/waehler-bewertungen`, body)
-        .subscribe({
-          next: () => console.log(`Bewertung für Aussage ${aussage.id} gespeichert`),
-          error: (err) => console.error(`Fehler beim Speichern für Aussage ${aussage.id}:`, err)
-        });
-    }
+    // Alle POST-Requests sammeln
+    const requests = this.statements
+      .filter(s => s.punktzahl > 0)
+      .map(aussage => {
+        const body = {
+          aussageId: aussage.id,
+          punkte: aussage.punktzahl,
+          waehlerId: this.waehlerId
+        };
 
-    // Alles gespeichert → Benutzer informieren und zurück zur Startseite
-    alert("Alle Bewertungen wurden gespeichert!");
-    this.router.navigate(['/home']);
+        return this.http.post(`${this.api}/waehler-bewertungen`, body);
+      });
+
+    // Warten bis ALLE Requests fertig sind
+    forkJoin(requests).subscribe({
+      next: () => {
+        this.saveSuccessMessage = "Alle Bewertungen wurden erfolgreich gespeichert!";
+
+        // 🔥 Nach 5 Sekunden automatisch zurück zur Startseite
+        setTimeout(() => {
+          this.router.navigate(['/home']);
+        }, 2000);
+      },
+      error: (err) => {
+        this.saveErrorMessage = "Fehler beim Speichern der Bewertungen.";
+        console.error(err);
+      }
+    });
   }
 
   /**
