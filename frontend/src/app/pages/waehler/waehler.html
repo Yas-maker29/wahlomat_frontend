@@ -1,4 +1,4 @@
-<body class="auth-page">
+
 <!-- Hauptkopfbereich der Seite, enthält Logo, Navigation und Theme-Umschalter -->
 <header class="header">
   <div class="container">
@@ -59,7 +59,9 @@
         </div>
       </div>
     </div>
-
+    <div *ngIf="saveSuccessMessage" class="message success">
+      {{ saveSuccessMessage }} – Ihre Antworten sind nun endgültig gespeichert.
+    </div>
 
     <!-- Liste aller Aussagen, die der Benutzer bewerten kann -->
     <div class="aussagen-liste">
@@ -106,4 +108,4 @@
 >
   Matches anzeigen
 </button>
-</body>
+
