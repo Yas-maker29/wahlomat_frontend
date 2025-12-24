@@ -1,7 +1,7 @@
 <!-- Header-Bereich mit Navigation und Theme-Umschaltung -->
 <header class="header">
   <div class="container">
-    <div class="logo">HTWahl-O-Mat</div>
+    <div class="logo">HTWahl-O-Mat </div>
 
     <nav class="nav">
       <!-- einfache Seitenlinks -->
@@ -39,7 +39,7 @@
 <main class="voting-page-main">
   <div class="voting-content">
     <div class="page-header">
-      <h1 class="page-title">Aussage bewerten</h1>
+      <h1 class="page-title">Aussage bewerten </h1>
       <div class="points-display-body">
         <span class="points-text">genutzte Punkte:</span>
         <span class="points-value">{{ genutztePunkte }} / {{ maxGesamtPunkte }}</span>
@@ -52,7 +52,7 @@
     </div>
     <!-- kurzer Info-Text für Kandidat -->
     <div class="intro-text">
-      <p>Unten sehen Sie verschiedene Aussagen zur HTW. Als Kandidat bewerten Sie jede Aussage von 0 bis 10 Punkten, um zu zeigen, wie wichtig Ihnen dieses Thema ist.</p>
+      <p> Unten sehen Sie verschiedene Aussagen zur HTW. Als Kandidat bewerten Sie jede Aussage von 0 bis 10 Punkten, um zu zeigen, wie wichtig Ihnen dieses Thema ist.</p>
       <p>Sie haben insgesamt <strong>30 Punkte</strong>, die Sie frei auf die Aussagen verteilen können. Die Bewertung kann <strong>nur einmalig gespeichert</strong> werden und ist danach <strong>nicht mehr änderbar</strong>.</p>
     </div>
 
@@ -74,10 +74,17 @@
     </div>
     <!-- unten Buttons zum Speichern/Zurücksetzen -->
     <div *ngIf="buttonsVisible" class="buttons-container">
-      <button class="btn btn-primary save-button"
+      <!-- <button class="btn btn-primary save-button"
               [class.disabled-button]="!darfSpeichern"
               [attr.disabled]="!darfSpeichern ? '' : null"
-              (click)="speichereBewertung()">Bewertung speichern</button>
+              (click)="speichereBewertung()">Bewertung speichern</button> -->
+
+              <button class="btn btn-primary save-button"
+        [disabled]="bewertungFinal"
+        (click)="speichereBewertung()">
+  Bewertung speichern
+</button>
+
 
       <button class="btn btn-success reset-button" (click)="abbrechen()">Abbrechen</button>
     </div>

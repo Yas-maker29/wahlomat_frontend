@@ -42,7 +42,7 @@ export class Voting implements OnInit {
   darfSpeichern=false
 
   //wenn einmal endgültig gespeichert darf nichts mehr verändert werden
-  private bewertungFinal=false
+  public bewertungFinal=false
 
 //genutzt erst wenn man ganz runter scrollt
   isScrolledToBottom=false
@@ -110,7 +110,8 @@ export class Voting implements OnInit {
   private speichereBewertungenInLocalStorage(){
     const k=this.getRatingsKey(); if(!k)return
     const daten:any={}
-    for(const s of this.statements){ if(s.punktzahl>0) daten[s.id]=s.punktzahl }
+
+    for(const s of this.statements){ daten[s.id] = s.punktzahl ?? 0; }
     localStorage.setItem(k,JSON.stringify(daten))
   }
 
@@ -153,21 +154,23 @@ export class Voting implements OnInit {
     if(!id){ this.saveErrorMessage='Keine Kandidaten-ID gefunden. Bitte erneut einloggen.'; return }
 
     //falls nicht genau 30 pkt vergeben sind
-    if(!this.darfSpeichern){
-      this.saveErrorMessage=`Sie müssen genau ${this.maxGesamtPunkte} Punkte verteilen.`; return
-    }
+    //if(!this.darfSpeichern){
+     // this.saveErrorMessage=`Sie müssen genau ${this.maxGesamtPunkte} Punkte verteilen.`; return
+    //}
 
     //liste aller aussagen die pkt bekommen haben
-    const liste=this.statements.filter(s=>s.punktzahl>0)
+    const liste = this.statements
+
+    /*const liste=this.statements.filter(s=>s.punktzahl>0)
     const sum=liste.map(s=>s.punktzahl).reduce((a,b)=>a+b,0)
 
     //wenn summe der punkte nicht 30 its
     if(sum!==this.maxGesamtPunkte){
       this.saveErrorMessage=`Sie müssen genau ${this.maxGesamtPunkte} Punkte verteilen.`; return
-    }
+    }*/
 
-    //wenn überhaupt keine aussage bewertet wurte
-    if(liste.length===0){ this.saveErrorMessage='Keine Bewertungen gesetzt.'; return }
+    /*//wenn überhaupt keine aussage bewertet wurte
+    if(liste.length===0){ this.saveErrorMessage='Keine Bewertungen gesetzt.'; return }*/
 
     //erfolgsmeldungz zeigen
     this.saveErrorMessage=null
@@ -183,12 +186,13 @@ export class Voting implements OnInit {
     //jetzt jede bewertung einzeln ans backend schicken
     //falls server fehler UI trz gesperrt
     for(const s of liste){
-      const body={ kandidatId:id, aussageId:s.id, punkte:s.punktzahl }
+      const body={ kandidatId:id, aussageId:s.id, punkte:s.punktzahl ?? 0  }
       this.http.post(`${this.apiBase}/bewertungen`,body).subscribe({
         next:()=>{},
         error:err=>console.error('Fehler beim Speichern',s.id,err)
       })
     }
+    this.router.navigate(['/profil']).catch(err => console.error(err));
   }
 
 
