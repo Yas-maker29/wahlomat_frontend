@@ -4,6 +4,9 @@ import { RouterModule } from '@angular/router'
 import { HttpClient } from '@angular/common/http'
 import { AuthService } from '../../services/auth.service'
 import { ThemeToggle } from '../../services/theme-toggle'
+//  Button abbrechen soll zum Profil führen.
+import { Router } from '@angular/router';
+
 
 
 //beide interface zeigen quasi wie der datensatz aussehen soll
@@ -50,7 +53,7 @@ export class Voting implements OnInit {
   saveErrorMessage:string|null=null
 
   //zugriff aud hilfsdienste
-  constructor(private http:HttpClient, private auth:AuthService, private themeService:ThemeToggle){}
+  constructor(private http:HttpClient, private auth:AuthService, private themeService:ThemeToggle, /* Abbrechen-Button leitet zur Profilseite weiter */ private router: Router){}
 
   ngOnInit(){ this.ladeAussagen() }//holt ausagen aus server
 
@@ -187,15 +190,28 @@ export class Voting implements OnInit {
       })
     }
   }
+
+
 //wenn man abrechen klickt alles wieder wie a anfang
-  abbrechen(){
-    if(this.bewertungFinal)return
-    this.statements.forEach(s=>s.punktzahl=0)
-    this.genutztePunkte=0
-    this.darfSpeichern=false
-    this.buttonsVisible=false
-    this.saveSuccessMessage=null
-    this.saveErrorMessage=null
-    const k=this.getRatingsKey(); if(k)localStorage.removeItem(k)
-  }
+abbrechen(): void {
+  console.log('abbrechen');
+
+  if (this.bewertungFinal) return;
+
+  // reset
+  this.statements.forEach(s => (s.punktzahl = 0));
+  this.genutztePunkte = 0;
+  this.darfSpeichern = false;
+  this.buttonsVisible = false;
+  this.saveSuccessMessage = null;
+  this.saveErrorMessage = null;
+
+  const k = this.getRatingsKey();
+  if (k) localStorage.removeItem(k);
+
+  // dann navigieren zum profil
+  this.router.navigate(['/profil']).catch(err => console.error(err));
 }
+
+}
+
