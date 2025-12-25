@@ -153,6 +153,12 @@ export class Voting implements OnInit {
     const id=this.auth.getId()
     if(!id){ this.saveErrorMessage='Keine Kandidaten-ID gefunden. Bitte erneut einloggen.'; return }
 
+ const ok = confirm(
+    'Achtung: Speichern ist endgültig.\n\nWenn Sie jetzt speichern, können Sie später nichts mehr ändern.'
+  );
+  if (!ok) return;
+
+
     //falls nicht genau 30 pkt vergeben sind
     //if(!this.darfSpeichern){
      // this.saveErrorMessage=`Sie müssen genau ${this.maxGesamtPunkte} Punkte verteilen.`; return
