@@ -68,6 +68,14 @@ export class ProfilComponent implements OnInit {
           }
         }
       });
+
+      this.auth.getProfilImage().subscribe({
+        next: (blob: Blob) => {
+          const url = URL.createObjectURL(blob);
+          this.profileImage = url;
+        },
+        error: () => {}
+      })
     } else {
       const storedText = localStorage.getItem(this.infoKeyText);
       const storedLocked = localStorage.getItem(this.infoKeyLocked);
@@ -85,8 +93,30 @@ export class ProfilComponent implements OnInit {
     if (!input.files || input.files.length === 0) return;
 
     const reader = new FileReader();
-    reader.onload = () => this.profileImage = reader.result;
     reader.readAsDataURL(input.files[0]);
+
+    this.auth.uploadProfilImage(input.files[0]).subscribe({
+      next: (resp: any) => {
+
+        if (resp && resp.ok) {
+          this.auth.getProfilImage().subscribe({
+            next: (blob: Blob) => {
+              const url = URL.createObjectURL(blob);
+              this.profileImage = url;
+            },
+            error: (err) => {
+              this.infoMessage = err.message;
+            }
+          })
+        }
+      },
+      error: (e) => {
+        const err = e?.error;
+        if (err && typeof err === 'object' && 'message' in err && err.message) {
+          this.infoMessage = err.message;
+        }
+      }
+    });
   }
 
   saveInfo() {
@@ -124,10 +154,18 @@ export class ProfilComponent implements OnInit {
   }
 
   deleteImage(): void {
-    this.profileImage = null; 
-     const fileInput = document.getElementById('fileInput') as HTMLInputElement;
-    if (fileInput) {
-      fileInput.value = '';
-    }
+    this.auth.deleteProfilImage().subscribe({
+      next: (resp: any) => {
+        if (resp && resp.ok) {
+          this.profileImage = null;
+          const fileInput = document.getElementById('fileInput') as HTMLInputElement;
+          if (fileInput) {
+            fileInput.value = '';
+          }
+        } else {
+          this.infoMessage = resp.message;
+        }
+      }
+    });
   }
 }

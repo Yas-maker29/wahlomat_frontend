@@ -111,4 +111,37 @@ export class AuthService {
     const params = new HttpParams().set('freitext', freitext);
     return this.http.post(`${this.apiUrl}/profil/kandidaten/${id}/freitext`, null, { params });
   }
+
+  getProfilImage(): Observable<any> {
+    const id = this.getId();
+    if (!id) {
+      throw new Error('Kein Login: Benutzer-ID fehlt im LocalStorage');
+    }
+
+    return this.http.get(`${this.apiUrl}/profil/kandidaten/${id}/profilbild`, {
+      responseType: 'blob'
+    });
+  }
+
+  uploadProfilImage(bild: File): Observable<any> {
+    const id = this.getId();
+    if (!id) {
+      throw new Error('Kein Login: Benutzer-ID fehlt im LocalStorage');
+    }
+
+    const formData = new FormData();
+    formData.append('datei', bild);
+
+    return this.http.post(`${this.apiUrl}/profil/kandidaten/${id}/profilbild`, formData);
+  }
+
+  deleteProfilImage(): Observable<any> {
+    const id = this.getId();
+    if (!id) {
+      throw new Error('Kein Login: Benutzer-ID fehlt im LocalStorage');
+    }
+
+    return this.http.delete(`${this.apiUrl}/profil/kandidaten/${id}/profilbild`);
+  }
+
 }
