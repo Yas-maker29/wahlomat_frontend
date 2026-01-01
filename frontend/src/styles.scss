@@ -57,7 +57,7 @@ body {
   color: var(--color-text);
   background-color: var(--color-background);
   transition: background-color 0.3s, color 0.3s;
-  min-height: 100vh; 
+  min-height: 100vh;
   position: relative;
   overflow-x: hidden;
 }
@@ -70,14 +70,14 @@ body::before {
   left: 0;
   width: 100%;
   height: 100%;
-  
+
   background-image: url('/img/background.png');
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
   filter: blur(5px);
   opacity: 1;
-  z-index: -1; 
+  z-index: -1;
   transform: scale(1.05);
 }
 
@@ -137,6 +137,23 @@ body:not(.dark-mode) .nav a::after {
   transition: color 0.3s;
   display: inline-flex;
   align-items: center;
+}
+
+//die logout button wie link stylen */
+.nav .btn-logout{
+  background:none;
+  border:none;
+  padding:0;
+  margin-left:25px;
+  font:inherit;
+  color:inherit;
+  cursor:pointer;
+}
+.nav .btn-logout:hover{ text-decoration: underline; }
+
+/* Logout im Light Mode weiß machen */
+body:not(.dark-mode) .nav .btn-logout {
+  color: var(--color-white);
 }
 
 .nav a:hover {
@@ -302,3 +319,6 @@ body.dark-mode .moon-icon {
   text-decoration: none;
   font-weight: 500;
 }
+
+
+
