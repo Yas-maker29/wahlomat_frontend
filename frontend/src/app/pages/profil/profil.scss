@@ -45,7 +45,7 @@
 
 .profile-container {
   width: 100%;
-  max-width: 1000px; 
+  max-width: 1000px;
   padding: 50px;
   display: flex;
   flex-direction: column;
@@ -68,8 +68,8 @@
 }
 
 .profile-image-box {
-  width: 250px;   
-  height: 250px;  
+  width: 250px;
+  height: 250px;
   border-radius: 15px;
   background: rgba(255, 255, 255, 0.15);
   display: flex;
@@ -174,11 +174,11 @@
 .info-message {
   margin-top: 0.5rem;
   font-size: 0.9rem;
-  color: #d9534f; 
+  color: #d9534f;
 }
 
 .info-locked .info-message {
-  color: #28a745; 
+  color: #28a745;
 }
 
 
@@ -218,12 +218,71 @@
 
 
 .btn-delete {
-  background-color: #dc3545; 
+  background-color: #dc3545;
   color: #fff;
-  width: 100%; 
-  margin-top: 5px; 
+  width: 100%;
+  margin-top: 5px;
 }
 
 .btn-delete:hover {
-  background-color: #c82333; 
+  background-color: #c82333;
+}
+
+/* Fachbereich */
+.fachbereich-dropdown {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fachbereich-option {
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #fff;
+}
+
+.fachbereich-option:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.fachbereich-box {
+  width: 100%;
+  padding: 10px;
+  text-align: center;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-weight: bold;
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.modal {
+  background: #2c2c2c;
+  padding: 20px 25px;
+  border-radius: 12px;
+  color: #fff;
+  min-width: 300px;
+  text-align: center;
+}
+
+.modal-actions {
+  margin-top: 15px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
 }

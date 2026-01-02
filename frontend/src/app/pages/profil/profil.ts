@@ -27,6 +27,8 @@ export class ProfilComponent implements OnInit {
 
   private infoKeyText = '';
   private infoKeyLocked = '';
+  private fachbereichKey = '';
+
 
   constructor(
     private themeService: ThemeToggle,
@@ -40,6 +42,14 @@ export class ProfilComponent implements OnInit {
     const keySuffix = userId || this.email || 'unknown';
     this.infoKeyText = `profil_info_text_${keySuffix}`;
     this.infoKeyLocked = `profil_info_locked_${keySuffix}`;
+    this.fachbereichKey = `profil_fachbereich_${keySuffix}`;
+
+// Fachbereich aus localStorage laden
+    const storedFachbereich = localStorage.getItem(this.fachbereichKey);
+    if (storedFachbereich) {
+      this.selectedFachbereich = storedFachbereich;
+      this.fachbereichLocked = true;
+    }
 
     if (this.auth.getRolle() === 'KANDIDAT' && userId) {
       this.auth.getKandidatenName().subscribe({
@@ -167,5 +177,44 @@ export class ProfilComponent implements OnInit {
         }
       }
     });
+  }
+
+  // Fachbereich
+  fachbereiche = [
+    'Fachbereich 1',
+    'Fachbereich 2',
+    'Fachbereich 3',
+    'Fachbereich 4',
+    'Fachbereich 5'
+  ];
+
+  selectedFachbereich: string | null = null;
+  tempFachbereich: string | null = null;
+
+  fachbereichLocked = false;
+  showFachbereichDropdown = false;
+  showFachbereichConfirm = false;
+
+  selectFachbereich(fb: string) {
+    this.tempFachbereich = fb;
+    this.showFachbereichConfirm = true;
+  }
+
+  confirmFachbereich() {
+    if (!this.tempFachbereich) return;
+
+    this.selectedFachbereich = this.tempFachbereich;
+    this.fachbereichLocked = true;
+
+    localStorage.setItem(this.fachbereichKey, this.selectedFachbereich);
+
+    this.showFachbereichDropdown = false;
+    this.showFachbereichConfirm = false;
+  }
+
+  cancelFachbereich() {
+    this.tempFachbereich = null;
+    this.showFachbereichConfirm = false;
+    this.showFachbereichDropdown = false;
   }
 }
