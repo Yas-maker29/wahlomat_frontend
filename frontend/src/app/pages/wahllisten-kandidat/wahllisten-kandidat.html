@@ -1,0 +1,51 @@
+<div class="wahllisten-page-main">
+  <div class="wahllisten-content">
+
+    <div class="page-header">
+      <h2>Wahllisten</h2>
+      <p class="subtitle">
+        Tritt einer oder mehreren Wahllisten bei, damit deine Kandidatur gültig ist.
+      </p>
+    </div>
+
+    <div *ngIf="loading" class="info">Lade Wahllisten…</div>
+
+    <div *ngIf="!loading && errorMsg" class="error">
+      {{ errorMsg }}
+    </div>
+
+    <div *ngIf="!loading && !errorMsg && wahllisten.length === 0" class="info">
+      Keine Wahllisten verfügbar.
+    </div>
+
+    <div class="list" *ngIf="!loading && wahllisten.length > 0">
+      <div class="card" *ngFor="let w of wahllisten">
+        <div class="card-left">
+          <div class="title">{{ w.name }}</div>
+
+          <div class="meta" *ngIf="w.gremiumName || w.fachbereichName">
+            <span *ngIf="w.gremiumName">Gremium: {{ w.gremiumName }}</span>
+            <span *ngIf="w.fachbereichName"> • Fachbereich: {{ w.fachbereichName }}</span>
+          </div>
+        </div>
+
+        <div class="card-right">
+          <button
+            *ngIf="!istEingetragen(w.id)"
+            class="btn btn-add"
+            (click)="hinzufuegen(w)">
+            Hinzufügen
+          </button>
+
+          <button
+            *ngIf="istEingetragen(w.id)"
+            class="btn btn-delete"
+            (click)="loeschen(w)">
+            Entfernen
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

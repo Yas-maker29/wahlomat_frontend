@@ -39,7 +39,16 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/profil/profil').then(m => m.ProfilComponent),
     canActivate: [kandidatGuard]
-  },{
+  },
+  {
+    path: 'wahllisten-kandidat',
+    loadComponent: () =>
+      import('./pages/wahllisten-kandidat/wahllisten-kandidat').then(m => m.WahllistenKandidatComponent),
+    canActivate: [kandidatGuard]
+  },
+
+
+  {
     path: 'waehler',
     loadComponent: () =>
       import('./pages/waehler/waehler').then(m => m.WaehlerComponent)
