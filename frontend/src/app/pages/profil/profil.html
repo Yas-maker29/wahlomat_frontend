@@ -85,6 +85,67 @@
             >
           </div>
 
+
+          <div class="form-group">
+            <label>Studiengang</label>
+
+            <!-- Anzeige -->
+            <input
+              *ngIf="!isEditingStudiengang"
+              type="text"
+              class="click-edit"
+              [value]="studiengang || 'Zum Bearbeiten klicken…'"
+              readonly
+              (click)="beginEditStudiengang()"
+            />
+
+            <!-- Edit -->
+            <input
+              *ngIf="isEditingStudiengang"
+              type="text"
+              [(ngModel)]="studiengangInput"
+              placeholder="Studiengang eingeben"
+              (keyup.enter)="saveStudiengang()"
+              (keyup.escape)="cancelEditStudiengang()"
+              (blur)="saveStudiengang()"
+              autofocus
+            />
+          </div>
+
+
+
+          <div class="form-group">
+            <label>Matrikelnummer</label>
+
+            <!-- Anzeige -->
+            <input
+              *ngIf="!isEditingMatrikelnummer"
+              type="text"
+              class="click-edit"
+              [value]="matrikelnummer || 'Zum Bearbeiten klicken…'"
+              readonly
+              (click)="beginEditMatrikelnummer()"
+            />
+
+            <!-- Edit -->
+            <input
+              *ngIf="isEditingMatrikelnummer"
+              type="text"
+              [(ngModel)]="matrikelnummerInput"
+              placeholder="Matrikelnummer eingeben"
+              (keyup.enter)="saveMatrikelnummer()"
+              (keyup.escape)="cancelEditMatrikelnummer()"
+              (blur)="saveMatrikelnummer()"
+              autofocus
+            />
+          </div>
+
+
+
+
+
+
+
           <div class="info-section">
             <h3>Info :</h3>
             <div class="form-group">
@@ -107,12 +168,15 @@
           </p>
 
 
-        </div>
+      </div>
       </div>
 
       <div class="profile-actions">
         <a routerLink="/voting" class="btn btn-primary">Aussagen bewerten</a>
-<button
+        <a routerLink="/wahlliste-hinzufuegen" class="btn btn-secondary">Wahlliste hinzufügen</a>
+        <a routerLink="/wahlliste-verwalten" class="btn btn-secondary">Wahlliste verwalten</a>
+
+        <button
           *ngIf="!infoLocked"
           class="btn btn-secondary"
           (click)="saveInfo()"

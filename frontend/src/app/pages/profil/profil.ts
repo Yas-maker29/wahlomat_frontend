@@ -16,6 +16,24 @@ export class ProfilComponent implements OnInit {
   firstName = '';
   lastName = '';
   email = '';
+  studiengang: string | null = null;
+  matrikelnummer: string | null = null;
+
+
+  studiengangInput = '';
+  matrikelnummerInput = '';
+
+  private studiengangKey = '';
+  private matrikelKey = '';
+
+  isEditingStudiengang = false;
+  isEditingMatrikelnummer = false;
+
+  private prevStudiengangInput = '';
+  private prevMatrikelnummerInput = '';
+
+
+
 
   infoText = '';
 
@@ -43,6 +61,27 @@ export class ProfilComponent implements OnInit {
     this.infoKeyText = `profil_info_text_${keySuffix}`;
     this.infoKeyLocked = `profil_info_locked_${keySuffix}`;
     this.fachbereichKey = `profil_fachbereich_${keySuffix}`;
+    // ===== Studiengang & Matrikelnummer aus localStorage =====
+    this.studiengangKey = `profil_studiengang_${keySuffix}`;
+    this.matrikelKey = `profil_matrikelnummer_${keySuffix}`;
+
+   const storedStudiengang = localStorage.getItem(this.studiengangKey);
+   if (storedStudiengang) {
+     this.studiengang = storedStudiengang;
+     this.studiengangInput = storedStudiengang;
+   }
+
+
+
+
+    const storedMatrikel = localStorage.getItem(this.matrikelKey);
+    if (storedMatrikel) {
+      this.matrikelnummer = storedMatrikel;
+      this.matrikelnummerInput = storedMatrikel;
+    }
+
+
+
 
 // Fachbereich aus localStorage laden
     const storedFachbereich = localStorage.getItem(this.fachbereichKey);
@@ -217,4 +256,60 @@ export class ProfilComponent implements OnInit {
     this.showFachbereichConfirm = false;
     this.showFachbereichDropdown = false;
   }
+
+
+// Inline Edit: Studiengang
+beginEditStudiengang() {
+  this.isEditingStudiengang = true;
+  this.prevStudiengangInput = this.studiengangInput;
+  this.studiengangInput = this.studiengang ?? this.studiengangInput ?? '';
+}
+
+
+cancelEditStudiengang() {
+  this.isEditingStudiengang = false;
+  this.studiengangInput = this.prevStudiengangInput;
+}
+
+saveStudiengang() {
+  const value = (this.studiengangInput || '').trim();
+  if (!value) {
+    this.cancelEditStudiengang();
+    return;
+  }
+
+  this.studiengang = value;
+  this.studiengangInput = value;
+  localStorage.setItem(this.studiengangKey, value);
+  this.isEditingStudiengang = false;
+}
+
+//  Inline Edit: Matrikelnummer
+beginEditMatrikelnummer() {
+  this.isEditingMatrikelnummer = true;
+  this.prevMatrikelnummerInput = this.matrikelnummerInput;
+  this.matrikelnummerInput =
+    this.matrikelnummer ?? this.matrikelnummerInput ?? '';
+}
+
+
+cancelEditMatrikelnummer() {
+  this.isEditingMatrikelnummer = false;
+  this.matrikelnummerInput = this.prevMatrikelnummerInput;
+}
+
+saveMatrikelnummer() {
+  const value = (this.matrikelnummerInput || '').trim();
+  if (!value) {
+    this.cancelEditMatrikelnummer();
+    return;
+  }
+
+  this.matrikelnummer = value;
+  this.matrikelnummerInput = value;
+  localStorage.setItem(this.matrikelKey, value);
+  this.isEditingMatrikelnummer = false;
+}
+
+
 }
