@@ -130,3 +130,12 @@ body.dark-mode .btn-primary {
 body.dark-mode .btn-primary:hover {
   background-color: #619e00; // Dunkleres Grün bleibt erhalten
 }
+
+/* Button-Reihe im Admin-Profil */
+.admin-button-row {
+  display: flex;
+  justify-content: center;
+  gap: 20px;       // Abstand zwischen den Buttons
+  margin-top: 20px;
+}
+

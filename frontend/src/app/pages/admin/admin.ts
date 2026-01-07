@@ -41,6 +41,11 @@ export class Admin {
     this.router.navigate(['/admin/aussagen']);
   }
 
+  goToWahllisten(): void {
+    this.router.navigate(['/admin/wahllisten']);
+  }
+
+
   // Methode zum Ausloggen des Admins
   logout(): void {
     this.auth.logout();

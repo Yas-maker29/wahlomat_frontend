@@ -22,10 +22,17 @@
           Hallo {{ adminName }}!
         </p>
 
-        <!-- Button zum Navigieren zu Aussagen -->
-        <button class="btn-primary" (click)="goToAussagen()">
-          Aussagen verwalten
-        </button>
+        <!-- Button Gruppe -->
+        <div class="admin-button-row">
+          <button class="btn-primary" (click)="goToAussagen()">
+            Aussagen verwalten
+          </button>
+
+          <button class="btn-primary" (click)="goToWahllisten()">
+            Wahllisten verwalten
+          </button>
+        </div>
+
       </div>
     </div>
   </div>
