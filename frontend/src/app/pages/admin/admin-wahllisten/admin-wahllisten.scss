@@ -1,0 +1,87 @@
+.page {
+  padding: 24px;/*gesmmte seite hat absand zum rand*/
+}
+
+h1 {/*ueberschrift*/
+  font-size: 1.7rem;/*groesse*/
+  font-weight: 700;/*fett*/
+  margin-bottom: 24px;/*abstand nach unten*/
+  padding: 10px 14px;/*Innenabstand, damit Text Luft hat*/
+
+  color: #222;/*sehr dunkles grau*/
+
+  background-color: rgba(0, 0, 0, 0.04);  /*grau, rgba =  transparent*/
+  border-radius: 12px;/*abgerundete ecken*/
+
+  border: 1px solid rgba(0, 0, 0, 0.08);  /* feine Abgrenzung von ueberschrift zum rest*/
+}
+
+
+
+
+.list {
+  display: flex;/*horizontale Anordnung*/
+  flex-direction: column; /*vertikale Liste*/
+  gap: 8px;/*gleichmaesiger abstand*/
+}
+
+.row {
+  margin-bottom: 6px;
+  display: flex;/*horizontale Anordnung*/
+  align-items: center;/*zentriert*/
+  justify-content: space-between;
+
+  padding: 12px 14px;/*innenabstand*/
+  border-radius: 10px;/*abgerundete ecken*/
+
+  background-color: #f5f5f5;   /*hellgrauer hintergrund*/
+  border: 1px solid #ddd;      /*jede liste hat eine abgrenzung*/
+}
+
+
+
+.name {/*name der wahlliste*/
+  font-weight: 600;/*dickere schrift*/
+  color: #222;/*gut lesbar*/
+}
+
+
+.empty {/*falls es noch keine listen gibt, der hinweiß*/
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.04);
+  opacity: 0.8;
+}
+/*festlegung wo der neue Wahlliste-butten liegt*/
+.footer {/*footer bedeutet abschluss/ende, button fuer neue liste erstellen*/
+  margin-top: 18px;/*abstand nach oben zu wahllisten und button*/
+  display: flex;/*aktiviert flexbox*/
+  justify-content: flex-end;/*flexbox anweisung : horizontale ausrichtung*/
+}
+
+button {/*gilt fuer alle butten dieser seite*/
+  border: none;/*sehen einheitlich aus, egal welcher browser verwendet wird*/
+  border-radius: 10px;/*runde ecken*/
+  cursor: pointer;/*mauszeiger wird zur hand,wenn auf button geht*/
+  padding: 10px 14px;/*Innenabstand des Buttons*/
+}
+
+.btn-primary {/*hebt den butten neue Wahlliste erstellen deutlicher hervor*/
+  font-weight: 600;/*Macht die Schrift kräftiger*/
+}
+
+.btn-danger {/*beschreibung des loeschen-button*/
+  background-color: #d9534f;   /* Rot */
+  color: white;/*textfarbe*/
+  font-weight: 600;/*halbfett*/
+
+  border: none;/*ohne rand*/
+  border-radius: 10px;/*runde ecke*/
+  padding: 8px 12px;/*kleiner als andere Button*/
+  cursor: pointer;/*maus zeigt wieder hand*/
+}
+
+.btn-danger:hover {/*Gilt nur, wenn ein Element die Klasse .btn-danger hat und die Maus gerade darüber ist*/
+  background-color: #c64541;   /*hover macht das Buttonhintergrund beim raufgehen dunkler erscheint*/
+}
+

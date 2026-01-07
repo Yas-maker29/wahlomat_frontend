@@ -1,0 +1,40 @@
+<div class="page"><!--name von aussen container-->
+  <h1>Neue Wahlliste erstellen</h1>
+
+  <div *ngIf="message" class="msg" [class.error]="messageType==='error'" [class.success]="messageType==='success'">
+    {{ message }}
+  </div>/**/
+  <!--Beim neuladen der seite ist *ngIf="message" leer. Also sorgt ngIf dafuer das nichts angezeigt wird.
+   Drueckt der Admin aber auf Speichern wird ihm eine Rückmeldung angezeigt,
+  1. wenn in messege steht error kommt fehlermeldung z.B. Geben Sie der Liste einen Namen
+  2. wenn message ist sucess kommt eine erfolgsmeldung fuer das speichern-->
+
+  <div class="form"><!--div-class wieder fuer css-->
+    <label class="label">Name der Wahlliste</label><!--steht ueber eingabefeld als beschreibung, was eingegben werden soll-->
+    <input class="input" [(ngModel)]="name" placeholder="z.B. Liste 1" />
+    <!--input sagt es ist ein eingabefeld,[(ngModel)]="name" speichert eingabe in name und uebergibt an ts
+    placeholder="z.B. Liste 1" beispiel fuer Admin was eine gueltige eingabe ist-->
+
+    <label class="label">Gremium</label>
+    <select [(ngModel)]="gremium">
+      <option value="">Bitte auswählen</option>
+      <option *ngFor="let g of gremien" [value]="g">{{ g }}</option>
+    </select>
+<!--eine schleife welche gremien anzeigt temporer dur let g,
+durch auswahl wird gremium in value an ts uebergeben,{ g } zeigt gremium an-->
+    <div *ngIf="brauchtFachbereich()"><-!--ts-methode die true/false gibt,etscheidet ob block angezeigt wird-->
+      <label>Fachbereich</label>
+      <select [(ngModel)]="fachbereich">
+        <option [ngValue]="null">Bitte auswählen</option>
+        <option *ngFor="let fb of fachbereiche" [ngValue]="fb">Fachbereich {{ fb }}</option>
+      </select>
+    </div>
+
+
+
+    <div class="actions">
+      <button class="btn-secondary" (click)="abbrechen()">Abbrechen</button>
+      <button class="btn-primary" (click)="speichern()">Speichern</button>
+    </div>
+  </div>
+</div>

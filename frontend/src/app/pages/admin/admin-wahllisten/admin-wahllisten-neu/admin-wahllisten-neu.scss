@@ -1,0 +1,81 @@
+.page {
+  padding: 24px;
+  max-width: 900px;
+  margin: 24px auto;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+h1 {
+  font-size: 1.7rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+  padding: 10px 14px;
+  color: #222;
+  background-color: rgba(0, 0, 0, 0.04);
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.form {
+  display: flex;/*aktiviert flexbox*/
+  flex-direction: column;/*Elemente untereinander*/
+  gap: 10px;/*gleichmäßiger Abstand*/
+}
+
+.label {
+  font-weight: 600;/*etwas dicker*/
+  color: #222;/* dunkle farbe */
+}
+
+.input, .select {
+  padding: 10px 12px;/* Innenabstand: oben/unten 10px, links/rechts 12px */
+  border-radius: 10px;/* abgerundete Ecken */
+  border: 1px solid #ddd;/* dünner hellgrauer Rahmen */
+  outline: none;/* kein den Standard-Fokusrahmen vom Browser */
+}
+
+.actions {
+  margin-top: 14px;/* Abstand nach oben (vom Formular) */
+  display: flex;/* wieder Flexbox aktivieren */
+  justify-content: flex-end;/* Kinder nach rechts schieben */
+  gap: 10px;/* Abstand zwischen den Buttons */
+}
+
+button {/* Gilt für alle button in dieser Komponente */
+  border: none;/* kein Standard-Rahmen */
+  border-radius: 10px;/* abgerundete Ecken */
+  cursor: pointer;/* Mauszeiger wird zur Hand */
+  padding: 10px 14px;/* Innenabstand */
+  font-weight: 600;/* dicker text */
+}
+
+.btn-primary {/* Klasse für den Haupt-Button z.B. Speichern */
+  background: #2e7d32;/* Hintergrundfarbe: dunkles Grün */
+  color: white;/* Text weiß */
+}
+
+.btn-secondary {/* Klasse für Neben-Button z.B. Abbrechen*/
+  background: #eaeaea;/* hellgrauer Hintergrund */
+  color: #222;/* dunkle Textfarbe */
+}
+
+.msg { /*Message-Box */
+  margin-bottom: 12px;/* Abstand unterhalb der Box */
+  padding: 10px 12px;/* Innenabstand */
+  border-radius: 10px;/* abgerundete Ecken */
+  border: 1px solid transparent;/* Rahmen vorhanden, aber unsichtbar*/
+}
+
+.msg.error {/*fuer die Klassen msg + error */
+  background: rgba(217, 83, 79, 0.12);/* leicht roetlicher Hintergrund */
+  border-color: rgba(217, 83, 79, 0.35);/* roetlicher Rahmen */
+  color: #7a1f1c;/* dunkles Rot für Text */
+}
+
+.msg.success {/*fuer die Klassen msg + success */
+  background: rgba(46, 125, 50, 0.12);/* leicht gruenlicher Hintergrund */
+  border-color: rgba(46, 125, 50, 0.35);/* leicht gruenlicher Hintergrund */
+  color: #1b5e20;/* dunkel guen Text */
+}
