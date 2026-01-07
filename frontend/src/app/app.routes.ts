@@ -35,6 +35,21 @@ export const routes: Routes = [
     canActivate: [adminGuard]
   },
   {
+    path: 'admin/wahllisten',
+    loadComponent: () =>
+      import('./pages/admin/admin-wahllisten/admin-wahllisten')
+        .then(m => m.AdminWahllisten),
+    canActivate: [adminGuard]
+  },
+  {
+    path: 'admin/wahllisten/neu',
+    loadComponent: () =>
+      import('./pages/admin/admin-wahllisten/admin-wahllisten-neu/admin-wahllisten-neu')
+        .then(m => m.AdminWahllistenNeu),
+    canActivate: [adminGuard]
+  },
+
+  {
     path: 'profil',
     loadComponent: () =>
       import('./pages/profil/profil').then(m => m.ProfilComponent),

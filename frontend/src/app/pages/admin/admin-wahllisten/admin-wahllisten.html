@@ -1,0 +1,29 @@
+<div class="page">
+  <h1>Wahllisten verwalten</h1> //ueberschrift
+
+  <div *ngIf="wahllisten.length === 0" class="empty"> <!--*ngIf zeigt nur Element,wenn bedinung true-->
+    <p><strong>Es sind noch keine Wahllisten vorhanden.</strong></p> <!-- Strong macht den Text fett -->
+    <p>Erstellen Sie jetzt die erste Wahlliste.</p>
+  </div>
+
+  <div *ngFor="let liste of wahllisten" class="row">
+    <div class="name">{{ formatWahllisteName(liste) }}</div>
+    <!--*ngFor ist eine schleife. let liste of wahllisten erstelle fuer jedes Element des Arrays(wahllisten)
+     eine variable erzeugen und anzeigen mit eigener zeile
+     name ist der teil aus css, also wie die Listenanzeige aussieht, formatWahllistName ist eine methode aus
+     ts.sie bekommt die variable vom array uebergeben und bildet den angezeigten namen der wahllist-->
+
+
+    <button class="btn-danger" (click)="loeschen(liste)">
+      <!--class="btn-danger" macht button rot. durch click wird methode aufgerufen-->
+      Löschen
+    </button>
+  </div>
+
+  <div class="footer">
+    <button class="btn-primary" routerLink="/admin/wahllisten/neu"><!-- route zur folgeseite (wahlliste erstellen)
+      Neue Wahlliste erstellen
+    </button>
+
+  </div>
+</div>
