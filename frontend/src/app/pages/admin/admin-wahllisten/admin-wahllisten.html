@@ -1,7 +1,9 @@
-<div class="page">
-  <h1>Wahllisten verwalten</h1>
+ <div class="page">
+        <div class="page-header">
+            <h1>Wahllisten verwalten</h1>
+        </div>
 
-  <div *ngIf="wahllisten.length === 0" class="empty"> <!--*ngIf zeigt nur Element,wenn bedinung true-->
+  <div class="info-box" *ngIf="wahllisten.length === 0"> <!--*ngIf zeigt nur Element,wenn bedinung true-->
     <p><strong>Es sind noch keine Wahllisten vorhanden.</strong></p> <!-- Strong macht den Text fett -->
     <p>Erstellen Sie jetzt die erste Wahlliste.</p>
   </div>
