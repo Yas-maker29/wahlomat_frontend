@@ -85,7 +85,7 @@
             >
           </div>
 
-
+          <!-- Studiengang Button -->
           <div class="form-group">
             <label>Studiengang</label>
 
@@ -113,7 +113,7 @@
           </div>
 
 
-
+          <!-- Matrikelnummer Button -->
           <div class="form-group">
             <label>Matrikelnummer</label>
 
@@ -124,7 +124,8 @@
               class="click-edit"
               [value]="matrikelnummer || 'Zum Bearbeiten klicken…'"
               readonly
-              (click)="beginEditMatrikelnummer()"
+              (click)="!matrikelnummer && beginEditMatrikelnummer()"
+
             />
 
             <!-- Edit -->
@@ -139,11 +140,6 @@
               autofocus
             />
           </div>
-
-
-
-
-
 
 
           <div class="info-section">
