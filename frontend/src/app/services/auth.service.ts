@@ -144,4 +144,34 @@ export class AuthService {
     return this.http.delete(`${this.apiUrl}/profil/kandidaten/${id}/profilbild`);
   }
 
+// Studiengang
+setStudiengang(kandidatId: string, studiengang: string) {
+  return this.http.post(
+    `${this.apiUrl}/profil/kandidaten/${kandidatId}/studiengang`,
+    null,
+    { params: { studiengang } }
+  );
+}
+
+getStudiengang(kandidatId: string) {
+  return this.http.get(
+    `${this.apiUrl}/profil/kandidaten/${kandidatId}/studiengang`
+  );
+}
+
+// Matrikelnummer
+setMatrikelnummer(kandidatId: string, matrikelnummer: string) {
+  return this.http.post(
+    `${this.apiUrl}/profil/kandidaten/${kandidatId}/matrikelnummer`,
+    null,
+    { params: { matrikelnummer } }
+  );
+}
+
+getMatrikelnummer(kandidatId: string) {
+  return this.http.get(
+    `${this.apiUrl}/profil/kandidaten/${kandidatId}/matrikelnummer`
+  );
+}
+
 }
