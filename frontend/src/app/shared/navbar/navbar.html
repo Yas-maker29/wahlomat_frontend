@@ -14,15 +14,15 @@
       <ng-container *ngIf="istKandidat()">
         <a routerLink="/profil">Profil</a>
         <a routerLink="/voting">Aussage-bewerten</a>
-        <a routerLink="/wahllisten-kandidat">Wahllisten</a>
+        <a routerLink="/wahllisten-kandidat">Wahllisten verwalten</a>
         <button class="btn-logout" type="button" (click)="logout()">Logout</button>
       </ng-container>
 
       <!-- Admin -->
       <ng-container *ngIf="istAdmin()">
-        <a routerLink="/admin">Admin</a>
-        <a routerLink="/admin/aussagen">Aussagen</a>
-        <a routerLink="/admin/wahllisten">Wahllisten</a>
+        <a routerLink="/admin">Profil</a>
+        <a routerLink="/admin/aussagen">Aussagen verwalten</a>
+        <a routerLink="/admin/wahllisten">Wahllisten verwalten</a>
         <button class="btn-logout" type="button" (click)="logout()">Logout</button>
       </ng-container>
 

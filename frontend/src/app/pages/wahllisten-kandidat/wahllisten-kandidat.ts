@@ -37,7 +37,7 @@ export class WahllistenKandidatComponent implements OnInit {
         this.wahllisten = listen ?? [];
 
         // 2) meine Zuordnungen laden (falls Endpoint schon existiert)
-        this.service.getMeineWahllistenIds(kandidatId).subscribe({
+        this.service.getMeineWahllistenIds(kandidatId, this.wahllisten).subscribe({
           next: (ids) => {
             (ids ?? []).forEach(id => this.joined.add(id));
             this.loading = false;

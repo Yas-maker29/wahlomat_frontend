@@ -1,6 +1,8 @@
 import { Injectable } from '@angular/core';
-import { Observable, of } from 'rxjs';
-import { delay } from 'rxjs/operators';
+import {forkJoin, map, Observable, of} from 'rxjs';
+import {HttpClient} from '@angular/common/http';
+import { catchError } from 'rxjs/operators';
+
 
 export interface WahllisteDto {
   id: string;
@@ -12,36 +14,57 @@ export interface WahllisteDto {
 @Injectable({ providedIn: 'root' })
 export class WahllistenKandidatService {
 
-  // ✅ Fake-Daten (Admin hätte sie erstellt)
-  private readonly fakeWahllisten: WahllisteDto[] = [
-    { id: 'w1', name: 'Liste A', gremiumName: 'StuPa'},
-    { id: 'w2', name: 'Liste B', gremiumName: 'Akademischer Senat' },
-    { id: 'w3', name: 'Liste C', gremiumName: 'Fachbereichsrat', fachbereichName: 'Informatik, Kommunikation und Wirtschaft (FB4)' },
-    { id: 'w4', name: 'Liste D', gremiumName: 'Fachschaftsrat', fachbereichName: 'Ingenieurwissenschaften – Energie und Information (FB2)' },
-  ];
+  // Backend-Endpunkte:
+  // - GET    /wahllisten
+  // - POST   /api/wahlliste/{wahllisteId}/kandidat/{kandidatId}
+  // - DELETE /api/wahlliste/{wahllisteId}/kandidat/{kandidatId}
+  // - GET    /api/wahlliste/{wahllisteId}/kandidaten
+  private readonly baseUrl = 'http://localhost:8080';
 
-  // ✅ Fake: Kandidat ist am Anfang z.B. in w2 schon drin
-  private readonly fakeJoinedIds = new Set<string>(['w2']);
+  constructor(private http: HttpClient) {}
 
   /** Alle Wahllisten anzeigen */
   getAlleWahllisten(): Observable<WahllisteDto[]> {
-    return of(this.fakeWahllisten).pipe(delay(300));
+    // Backend liefert: { id, listenname }
+    return this.http.get<Array<{ id: string; listenname: string }>>(`${this.baseUrl}/wahllisten`).pipe(
+      map((rows) => (rows ?? []).map(r => ({ id: r.id, name: r.listenname }))));
   }
 
-  /** Meine Wahllisten-IDs */
-  getMeineWahllistenIds(_kandidatId: string): Observable<string[]> {
-    return of(Array.from(this.fakeJoinedIds)).pipe(delay(200));
+  /**
+   * Meine Wahllisten-IDs (Frontend-Lösung ohne extra Backend-Endpoint):
+   * Für jede Wahlliste holen wir die Kandidaten der Liste und prüfen,
+   * ob kandidatId enthalten ist.
+   */
+  getMeineWahllistenIds(kandidatId: string, listen: WahllisteDto[]): Observable<string[]> {
+    if (!kandidatId || !listen?.length) return of([]);
+
+    const checks = listen.map(w =>
+      this.http.get<any[]>(`${this.baseUrl}/api/wahlliste/${w.id}/kandidaten`).pipe(
+        map((kandidaten) => {
+          const hit = (kandidaten ?? []).some(k => String(k?.id) === String(kandidatId));
+          return hit ? w.id : null;
+        }),
+        // wenn ein einzelner Call fehlschlägt, soll die Seite trotzdem funktionieren
+        catchError(() => of(null))
+      )
+    );
+
+    return forkJoin(checks).pipe(
+      map((ids) => ids.filter((x): x is string => !!x))
+    );
   }
 
   /** Beitreten */
-  beitreten(_kandidatId: string, wahllisteId: string): Observable<void> {
-    this.fakeJoinedIds.add(wahllisteId);
-    return of(void 0).pipe(delay(200));
+  beitreten(kandidatId: string, wahllisteId: string): Observable<void> {
+    return this.http
+      .post(`${this.baseUrl}/api/wahlliste/${wahllisteId}/kandidat/${kandidatId}`, {})
+      .pipe(map(() => void 0));
   }
 
   /** Austreten */
-  austreten(_kandidatId: string, wahllisteId: string): Observable<void> {
-    this.fakeJoinedIds.delete(wahllisteId);
-    return of(void 0).pipe(delay(200));
+  austreten(kandidatId: string, wahllisteId: string): Observable<void> {
+    return this.http
+      .delete(`${this.baseUrl}/api/wahlliste/${wahllisteId}/kandidat/${kandidatId}`)
+      .pipe(map(() => void 0));
   }
 }
