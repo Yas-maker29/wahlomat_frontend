@@ -3,7 +3,7 @@
 
   <div *ngIf="message" class="msg" [class.error]="messageType==='error'" [class.success]="messageType==='success'">
     {{ message }}
-  </div>/**/
+  </div>
   <!--Beim neuladen der seite ist *ngIf="message" leer. Also sorgt ngIf dafuer das nichts angezeigt wird.
    Drueckt der Admin aber auf Speichern wird ihm eine Rückmeldung angezeigt,
   1. wenn in messege steht error kommt fehlermeldung z.B. Geben Sie der Liste einen Namen
@@ -17,20 +17,16 @@
 
     <label class="label">Gremium</label>
     <select [(ngModel)]="gremium">
-      <option value="">Bitte auswählen</option>
-      <option *ngFor="let g of gremien" [value]="g">{{ g }}</option>
+      <option [ngValue]="null">Bitte auswählen</option>
+
+      <option *ngFor="let g of gremien" [ngValue]="g">
+        {{ g.name }}
+        <span *ngIf="g.fachbereichName"> ({{ g.fachbereichName }})</span>
+      </option>
     </select>
-<!--eine schleife welche gremien anzeigt temporer dur let g,
-durch auswahl wird gremium in value an ts uebergeben,{ g } zeigt gremium an-->
-    <div *ngIf="brauchtFachbereich()"><-!--ts-methode die true/false gibt,etscheidet ob block angezeigt wird-->
-      <label>Fachbereich</label>
-      <select [(ngModel)]="fachbereich">
-        <option [ngValue]="null">Bitte auswählen</option>
-        <option *ngFor="let fb of fachbereiche" [ngValue]="fb">Fachbereich {{ fb }}</option>
-      </select>
-    </div>
 
-
+    <!--eine schleife welche gremien anzeigt temporer dur let g,
+    durch auswahl wird gremium in ngvalue an ts uebergeben,{ g } zeigt gremium an-->
 
     <div class="actions">
       <button class="btn-secondary" (click)="abbrechen()">Abbrechen</button>

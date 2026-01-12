@@ -2,7 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { WahllistenStoreService, Gremium } from '../../../../services/wahllisten-store.service';
+import { WahllistenStoreService, GremiumAntwort, FachbereichAntwort } from '../../../../services/wahllisten-store.service';
+
 
 @Component({
   selector: 'app-admin-wahllisten-neu',
@@ -14,13 +15,11 @@ import { WahllistenStoreService, Gremium } from '../../../../services/wahllisten
 export class AdminWahllistenNeu implements OnInit {
 
   name = '';
-  gremium: Gremium | '' = '';
-  fachbereich: number | null = null;
+  gremium: GremiumAntwort | null = null;
   /*beim laden der HTML ist erst mal nichts eingegeben*/
 
+  gremien: GremiumAntwort[] = [];
 
-  gremien: Gremium[] = [];
-  fachbereiche: number[] = [];
 
 
   message = '';
@@ -56,41 +55,31 @@ export class AdminWahllistenNeu implements OnInit {
         this.message = 'Gremien konnten nicht geladen werden.';
       }
     });
-
-    this.store.holeFachbereiche().subscribe({
-      next: (data) => this.fachbereiche = data,
-      error: () => {
-        this.messageType = 'error';
-        this.message = 'Fachbereiche konnten nicht geladen werden.';
-      }
-    });
-  }
-
-  brauchtFachbereich(): boolean {
-    return this.gremium === 'Fachbereichsrat' || this.gremium === 'Fachschaftsrat';
   }
 
   speichern(): void {
-    if (!this.name.trim() || !this.gremium || (this.brauchtFachbereich() && !this.fachbereich)) {
+    if (!this.name.trim() || !this.gremium) {
       this.messageType = 'error';
-      this.message = 'Bitte alle Felder ausfüllen.';
+      this.message = 'Bitte Listenname und Gremium auswählen.';
       return;
     }
+    this.store.erstellen({
+      listenname: this.name.trim(),
+      gremiumId: this.gremium.gremiumId
 
-    this.store.erstellen({/*ertellen() objekt mit eingaben des admin uebergeben*/
-      name: this.name.trim(),/*trim() macht lehrzeichen am beginn/ende eines Strings weg*/
-      gremium: this.gremium as Gremium,/*mit as gremium sagt man ts es ist eins ausgewaelt und nicht leehrer string*/
-      fachbereich: this.brauchtFachbereich() ? this.fachbereich! : undefined
-      /*brauchtFachbereich() gibt boolean zurueck ?macht bei true erste option, also mit fachbereich (! sagt ist ausgefuellt)
-      unfined anstatt null. bedeutet feld existiert nicht*/
+
+    }).subscribe({
+      next: () => {
+        this.messageType = 'success';
+        this.message = 'Wahlliste erfolgreich erstellt';
+        setTimeout(() => this.router.navigate(['/admin/wahllisten']), 700);
+      },
+      error: (e) => {
+        console.error(e);
+        this.messageType = 'error';
+        this.message = 'Erstellen fehlgeschlagen.';
+      }
     });
-
-    this.messageType = 'success';
-    this.message = 'Wahlliste erfolgreich erstellt';
-
-    setTimeout(() => this.router.navigate(['/admin/wahllisten']), 700);
-    /*setTimeout ist eine JavaSkript metode, die angular sagt warte 0,7 sekunden bevor du die navigierung startest
-    damit die erfolgsnachricht vom admin gelesen werden kann*/
   }
 
   abbrechen(): void {
