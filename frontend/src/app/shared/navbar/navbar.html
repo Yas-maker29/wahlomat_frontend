@@ -20,9 +20,10 @@
 
       <!-- Admin -->
       <ng-container *ngIf="istAdmin()">
-        <a routerLink="/admin">Profil</a>
+        <a routerLink="/admin">Admin</a>
         <a routerLink="/admin/aussagen">Aussagen verwalten</a>
         <a routerLink="/admin/wahllisten">Wahllisten verwalten</a>
+
         <button class="btn-logout" type="button" (click)="logout()">Logout</button>
       </ng-container>
 

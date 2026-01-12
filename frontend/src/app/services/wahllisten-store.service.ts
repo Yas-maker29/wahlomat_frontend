@@ -2,6 +2,30 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
+export type UUID = string;
+
+export interface WahllisteResponse {
+  id: UUID;
+  listenname: string;
+}
+export interface WahllisteRequest {
+  listenname: string;
+  gremiumId: UUID;
+}
+
+
+export interface GremiumAntwort {
+  gremiumId: string;
+  name: string;
+  fachbereichName?: string | null;
+}
+
+export interface FachbereichAntwort {
+  id: UUID;
+  name: string;
+}
+
+
 export type Gremium =
   | 'Akademischer Senat'
   | 'Kuratorium'
@@ -26,7 +50,8 @@ export type Wahlliste = {
  also auch auf anderen Seiten (Routen / Komponenten)*/
 export class WahllistenStoreService {/*Diese Klasse kümmert sich um das Speichern, Laden und Verwalten von Wahllisten*/
 
-  private apiUrl = 'http://localhost:8080/api';
+  private apiUrl = 'http://localhost:8080';
+
   /*apiUrl ist die Adresse vom Backend,
   die der Service benutzt, um HTTP-Anfragen an Spring Boot zu schicken*/
 
@@ -34,33 +59,31 @@ export class WahllistenStoreService {/*Diese Klasse kümmert sich um das Speiche
   /*HttpClient ist eine Angular-Klasse die in http gespeichert wird. so kann man
   methoden aufrufen zum ansprechen der endpunkte im backend */
 
-  holeGremien(): Observable<Gremium[]> {
-    return this.http.get<Gremium[]>(`${this.apiUrl}/gremien`);
+  holeGremien(): Observable<GremiumAntwort[]> {
+    return this.http.get<GremiumAntwort[]>(`${this.apiUrl}/api/gremien`);
   }
+
   /*Die Methode liefert kein direktes Ergebnis, sondern ein Observable zurück.
   das bedeutet daten (Gremium) wird aus DB geladen. der code lauft weiter und wartet
   nicht aud die gremien. daten kommen asynchron. wenn sie geladen sind werden sie benutzt.*/
 
 
-  holeFachbereiche(): Observable<number[]> {
-    return this.http.get<number[]>(`${this.apiUrl}/fachbereiche`);
+  holeFachbereiche(): Observable<FachbereichAntwort[]> {
+    return this.http.get<FachbereichAntwort[]>(`${this.apiUrl}/api/fachbereiche`);
   }
 
 
-  private _wahllisten: Wahlliste[] = [];/*speichert zum testen*/
-  private nextId = 1;/*kuenstliche id*/
 
-  getAlle(): Wahlliste[] {
-    return [...this._wahllisten];
-  }/*Frontend simuliert eine Datenbank*/
+  getAlle(): Observable<WahllisteResponse[]> {
+    return this.http.get<WahllisteResponse[]>(`${this.apiUrl}/wahllisten`);
+  }
 
-  erstellen(data: Omit<Wahlliste, 'id'>): Wahlliste {
-    const neu: Wahlliste = { id: this.nextId++, ...data };
-    this._wahllisten = [neu, ...this._wahllisten];
-    return neu;
-  }/*aendern nach anbindung mit backend*/
+  erstellen(request: WahllisteRequest): Observable<UUID> {
+    return this.http.post<UUID>(`${this.apiUrl}/wahllisten`, request);
+  }
 
-  loeschen(id: number): void {
-    this._wahllisten = this._wahllisten.filter(w => w.id !== id);
-  }/*aendern nach anbindung mit backend*/
+  loeschen(id: UUID): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/wahllisten/${id}`);
+  }
+
 }

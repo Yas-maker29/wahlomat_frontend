@@ -9,14 +9,18 @@
   </div>
 
   <div *ngFor="let liste of wahllisten" class="row">
-    <div class="name">{{ formatWahllisteName(liste) }}</div>
-    <!--*ngFor ist eine schleife. let liste of wahllisten erstelle fuer jedes Element des Arrays(wahllisten)
-     eine variable erzeugen und anzeigen mit eigener zeile
-     name ist der teil aus css, also wie die Listenanzeige aussieht, formatWahllistName ist eine methode aus
-     ts.sie bekommt die variable vom array uebergeben und bildet den angezeigten namen der wahllist-->
+    <div class="name">{{ liste.listenname }}</div>
+      <!--
+  *ngFor ist eine Schleife.
+  Für jedes Element im Array „wahllisten“ wird eine Variable „liste“ erzeugt
+  und in einer eigenen Zeile angezeigt.
+  Der angezeigte Name kommt direkt aus dem Backend (liste.listenname)
+  und wird ohne zusätzliche Formatierung gezeigt.
+  -->
 
 
-    <button class="btn-danger" (click)="loeschen(liste)">
+
+      <button class="btn-danger" (click)="loeschen(liste)">
       <!--class="btn-danger" macht button rot. durch click wird methode aufgerufen-->
       Löschen
     </button>
