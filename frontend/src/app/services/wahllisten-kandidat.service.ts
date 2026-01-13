@@ -24,11 +24,24 @@ export class WahllistenKandidatService {
   constructor(private http: HttpClient) {}
 
   /** Alle Wahllisten anzeigen */
+  /** Alle Wahllisten anzeigen (inkl. Gremium + optional Fachbereich) */
   getAlleWahllisten(): Observable<WahllisteDto[]> {
-    // Backend liefert: { id, listenname }
-    return this.http.get<Array<{ id: string; listenname: string }>>(`${this.baseUrl}/wahllisten`).pipe(
-      map((rows) => (rows ?? []).map(r => ({ id: r.id, name: r.listenname }))));
+    return this.http
+      .get<Array<{ id: string; listenname: string; gremiumName?: string; fachbereichName?: string }>>(
+        `${this.baseUrl}/wahllisten`
+      )
+      .pipe(
+        map((rows) =>
+          (rows ?? []).map((r) => ({
+            id: r.id,
+            name: r.listenname,
+            gremiumName: r.gremiumName,
+            fachbereichName: r.fachbereichName,
+          }))
+        )
+      );
   }
+
 
   /**
    * Meine Wahllisten-IDs (Frontend-Lösung ohne extra Backend-Endpoint):
