@@ -174,4 +174,21 @@ getMatrikelnummer(kandidatId: string) {
   );
 }
 
+// Fachbereich setzen
+  setFachbereich(kandidatId: string, fachbereichId: string) {
+    return this.http.post(
+      `${this.apiUrl}/profil/kandidaten/${kandidatId}/fachbereich`,
+      null,
+      { params: { fachbereichId } }
+    );
+  }
+
+// Fachbereich laden
+  getFachbereich(kandidatId: string) {
+    return this.http.get<{ ok: boolean; fachbereichId: string }>(
+      `${this.apiUrl}/profil/kandidaten/${kandidatId}/fachbereich`
+    );
+  }
+
+
 }

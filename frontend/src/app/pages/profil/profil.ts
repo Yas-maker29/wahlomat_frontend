@@ -4,6 +4,8 @@ import { ThemeToggle } from '../../services/theme-toggle';
 import { AuthService } from '../../services/auth.service';
 import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { FachbereichService, Fachbereich } from '../../services/fachbereich.service';
+
 
 @Component({
   selector: 'app-profil',
@@ -18,6 +20,10 @@ export class ProfilComponent implements OnInit {
   email = '';
   studiengang: string | null = null;
   matrikelnummer: string | null = null;
+  fachbereiche: Fachbereich[] = [];
+  ausgewaehlterFachbereich: Fachbereich | null = null;
+  fachbereichGespeichert = false;
+
 
 
   studiengangInput = '';
@@ -50,7 +56,8 @@ export class ProfilComponent implements OnInit {
 
   constructor(
     private themeService: ThemeToggle,
-    public auth: AuthService
+    public auth: AuthService,
+    private fachbereichService: FachbereichService
   ) {}
 
   ngOnInit(): void {
@@ -113,12 +120,6 @@ if (userId) {
 
 
 // Fachbereich aus localStorage laden
-    const storedFachbereich = localStorage.getItem(this.fachbereichKey);
-    if (storedFachbereich) {
-      this.selectedFachbereich = storedFachbereich;
-      this.fachbereichLocked = true;
-    }
-
     if (this.auth.getRolle() === 'KANDIDAT' && userId) {
       this.auth.getKandidatenName().subscribe({
         next: (daten) => {
@@ -160,6 +161,9 @@ if (userId) {
       if (storedText) this.infoText = storedText;
       if (storedLocked === 'true') this.infoLocked = true;
     }
+
+    this.ladeFachbereiche();
+    this.ladeGespeichertenFachbereich();
   }
 
   toggleTheme(): void {
@@ -245,45 +249,6 @@ if (userId) {
         }
       }
     });
-  }
-
-  // Fachbereich
-  fachbereiche = [
-    'Fachbereich 1',
-    'Fachbereich 2',
-    'Fachbereich 3',
-    'Fachbereich 4',
-    'Fachbereich 5'
-  ];
-
-  selectedFachbereich: string | null = null;
-  tempFachbereich: string | null = null;
-
-  fachbereichLocked = false;
-  showFachbereichDropdown = false;
-  showFachbereichConfirm = false;
-
-  selectFachbereich(fb: string) {
-    this.tempFachbereich = fb;
-    this.showFachbereichConfirm = true;
-  }
-
-  confirmFachbereich() {
-    if (!this.tempFachbereich) return;
-
-    this.selectedFachbereich = this.tempFachbereich;
-    this.fachbereichLocked = true;
-
-    localStorage.setItem(this.fachbereichKey, this.selectedFachbereich);
-
-    this.showFachbereichDropdown = false;
-    this.showFachbereichConfirm = false;
-  }
-
-  cancelFachbereich() {
-    this.tempFachbereich = null;
-    this.showFachbereichConfirm = false;
-    this.showFachbereichDropdown = false;
   }
 
 
@@ -379,6 +344,43 @@ saveMatrikelnummer() {
   });
 }
 
+  ladeFachbereiche(): void {
+    this.fachbereichService.getAlleFachbereiche().subscribe({
+      next: (daten) => {
+        this.fachbereiche = daten;
+      },
+      error: (err) => console.error('Fehler beim Laden der Fachbereiche', err)
+    });
+  }
+
+  ladeGespeichertenFachbereich(): void {
+    const kandidatId = this.auth.getId();
+    if (!kandidatId) return;
+
+    this.auth.getFachbereich(kandidatId).subscribe({
+      next: (res: any) => {
+        if (res?.fachbereichId) {
+          this.fachbereichGespeichert = true;
+          this.ausgewaehlterFachbereich =
+            this.fachbereiche.find(f => f.id === res.fachbereichId) ?? null;
+        }
+      },
+      error: () => {
+        // wenn noch nichts gespeichert → ignorieren
+      }
+    });
+  }
+
+  speichereFachbereich(): void {
+    const kandidatId = this.auth.getId();
+    if (!kandidatId || !this.ausgewaehlterFachbereich) return;
+
+    this.auth.setFachbereich(kandidatId, this.ausgewaehlterFachbereich.id)
+      .subscribe({
+        next: () => this.fachbereichGespeichert = true,
+        error: err => console.error('Speichern fehlgeschlagen', err)
+      });
+  }
 
 
 }
