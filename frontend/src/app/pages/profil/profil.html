@@ -21,36 +21,31 @@
             />
           </label>
 
-          <!-- Fachbereich auswählen Button -->
-          <button
-            *ngIf="!fachbereichLocked"
-            class="upload-btn"
-            type="button"
-            (click)="showFachbereichDropdown = !showFachbereichDropdown"
-          >
-            Fachbereich auswählen
-          </button>
+          <!-- Fachbereich -->
+          <div class="form-group">
+            <label>Fachbereich</label>
 
-          <!-- Dropdown -->
-          <div
-            *ngIf="showFachbereichDropdown"
-            class="fachbereich-dropdown"
-          >
-            <div
-              class="fachbereich-option"
-              *ngFor="let fb of fachbereiche"
-              (click)="selectFachbereich(fb)"
+            <select
+              class="fachbereich-select"
+              [(ngModel)]="ausgewaehlterFachbereich"
+              [disabled]="fachbereichGespeichert"
             >
-              {{ fb }}
-            </div>
-          </div>
+              <option [ngValue]="null">Bitte wählen…</option>
 
-          <!-- Gewählter Fachbereich (gesperrt) -->
-          <div
-            *ngIf="fachbereichLocked"
-            class="fachbereich-box"
-          >
-            {{ selectedFachbereich }}
+              <option *ngFor="let fb of fachbereiche" [ngValue]="fb">
+                {{ fb.name }}
+              </option>
+            </select>
+
+            <button
+              *ngIf="!fachbereichGespeichert"
+              class="upload-btn"
+              type="button"
+              (click)="speichereFachbereich()"
+              [disabled]="!ausgewaehlterFachbereich"
+            >
+              Fachbereich speichern
+            </button>
           </div>
 
           <button
@@ -179,21 +174,6 @@
           Speichern
         </button>
 
-      </div>
-    </div>
-  </div>
-  <!-- Fachbereich bestätigen -->
-  <div class="modal-backdrop" *ngIf="showFachbereichConfirm">
-    <div class="modal">
-      <p>Fachbereich speichern?</p>
-
-      <div class="modal-actions">
-        <button class="btn btn-secondary" (click)="cancelFachbereich()">
-          Abbrechen
-        </button>
-        <button class="btn btn-primary" (click)="confirmFachbereich()">
-          Speichern
-        </button>
       </div>
     </div>
   </div>
