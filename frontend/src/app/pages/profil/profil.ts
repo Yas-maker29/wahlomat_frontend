@@ -382,5 +382,50 @@ saveMatrikelnummer() {
       });
   }
 
+  // ===== Confirm Modal (für Speichern/Abbrechen) =====
+  showSaveConfirm = false;
+  confirmText = 'Speichern?';
+
+  private pendingSaveAction: 'studiengang' | 'matrikelnummer' | 'info' | 'fachbereich' | null = null;
+
+  openSaveConfirm(action: 'studiengang' | 'matrikelnummer' | 'info' | 'fachbereich') {
+    this.pendingSaveAction = action;
+
+    switch (action) {
+      case 'studiengang':
+        this.confirmText = 'Studiengang speichern?';
+        break;
+      case 'matrikelnummer':
+        this.confirmText = 'Matrikelnummer speichern?';
+        break;
+      case 'info':
+        this.confirmText = 'Info speichern?';
+        break;
+      case 'fachbereich':
+        this.confirmText = 'Fachbereich speichern?';
+        break;
+    }
+
+    this.showSaveConfirm = true;
+  }
+
+  cancelSaveConfirm() {
+    this.pendingSaveAction = null;
+    this.showSaveConfirm = false;
+  }
+
+  confirmSave() {
+    const action = this.pendingSaveAction;
+    this.pendingSaveAction = null;
+    this.showSaveConfirm = false;
+
+    if (!action) return;
+
+    // je nach Aktion die passende Save-Methode ausführen
+    if (action === 'studiengang') this.saveStudiengang();
+    if (action === 'matrikelnummer') this.saveMatrikelnummer();
+    if (action === 'info') this.saveInfo();
+    if (action === 'fachbereich') this.speichereFachbereich();
+  }
 
 }

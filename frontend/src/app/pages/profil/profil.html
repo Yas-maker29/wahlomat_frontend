@@ -21,40 +21,37 @@
             />
           </label>
 
-          <!-- Fachbereich -->
-          <div class="form-group">
-            <label>Fachbereich</label>
-
-            <select
-              class="fachbereich-select"
-              [(ngModel)]="ausgewaehlterFachbereich"
-              [disabled]="fachbereichGespeichert"
-            >
-              <option [ngValue]="null">Bitte wählen…</option>
-
-              <option *ngFor="let fb of fachbereiche" [ngValue]="fb">
-                {{ fb.name }}
-              </option>
-            </select>
-
-            <button
-              *ngIf="!fachbereichGespeichert"
-              class="upload-btn"
-              type="button"
-              (click)="speichereFachbereich()"
-              [disabled]="!ausgewaehlterFachbereich"
-            >
-              Fachbereich speichern
-            </button>
-          </div>
-
           <button
             *ngIf="profileImage"
-            class="btn btn-delete"
+            class="upload-btn upload-btn--gray-dark"
+            type="button"
             (click)="deleteImage()"
           >
             Bild löschen
           </button>
+
+          <!-- Info links unter den Buttons -->
+          <div class="info-section info-section--left">
+            <h3>Info :</h3>
+            <div class="form-group">
+    <textarea
+      id="info"
+      name="info"
+      rows="6"
+      [(ngModel)]="infoText"
+      [readonly]="infoLocked"
+      placeholder="Stell dich kurz vor (Studiengang, Semester, Interessen)…"
+    ></textarea>
+            </div>
+          </div>
+
+          <p
+            class="info-message"
+            [class.info-locked]="infoLocked"
+            *ngIf="infoMessage">
+            {{ infoMessage }}
+          </p>
+
         </div>
 
         <div class="profile-info-section">
@@ -100,9 +97,9 @@
               type="text"
               [(ngModel)]="studiengangInput"
               placeholder="Studiengang eingeben"
-              (keyup.enter)="saveStudiengang()"
+              (keyup.enter)="openSaveConfirm('studiengang')"
               (keyup.escape)="cancelEditStudiengang()"
-              (blur)="saveStudiengang()"
+              (blur)="openSaveConfirm('studiengang')"
               autofocus
             />
           </div>
@@ -129,51 +126,70 @@
               type="text"
               [(ngModel)]="matrikelnummerInput"
               placeholder="Matrikelnummer eingeben"
-              (keyup.enter)="saveMatrikelnummer()"
+              (keyup.enter)="openSaveConfirm('matrikelnummer')"
               (keyup.escape)="cancelEditMatrikelnummer()"
-              (blur)="saveMatrikelnummer()"
+              (blur)="openSaveConfirm('matrikelnummer')"
               autofocus
             />
           </div>
 
+          <!-- Fachbereich rechts unter Matrikelnummer -->
+          <div class="form-group">
+            <label>Fachbereich</label>
 
-          <div class="info-section">
-            <h3>Info :</h3>
-            <div class="form-group">
-              <textarea
-                id="info"
-                name="info"
-                rows="4"
-                [(ngModel)]="infoText"
-                [readonly]="infoLocked"
-                placeholder="Stell dich kurz vor (Studiengang, Semester, Interessen)…"
-              ></textarea>
-            </div>
+            <select
+              class="fachbereich-select"
+              [(ngModel)]="ausgewaehlterFachbereich"
+              [disabled]="fachbereichGespeichert"
+            >
+              <option [ngValue]="null">Bitte wählen…</option>
+              <option *ngFor="let fb of fachbereiche" [ngValue]="fb">
+                {{ fb.name }}
+              </option>
+            </select>
+
+            <button
+              *ngIf="!fachbereichGespeichert"
+              class="btn btn-secondary"
+              type="button"
+              (click)="openSaveConfirm('fachbereich')"
+              [disabled]="!ausgewaehlterFachbereich"
+            >
+              Speichern
+            </button>
           </div>
 
-          <p
-            class="info-message"
-            [class.info-locked]="infoLocked"
-            *ngIf="infoMessage">
-            {{ infoMessage }}
-          </p>
-
-
-      </div>
+        </div>
       </div>
 
       <div class="profile-actions">
         <a routerLink="/voting" class="btn btn-primary">Aussagen bewerten</a>
-        <a routerLink="/wahllisten-kandidat" class="btn btn-secondary">Wahlliste verwalten</a>
+        <a routerLink="/wahllisten-kandidat" class="btn btn-primary">Wahlliste verwalten</a>
 
         <button
           *ngIf="!infoLocked"
           class="btn btn-secondary"
-          (click)="saveInfo()"
+          (click)="openSaveConfirm('info')"
         >
           Speichern
         </button>
 
+      </div>
+    </div>
+  </div>
+
+  <!-- Speichern bestätigen Modal -->
+  <div class="modal-backdrop" *ngIf="showSaveConfirm">
+    <div class="modal">
+      <p>{{ confirmText }}</p>
+
+      <div class="modal-actions">
+        <button class="btn btn-secondary" (click)="cancelSaveConfirm()">
+          Abbrechen
+        </button>
+        <button class="btn btn-primary" (click)="confirmSave()">
+          Speichern
+        </button>
       </div>
     </div>
   </div>
