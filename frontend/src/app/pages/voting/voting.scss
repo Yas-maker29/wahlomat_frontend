@@ -23,38 +23,39 @@
   justify-content:center;
   align-items:center;
   gap:20px;
-  margin-bottom:2rem;
+  margin-bottom:3rem;
 }
 
 .page-title {
-  color:#000;
-  font-size:2.5rem;
-  font-weight:600;
+  color: black;
+  font-size: 2.5rem;
+  font-weight: 600;
 }
 
 .text-light {
-  color:#000;
-  font-weight:700;
+  color: black;
+  font-weight: 750;
 }
 
 /* kleine einleitung */
 .intro-text {
-  margin-bottom:1.5rem;
-  padding:1rem 1.5rem;
-  border-radius:12px;
-  background:rgba(255,255,255,.6);
-  backdrop-filter:blur(6px);
-  font-size:.95rem;
-  color:#222;
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(6px);
+  font-size: .95rem;
+  color: #000000;
 }
 
-/* karte für aussage */
+/* karte fuer aussage */
 .glass-card {
-  background:rgba(255,255,255,.1);
-  backdrop-filter:blur(10px);
-  border-radius:15px;
-  border:1px solid rgba(255,255,255,.2);
-  box-shadow:0 4px 30px rgba(0,0,0,.1);
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  transition: transform 300ms ease;
 }
 
 .aussage-item {
@@ -68,10 +69,10 @@
 
 /* titel text */
 .aussage-title {
-  font-size:1.4rem;
-  font-weight:500;
-  margin-bottom:1rem;
-  color:#000;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #000000;
+  margin-bottom: 1rem;
 }
 
 /* reihe punkte */
@@ -83,116 +84,125 @@
 
 /* einzelner punkt */
 .circle {
-  width:30px;
-  height:30px;
-  border-radius:50%;
-  border:2px solid var(--color-text);
-  background:transparent;
-  cursor:pointer;
-  transition:.3s;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid #000000;
+  background-color: transparent;
+  cursor: pointer;
+  transition: background-color 300ms ease, border-color 300ms ease;
 }
 
 /* wenn aktiv */
 .circle.rated {
-  background:var(--color-primary);
-  border-color:var(--color-primary);
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
 }
 
 /* oben punkteanzeige */
 .points-display-body {
-  display:flex;
-  align-items:center;
-  gap:15px;
-  background:rgba(255,255,255,.15);
-  backdrop-filter:blur(8px);
-  padding:10px 15px;
-  border-radius:12px;
-  font-size:1rem;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(8px);
+  padding: 10px 15px;
+  border-radius: 12px;
+  color: #000000;
+  font-weight: 500;
+  font-size: 1rem;
 }
 
 /* ? hilfe button */
 .help-button {
-  width:28px;
-  height:28px;
-  border-radius:50%;
-  background:var(--color-primary);
-  color:#fff;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  font-weight:700;
-  cursor:help;
-  position:relative;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-white);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 700;
+  cursor: help;
+  position: relative;
 }
 
-/* hover text */
+/* hover text (RECHTS positioniert, kein Ueberlappen mehr) */
 .help-button .tooltip-text {
-  visibility:hidden;
-  width:200px;
-  background:var(--color-dark);
-  color:var(--color-text-light);
-  text-align:center;
-  border-radius:6px;
-  padding:5px 10px;
-  position:absolute;
-  top:130%;
-  left:50%;
-  margin-left:-100px;
-  opacity:0;
-  transition:.3s;
-  font-size:.9rem;
+  visibility: hidden;
+  width: 220px;
+  background-color: var(--color-dark);
+  color: var(--color-text-light);
+  text-align: center;
+  border-radius: 6px;
+  padding: 8px 12px;
+  position: absolute;
+  z-index: 10;
+
+  top: 50%;
+  left: 110%;
+  transform: translateY(-50%);
+
+  opacity: 0;
+  transition: opacity 0.3s;
+  font-size: 0.9rem;
 }
+
 .help-button:hover .tooltip-text {
-  visibility:visible;
-  opacity:1;
+  visibility: visible;
+  opacity: 1;
 }
 
 /* meldungen */
 .message {
-  margin-bottom:1rem;
-  padding:.75rem 1rem;
-  border-radius:8px;
-  font-size:.95rem;
+  margin-bottom: 1rem;
+  padding: .75rem 1rem;
+  border-radius: 8px;
+  font-size: .95rem;
 }
 .message.success {
-  background:#d4edda;
-  color:#155724;
+  background: #d4edda;
+  color: #155724;
 }
 .message.error {
-  background:#f8d7da;
-  color:#721c24;
+  background: #f8d7da;
+  color: #721c24;
 }
 
 /* buttons unten */
 .buttons-container {
-  display:flex;
-  justify-content:center;
-  gap:2rem;
-  margin:2rem 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  margin: 2rem 0;
+  flex-direction: row-reverse; /* Buttons tauschen Plaetze */
 }
 
 .save-button,
 .reset-button {
-  padding:1rem 2.5rem;
-  font-size:1.05rem;
+  position: static;
+  padding: 1rem 2.5rem;
+  font-size: 1.05rem;
 }
 
-/* abbrechen grün */
+/* abbrechen gruen */
 .reset-button {
-  background:#28a745;
-  border-color:#28a745;
-  color:#fff;
-  transition:.3s;
+  background-color: #28a745;
+  border-color: #28a745;
+  color: white;
+  transition: all 0.5s ease;
 }
 .reset-button:hover {
-  background:#218838;
-  border-color:#1e7e34;
+  background-color: #218838;
+  border-color: #1e7e34;
 }
 
 /* speichern deaktiviert */
 .save-button[disabled],
 .save-button.disabled-button {
-  opacity:.6;
-  cursor:not-allowed;
-  pointer-events:none;
+  opacity: .6;
+  cursor: not-allowed;
+  pointer-events: none;
 }
