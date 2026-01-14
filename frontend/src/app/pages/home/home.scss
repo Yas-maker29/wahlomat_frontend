@@ -32,7 +32,6 @@
 }
 
 
-
 .container2 {
   width: 100%;
   max-width: 1000px; // wie Login-Form
@@ -71,3 +70,91 @@
   border-radius: 10px;
 }
 
+/* Overlay */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+
+  display: flex;
+  align-items: flex-start;   /* 👈 statt center */
+  justify-content: center;
+
+  padding-top: 12vh;         /* 👈 steuert wie weit nach unten */
+  z-index: 999;
+}
+
+
+/* Modal Box */
+.modal {
+  width: 100%;
+  max-width: 600px;
+  padding: 2rem;
+  border-radius: 20px;
+
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(18px);
+
+  color: #ffffff;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+
+.modal h2 {
+  margin-top: 0;
+  text-align: center;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.subtitle {
+  text-align: center;
+  opacity: 0.9;
+  margin-bottom: 1.5rem;
+}
+
+/* reuse Wahllisten cards */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card {
+  padding: 16px;
+  border-radius: 14px;
+  cursor: pointer;
+
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(14px);
+
+  transition: transform 0.08s ease, background 0.2s ease;
+}
+
+.card:hover {
+  transform: scale(1.01);
+}
+
+/* selected state */
+.card.selected {
+  background: rgba(99, 179, 0, 0.35);
+  border-color: #63b300;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+/* Buttons */
+.modal-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1.8rem;
+}
+
+.btn[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

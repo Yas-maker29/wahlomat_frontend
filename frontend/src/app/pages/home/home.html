@@ -1,13 +1,49 @@
 
 <main class="auth-main">
-
-<div class="container2">
+  <div class="container2">
 
     <h1>HTWahl-O-Mat</h1>
     <h2>Welcome</h2>
-    <a routerLink="/waehler" class="btn btn-primary">Wahl-O-Mat  starten</a>
+    <button class="btn btn-primary" (click)="openPopup()">Wahl-O-Mat  starten</button>
 
 
-</div>
+  </div>
+
+
+  <!-- POPUP -->
+  <div class="modal-backdrop" *ngIf="showPopup">
+    <div class="modal">
+
+      <h2>Fachbereich auswählen</h2>
+      <p class="subtitle">Bitte wähle genau einen Fachbereich aus</p>
+
+      <div class="list">
+        <div
+          class="card"
+          *ngFor="let fb of fachbereiche"
+          [class.selected]="selectedFB?.id === fb.id"
+          (click)="selectFB(fb)"
+        >
+          <div class="title">{{ fb.name }}</div>
+        </div>
+      </div>
+
+
+      <div class="modal-actions">
+        <button class="btn btn-delete" (click)="closePopup()">
+          Zurück
+        </button>
+
+        <button
+          class="btn btn-add"
+          [disabled]="!selectedFB"
+          (click)="weiter()"
+        >
+          Weiter
+        </button>
+      </div>
+
+    </div>
+  </div>
 </main>
 

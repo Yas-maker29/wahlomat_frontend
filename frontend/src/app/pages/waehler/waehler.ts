@@ -7,7 +7,7 @@ import { CommonModule } from '@angular/common';
 import { Aussage, AussageService } from '../../services/aussage.service';
 import { HttpClient } from '@angular/common/http';
 import { forkJoin } from 'rxjs';
-
+import { WaehlerService } from '../../services/WaehlerService';
 @Component({
   selector: 'app-waehler',
   standalone: true,
@@ -44,6 +44,7 @@ export class WaehlerComponent implements OnInit {
 
   constructor(
     private themeService: ThemeToggle,   // Service für Theme-Umschaltung
+    private waehlerService: WaehlerService,
     public auth: AuthService,            // Auth-Service für Nutzerinformationen
     private aussagenService: AussageService, // Service zum Laden der Aussagen
     private http: HttpClient,            // HttpClient für Backend-Requests
@@ -51,13 +52,16 @@ export class WaehlerComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    // 1. Lade alle Aussagen vom Backend, wenn die Seite initialisiert wird
-    this.loadAussagen();
+    this.waehlerId = this.waehlerService.getWaehlerId();
 
-    // 2. Erzeuge einmalig eine neue Wähler-ID für diese Sitzung
-    //    Solange der Nutzer auf der Seite bleibt, verwenden wir diese gleiche ID
-    this.erzeugeNeuenWaehler();
+    if (!this.waehlerId) {
+      console.error("Keine Wähler-ID vorhanden! Bitte zuerst auf Home starten.");
+      return;
+    }
+
+    this.loadAussagen();
   }
+
 
   /**
    * Lädt alle Aussagen vom Backend
