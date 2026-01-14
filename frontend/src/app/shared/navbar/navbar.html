@@ -1,34 +1,40 @@
 <header class="header">
   <div class="container">
-    <div class="logo">HTWahl-O-Mat</div>
+    <div class="logo" routerLink="/" style="cursor: pointer;">HTWahl-O-Mat</div>
 
-    <nav class="nav">
-      <a routerLink="/">Startseite</a>
+    <button class="menu-toggle" (click)="toggleMenu()" type="button" *ngIf="!isMenuOpen">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
 
-      <!-- Nicht eingeloggt: nur Login -->
+    <nav class="nav" [class.active]="isMenuOpen">
+      <button class="close-menu" (click)="isMenuOpen = false" type="button" *ngIf="isMenuOpen">&times;</button>
+
+      <a routerLink="/" (click)="isMenuOpen = false">Startseite</a>
+
       <ng-container *ngIf="istNichtEingeloggt()">
-        <a routerLink="/login">Login</a>
+        <a routerLink="/login" (click)="isMenuOpen = false">Login</a>
+        <a routerLink="/register" (click)="isMenuOpen = false">Registrieren</a>
       </ng-container>
 
-      <!-- Kandidat -->
+      <ng-container *ngIf="!istNichtEingeloggt() && !istAdmin() && !istKandidat()">
+        <a routerLink="/waehler" (click)="isMenuOpen = false">Wahl-O-Mat starten</a>
+      </ng-container>
+
       <ng-container *ngIf="istKandidat()">
-        <a routerLink="/profil">Profil</a>
-        <a routerLink="/voting">Aussagen bewerten</a>
-        <a routerLink="/wahllisten-kandidat">Wahllisten verwalten</a>
-        <button class="btn-logout" type="button" (click)="logout()">Logout</button>
+        <a routerLink="/profil" (click)="isMenuOpen = false">Profil</a>
+        <a routerLink="/voting" (click)="isMenuOpen = false">Aussagen bewerten</a>
+        <a routerLink="/wahllisten-kandidat" (click)="isMenuOpen = false">Wahllisten verwalten</a>
+        <button class="btn-logout" type="button" (click)="logout(); isMenuOpen = false">Logout</button>
       </ng-container>
 
-      <!-- Admin -->
       <ng-container *ngIf="istAdmin()">
-        <a routerLink="/admin">Admin</a>
-        <a routerLink="/admin/aussagen">Aussagen verwalten</a>
-        <a routerLink="/admin/wahllisten">Wahllisten verwalten</a>
-
-        <button class="btn-logout" type="button" (click)="logout()">Logout</button>
+        <a routerLink="/admin" (click)="isMenuOpen = false">Admin</a>
+        <a routerLink="/admin/aussagen" (click)="isMenuOpen = false">Aussagen verwalten</a>
+        <a routerLink="/admin/wahllisten" (click)="isMenuOpen = false">Wahllisten verwalten</a>
+        <button class="btn-logout" type="button" (click)="logout(); isMenuOpen = false">Logout</button>
       </ng-container>
-
-
-
     </nav>
   </div>
 </header>

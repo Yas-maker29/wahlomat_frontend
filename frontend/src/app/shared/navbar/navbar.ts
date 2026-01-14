@@ -10,11 +10,16 @@ import { AuthService } from '../../services/auth.service';
   templateUrl: './navbar.html'
 })
 export class NavbarComponent {
+  isMenuOpen = false;
+
   constructor(
     public auth: AuthService,
     private router: Router
   ) {}
 
+  toggleMenu(): void {
+    this.isMenuOpen = !this.isMenuOpen;
+  }
 
   logout(): void {
     this.auth.logout();
@@ -22,7 +27,7 @@ export class NavbarComponent {
   }
 
   rolle(): string | null {
-    return this.auth.getRolle(); // nutzt euren LocalStorage
+    return this.auth.getRolle();
   }
 
   istKandidat(): boolean {
