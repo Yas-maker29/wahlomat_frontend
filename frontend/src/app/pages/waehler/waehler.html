@@ -42,36 +42,31 @@
             *ngFor="let punkt of [1,2,3,4,5,6,7,8,9,10]"
             class="circle"
             [class.rated]="punkt <= item.punktzahl"
-          (click)="bewerteAussage(item, punkt)"
-          ></div>
-        <!-- Markiert aktive Punkte -->
-        <!-- Klick setzt Punktzahl -->
+            (click)="bewerteAussage(item, punkt)">
+          </div>
+        </div>
+
+        <!-- Aktuell zugewiesene Punkte pro Aussage -->
+        <b class="text-light">Aktuelle Punktzahl: {{ item.punktzahl }} / 10</b>
       </div>
 
-      <!-- Aktuell zugewiesene Punkte pro Aussage -->
-      <b class="text-light">Aktuelle Punktzahl: {{ item.punktzahl }} / 10</b>
     </div>
 
-  </div>
-
-
-  </div>
-</main>
-
-<!-- Abbrechen-Button, führt zur Startseite zurück -->
-<button routerLink="/"
+    <!-- Buttons unter allen Aussagen -->
+    <div class="buttons-container">
+      <button
+        routerLink="/"
         class="btn btn-success reset-button"
-        (click)="abbrechen()"
->
-  Abbrechen
-</button>
+        (click)="abbrechen()">
+        Abbrechen
+      </button>
 
-<!-- Button zum Speichern der Bewertung und Anzeigen der Matches -->
-<button
-  class="btn btn-primary save-button"
-  [class.center-button]="isScrolledToBottom"
-  (click)="speichernBewertung()"
->
-  Matches anzeigen
-</button>
+      <button
+        class="btn btn-primary save-button"
+        (click)="speichernBewertung()">
+        Matches anzeigen
+      </button>
+    </div>
 
+  </div> <!-- Ende wahl-container -->
+</main>
