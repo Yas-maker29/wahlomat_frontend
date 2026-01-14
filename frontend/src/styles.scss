@@ -24,19 +24,7 @@
   --font-family-primary: 'Roboto', sans-serif;
 }
 
-/* ==========================================================================
-   Dark Mode Variablen
-   ========================================================================== */
-body.dark-mode :root {
-  --color-text: #e0e0e0;
-  --color-text-light: #222;
-  --color-background: #1a1a1a;
-  --color-white: #2c2c2c;
-  --color-dark: #f0f0f0;
-  --color-input-bg: #3a3a3a;
-  --color-input-border: #555;
-  --color-input-focus-border: var(--color-primary);
-}
+
 
 /* ==========================================================================
    Base Styles (gelten überall)
@@ -94,6 +82,13 @@ body::before {
   transition: background-color 0.3s, border-color 0.3s;
 }
 
+
+.logo {
+  margin-left: 50px;
+}
+
+
+
 /* Light Mode Header Styling */
 body:not(.dark-mode) .header {
   background-color: var(--color-primary);
@@ -110,9 +105,6 @@ body:not(.dark-mode) .nav a:hover {
   color: #f0f0f0;
 }
 
-body:not(.dark-mode) .nav a::after {
-  background-color: var(--color-white);
-}
 
 .header .container {
   display: flex;
@@ -149,12 +141,13 @@ body:not(.dark-mode) .nav a::after {
   color:inherit;
   cursor:pointer;
 }
-.nav .btn-logout:hover{ text-decoration: underline; }
 
-/* Logout im Light Mode weiß machen */
-body:not(.dark-mode) .nav .btn-logout {
+.nav .btn-logout {
   color: var(--color-white);
 }
+
+
+
 
 .nav a:hover {
   color: var(--color-primary);
@@ -206,22 +199,16 @@ body:not(.dark-mode) .nav .btn-logout {
   height: 20px;
 }
 
-/* Icons je nach Theme anzeigen */
-body:not(.dark-mode) .sun-icon {
-  display: inline;
+
+.logo {
+  margin-left: 50px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-white);
 }
 
-body:not(.dark-mode) .moon-icon {
-  display: none;
-}
 
-body.dark-mode .sun-icon {
-  display: none;
-}
-
-body.dark-mode .moon-icon {
-  display: inline;
-}
 
 /* ==========================================================================
    Buttons (gelten überall)
@@ -318,6 +305,12 @@ body.dark-mode .moon-icon {
   color: var(--color-primary);
   text-decoration: none;
   font-weight: 500;
+}
+
+
+.header .container {
+  padding-left: 24px;
+  padding-right: 44px;
 }
 
 
