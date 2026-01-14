@@ -1,9 +1,9 @@
 /* ==========================================================================
-   Globale CSS-Variablen für Light Mode (Standard)
+   Globale CSS-Variablen fuer Light Mode (Standard)
    ========================================================================== */
 :root {
   /* Farbpalette */
-  --color-primary: #76b900; /* Grün */
+  --color-primary: #76b900; /* Gruen */
   --color-secondary-blue: #0082d1;
   --color-secondary-orange: #ff5f00;
   --color-secondary-gray: #afafaf;
@@ -24,10 +24,8 @@
   --font-family-primary: 'Roboto', sans-serif;
 }
 
-
-
 /* ==========================================================================
-   Base Styles (gelten überall)
+   Base Styles (gelten ueberall)
    ========================================================================== */
 * {
   box-sizing: border-box;
@@ -37,6 +35,8 @@
 
 html {
   scroll-behavior: smooth;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 body {
@@ -50,7 +50,6 @@ body {
   overflow-x: hidden;
 }
 
-
 body::before {
   content: '';
   position: fixed;
@@ -58,8 +57,7 @@ body::before {
   left: 0;
   width: 100%;
   height: 100%;
-
-  background-image: url('/img/background.png');
+  background-image: url('../public/img/background.png');
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
@@ -70,11 +68,11 @@ body::before {
 }
 
 /* ==========================================================================
-   Header & Navigation (gelten überall)
+   Header & Navigation (gelten ueberall)
    ========================================================================== */
 .header {
-  background-color: var(--color-white);
-  border-bottom: 1px solid #eee;
+  background-color: var(--color-primary);
+  border-bottom: none;
   padding: 15px 0;
   position: sticky;
   top: 0;
@@ -82,46 +80,25 @@ body::before {
   transition: background-color 0.3s, border-color 0.3s;
 }
 
-
-.logo {
-  margin-left: 50px;
-}
-
-
-
-/* Light Mode Header Styling */
-body:not(.dark-mode) .header {
-  background-color: var(--color-primary);
-  border-bottom: none;
-}
-
-body:not(.dark-mode) .logo,
-body:not(.dark-mode) .nav a,
-body:not(.dark-mode) .theme-toggle {
-  color: var(--color-white);
-}
-
-body:not(.dark-mode) .nav a:hover {
-  color: #f0f0f0;
-}
-
-
 .header .container {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding-left: 24px;
+  padding-right: 44px;
 }
 
 .logo {
+  margin-left: 50px;
   font-size: 1.5rem;
   font-weight: 700;
-  color: var(--color-primary);
   text-transform: uppercase;
+  color: var(--color-white);
 }
 
 .nav a {
   text-decoration: none;
-  color: var(--color-text);
+  color: var(--color-white);
   margin-left: 25px;
   font-weight: 400;
   position: relative;
@@ -131,26 +108,8 @@ body:not(.dark-mode) .nav a:hover {
   align-items: center;
 }
 
-//die logout button wie link stylen */
-.nav .btn-logout{
-  background:none;
-  border:none;
-  padding:0;
-  margin-left:25px;
-  font:inherit;
-  color:inherit;
-  cursor:pointer;
-}
-
-.nav .btn-logout {
-  color: var(--color-white);
-}
-
-
-
-
 .nav a:hover {
-  color: var(--color-primary);
+  color: #f0f0f0;
 }
 
 .nav a::after {
@@ -160,7 +119,7 @@ body:not(.dark-mode) .nav a:hover {
   height: 2px;
   bottom: 0;
   left: 0;
-  background-color: var(--color-primary);
+  background-color: var(--color-white);
   transition: width 0.3s ease-out;
 }
 
@@ -168,50 +127,45 @@ body:not(.dark-mode) .nav a:hover {
   width: 100%;
 }
 
-/* ==========================================================================
-   Theme Toggle Button (gelten überall)
-   ========================================================================== */
-.theme-toggle {
+/* Logout-Button wie Link stylen */
+.nav .btn-logout {
   background: none;
   border: none;
+  padding: 0;
+  margin-left: 25px;
+  font: inherit;
+  color: var(--color-white);
   cursor: pointer;
-  padding: 8px;
-  margin-left: 15px;
+  text-decoration: none;
+  font-weight: 400;
+  position: relative;
+  padding-bottom: 5px;
+  transition: color 0.3s;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  color: var(--color-text);
-  transition: color 0.3s, transform 0.2s;
-  border-radius: 50%;
 }
 
-.theme-toggle:hover {
-  color: var(--color-primary);
-  background-color: rgba(118, 185, 0, 0.1);
+.nav .btn-logout:hover {
+  color: #f0f0f0;
 }
 
-.theme-toggle:active {
-  transform: scale(0.95);
+.nav .btn-logout::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: var(--color-white);
+  transition: width 0.3s ease-out;
 }
 
-.theme-toggle svg {
-  width: 20px;
-  height: 20px;
+.nav .btn-logout:hover::after {
+  width: 100%;
 }
-
-
-.logo {
-  margin-left: 50px;
-  font-size: 1.5rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: var(--color-white);
-}
-
-
 
 /* ==========================================================================
-   Buttons (gelten überall)
+   Buttons (gelten ueberall)
    ========================================================================== */
 .btn {
   display: inline-block;
@@ -250,7 +204,7 @@ body:not(.dark-mode) .nav a:hover {
 }
 
 /* ==========================================================================
-   Forms (gelten überall)
+   Forms (gelten ueberall)
    ========================================================================== */
 .modern-form {
   display: flex;
@@ -307,18 +261,9 @@ body:not(.dark-mode) .nav a:hover {
   font-weight: 500;
 }
 
-
-.header .container {
-  padding-left: 24px;
-  padding-right: 44px;
-}
-
-
-html, body {
-  max-width: 100%;
-  overflow-x: hidden;
-}
-
+/* ==========================================================================
+   Mobile Navigation (Menu Toggle)
+   ========================================================================== */
 .close-menu {
   display: none !important;
 }
@@ -359,7 +304,7 @@ html, body {
     align-items: flex-start !important;
     padding: 80px 30px !important;
     transition: right 0.3s ease-in-out !important;
-    box-shadow: -5px 0 15px rgba(0,0,0,0.2) !important;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2) !important;
     z-index: 1050 !important;
     display: flex !important;
   }
@@ -382,7 +327,8 @@ html, body {
     line-height: 1;
   }
 
-  .header .nav a, .header .nav .btn-logout {
+  .header .nav a,
+  .header .nav .btn-logout {
     color: #333 !important;
     width: 100% !important;
     padding: 12px 0 !important;
