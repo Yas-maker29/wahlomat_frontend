@@ -23,7 +23,11 @@ export class AdminWahllisten implements OnInit {
    das Interface bringt die methode ngOnInit() mit, welche daten laden kann. hier genutzt um
    Wahllisten zu laden und in das Array abzuspeichern*/
 
-  constructor(private store: WahllistenStoreService) {}
+  confirmOpen = false;
+  listeZumLoeschen: WahllisteResponse | null = null;
+
+  constructor(private store: WahllistenStoreService) {
+  }
 
   ngOnInit(): void {
     this.laden();
@@ -31,8 +35,30 @@ export class AdminWahllisten implements OnInit {
 
   laden(): void {
     this.store.getAlle().subscribe({
-      next: (data) => this.wahllisten = data,
-      error: (e) => console.error('Wahllisten konnten nicht geladen werden', e)
+      next: (data) => (this.wahllisten = data),
+      error: (e) => console.error('Wahllisten konnten nicht geladen werden', e),
+    });
+  }
+
+  loeschenFragen(liste: WahllisteResponse): void {
+    this.listeZumLoeschen = liste;
+    this.confirmOpen = true;
+  }
+
+  abbrechenLoeschen(): void {
+    this.confirmOpen = false;
+    this.listeZumLoeschen = null;
+  }
+
+  bestaetigeLoeschen(): void {
+    if (!this.listeZumLoeschen) return;
+
+    this.store.loeschen(this.listeZumLoeschen.id).subscribe({
+      next: () => {
+        this.abbrechenLoeschen();
+        this.laden();
+      },
+      error: (e) => console.error('Löschen fehlgeschlagen', e),
     });
   }
 
@@ -41,15 +67,12 @@ export class AdminWahllisten implements OnInit {
     welcher auch Verbindung zum backend und Datenbank macht. ngOnInit(): void { this.wahllisten = this.store.getAlle(); das array
     kann nun mit Wahllisten aus der DB befüllt werden, da der service welcher die Wahllisten Zugang hat diese übergibt.*/
 
-  loeschen(liste: WahllisteResponse): void {/*methodenname loeschen, liste wird uebergeben*/
-    const ok = confirm(`Wahlliste "${liste.listenname}" wirklich löschen?`);
-    if (!ok) return;/*confirm() ist eine browser-funktion,welche popup öffnet und fragt ok/abbrechen
-    gibt true/false zurueck. return beendet methode sofort(kein loeschen)*/
-
-    this.store.loeschen(liste.id).subscribe({
-      next: () => this.laden(),
-      error: (e) => console.error('Löschen fehlgeschlagen', e)
-    });
+  formatWahllisteName(liste: WahllisteResponse): string {
+    if (liste.fachbereichName) {
+      return `${liste.listenname} – ${liste.gremiumName} (${liste.fachbereichName})`;
+    }
+    return `${liste.listenname} – ${liste.gremiumName}`;
   }
 
 }
+

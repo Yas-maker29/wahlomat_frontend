@@ -9,18 +9,20 @@
   </div>
 
   <div *ngFor="let liste of wahllisten" class="row">
-    <div class="name">{{ liste.listenname }}</div>
-      <!--
-  *ngFor ist eine Schleife.
-  Für jedes Element im Array „wahllisten“ wird eine Variable „liste“ erzeugt
-  und in einer eigenen Zeile angezeigt.
-  Der angezeigte Name kommt direkt aus dem Backend (liste.listenname)
-  und wird ohne zusätzliche Formatierung gezeigt.
-  -->
+    <div class="name">{{ formatWahllisteName(liste) }}</div>
+
+    <!--
+   *ngFor ist eine Schleife.
+   Für jedes Element im Array „wahllisten“ wird eine Variable „liste“ erzeugt
+   und in einer eigenen Zeile angezeigt.
+   Der angezeigte Name wird im Frontend zusammengesetzt:
+   Listenname + Gremium + (optional) Fachbereich.
+   -->
 
 
 
-      <button class="btn-danger" (click)="loeschen(liste)">
+
+    <button class="btn-danger" (click)="loeschenFragen(liste)">
       <!--class="btn-danger" macht button rot. durch click wird methode aufgerufen-->
       Löschen
     </button>
@@ -32,4 +34,23 @@
     </button>
 
   </div>
-</div>
+   <div class="modal-backdrop" *ngIf="confirmOpen" (click)="abbrechenLoeschen()">
+     <div class="modal" (click)="$event.stopPropagation()">
+       <div class="modal-title">Wahlliste löschen?</div>
+
+
+     <div class="modal-text">
+         Möchtest du die Wahlliste
+       <strong>"{{ listeZumLoeschen ? formatWahllisteName(listeZumLoeschen) : '' }}"</strong>
+
+       wirklich löschen?
+       </div>
+
+       <div class="modal-actions">
+         <button class="modal-btn cancel" (click)="abbrechenLoeschen()">Abbrechen</button>
+         <button class="modal-btn confirm" (click)="bestaetigeLoeschen()">Löschen</button>
+       </div>
+     </div>
+   </div>
+
+ </div>
