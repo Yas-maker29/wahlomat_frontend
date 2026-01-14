@@ -55,6 +55,11 @@
   margin-bottom: 10px;
 }
 
+@media only screen and (max-width: 600px) {
+  .container2 h1 {
+    font-size: 32px;
+  }
+}
 
 .container2 h2 {
   font-size: 32px;

@@ -336,4 +336,145 @@ body::before {
     text-decoration: none;
     text-align: left !important;
   }
+  
+  @media only screen and (max-width: 768px) {
+  .voting-page-main {
+    padding: 20px 15px;
+  }
+  
+  .voting-content {
+    padding: 1.5rem 1rem;
+    max-width: 100%;
+  }
+  
+  .page-header {
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 2rem;
+    align-items: center;
+    text-align: center;
+  }
+  
+  .page-title {
+    font-size: 2rem;
+    text-align: center;
+  }
+  
+  .intro-text {
+    padding: 1rem;
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .aussage-item {
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .aussage-title {
+    font-size: 1.2rem;
+    margin-bottom: 0.8rem;
+  }
+  
+  .rating-circles {
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 0.8rem;
+  }
+  
+  .circle {
+    width: 26px;
+    height: 26px;
+  }
+  
+  .points-display-body {
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    text-align: center;
+  }
+  
+  .help-button .tooltip-text {
+    width: 180px;
+    font-size: 0.8rem;
+    left: 50%;
+    top: 130%;
+    transform: translateX(-50%);
+  }
+  
+  .buttons-container {
+    flex-direction: column;
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+  
+  .save-button,
+  .reset-button {
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+    width: 100%;
+    max-width: 300px;
+  }
+}
+
+@media only screen and (max-width: 480px) {
+  .voting-page-main {
+    padding: 15px 10px;
+  }
+  
+  .voting-content {
+    padding: 1rem 0.5rem;
+  }
+  
+  .page-title {
+    font-size: 1.7rem;
+  }
+  
+  .aussage-item {
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+  
+  .aussage-title {
+    font-size: 1.1rem;
+  }
+  
+  .rating-circles {
+    gap: 8px;
+  }
+  
+  .circle {
+    width: 24px;
+    height: 24px;
+  }
+  
+  .points-display-body {
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+  
+  .help-button {
+    width: 24px;
+    height: 24px;
+    font-size: 0.9rem;
+  }
+  
+  .help-button .tooltip-text {
+    width: 160px;
+    padding: 6px 10px;
+  }
+  
+  .intro-text {
+    padding: 0.8rem;
+    font-size: 0.85rem;
+  }
+  
+  .save-button,
+  .reset-button {
+    padding: 0.7rem 1.2rem;
+    font-size: 0.95rem;
+    max-width: 100%;
+  }
+}
 }

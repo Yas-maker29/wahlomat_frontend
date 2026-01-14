@@ -51,6 +51,12 @@
   margin-bottom: 1rem;
 }
 
+@media only screen and (max-width: 600px) {
+  .aussage h3 {
+    font-size: 1rem;
+  }
+}
+
 /* Punkte-Kreise */
 .rating-circles {
   display: flex;
@@ -179,3 +185,4 @@
   background:#d4edda;
   color:#155724;
 }
+

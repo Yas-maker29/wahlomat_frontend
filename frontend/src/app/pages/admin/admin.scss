@@ -139,3 +139,55 @@ body.dark-mode .btn-primary:hover {
   margin-top: 20px;
 }
 
+/* Responsive Design für die Admin-Seite */
+@media (max-width: 768px) {
+  
+  /* Hauptkarte der Admin-Seite für mobile Geräte anpassen */
+  .admin-card {
+    margin: 10px !important;
+    padding: 15px !important;
+    width: calc(100% - 20px) !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Innerer Container für bessere Abstände auf kleinen Bildschirmen */
+  .admin-container {
+    padding: 10px !important;
+  }
+
+  /* Überschrift zentrieren und Größe anpassen */
+  .admin-header h1 {
+    font-size: 1.8rem !important;
+    text-align: center !important;
+    margin-bottom: 20px !important;
+  }
+
+  /* Admin-Informationen und Begrüßungstext zentrieren */
+  .admin-info, 
+  .admin-greeting {
+    text-align: center !important;
+    font-size: 1.1rem !important;
+    margin-bottom: 15px !important;
+  }
+
+  /* Button-Reihe in eine vertikale Spalte umwandeln und zentrieren */
+  .admin-button-row {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 15px !important;
+    width: 100% !important;
+    margin-top: 25px !important;
+    align-items: center !important;
+  }
+
+  /* Buttons: Schmaler in der Breite und höher in der Form */
+  .admin-button-row button {
+    width: 80% !important;
+    max-width: 250px !important;
+    padding: 20px 15px !important; /* Erhöht die vertikale Größe */
+    font-size: 1.1rem !important;
+    margin-left: 0 !important;
+    border-radius: 12px !important;
+    display: block !important;
+  }
+}
