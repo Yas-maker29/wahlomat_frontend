@@ -37,12 +37,16 @@ ob gremiumauswahl vom typ Gremium ist (so wie hier festgelegt)
  oder ob ein lehrer string in ts fuer gremium steht. dann muesste ts admin
  fehlermeldung geben :bitte gremium auswaehlen*/
 
-export type Wahlliste = {
-  id: number;
-  name: string;
-  gremium: Gremium;
-  fachbereich?: number; /* nur bei Fachbereichsrat/Fachschaftsrat ? = optional*/
-};
+export interface WahllisteResponse {
+  id: UUID;
+  listenname: string;
+
+  gremiumName: string;
+  fachbereichName?: string | null;
+}
+
+
+
 /*hier wird festgelegt, wie eine Wahlliste im Frontend aussehen soll.*/
 
 @Injectable({ providedIn: 'root' })/*@Injectable()sagt Angular kann diese klasse nutzten
