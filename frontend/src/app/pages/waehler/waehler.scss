@@ -33,7 +33,7 @@
 
 /* Aussage-Box */
 .aussage {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.6);
   backdrop-filter: blur(10px);
   border-radius: 15px;
   border: 1px solid rgba(255, 255, 255, 0.2);
@@ -136,30 +136,26 @@
   border-color: var(--color-primary);
 }
 
-.save-button {
-  position: fixed;
-  bottom: 20px;
-  left: 20px;
-  z-index: 1000;
-  padding: 1.5rem 3rem;
-  font-size: 1.1rem;
-  transition: all 0.5s ease;
-  transform: translateX(0);
+/* Buttons unter den Aussagen */
+.buttons-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  margin: 2rem 0;
 }
 
-.save-button.center-button {
-  left: 50%;
-  transform: translateX(-50%);
-}
-
+/* Buttons nicht mehr fixed */
+.save-button,
 .reset-button {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  z-index: 1000;
-  padding: 1.5rem 3rem;
-  font-size: 1.1rem;
-  background-color: #28a745; /* Green color for success/reset */
+  position: static;
+  padding: 1rem 2.5rem;
+  font-size: 1.05rem;
+}
+
+/* Abbrechen-Button  grün */
+.reset-button {
+  background-color: #28a745;
   border-color: #28a745;
   color: white;
   transition: all 0.5s ease;
@@ -169,6 +165,7 @@
   background-color: #218838;
   border-color: #1e7e34;
 }
+
 /* meldungen */
 .message {
   margin-bottom:1rem;
