@@ -1,55 +1,159 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
-
+import { FormsModule } from '@angular/forms';
 
 import { WahllistenStoreService, WahllisteResponse }
   from '../../../services/wahllisten-store.service';
 
-
+type GremiumGroup = {
+  gremiumName: string;
+  listen: WahllisteResponse[];
+};
 
 @Component({/*macht aus der ts-klasse angular komponente*/
   selector: 'app-admin-wahllisten',/*selector ist der name der component, die angular einließt*/
   standalone: true,/*macht component selbstaendig(gibt ihr alles was sie braucht*/
-  imports: [CommonModule, RouterLink],/*macht bestimmte Funktionen im HTML möglich, z. B. eine Schleife*/
+  imports: [CommonModule, RouterLink, FormsModule],/*macht bestimmte Funktionen im HTML möglich, z. B. eine Schleife*/
   templateUrl: './admin-wahllisten.html',/*zeigt component den weg zur html-datei*/
   styleUrls: ['./admin-wahllisten.scss']/*git den weg zu css*/
 })
-
 export class AdminWahllisten implements OnInit {
   wahllisten: WahllisteResponse[] = [];
-
   /*eine klasse AdminWahllisten ensteht welche das Interface OnInit aus Angular implementiert hat.
-   das Interface bringt die methode ngOnInit() mit, welche daten laden kann. hier genutzt um
-   Wahllisten zu laden und in das Array abzuspeichern*/
+  das Interface bringt die methode ngOnInit() mit, welche daten laden kann. hier genutzt um
+  Wahllisten zu laden und in das Array abzuspeichern*/
 
+
+  // Delete-Modal: Zustand für Bestätigungsdialog und aktuell ausgewählte Liste
   confirmOpen = false;
   listeZumLoeschen: WahllisteResponse | null = null;
 
-  constructor(private store: WahllistenStoreService) {
-  }
+ // Filter: aktuell gewählte Filterwerte
+  selectedGremiumName = '';
+  selectedFachbereichName = '';
+
+  // Hierarchie (neu) Wahllisten gruppiert nach Gremium
+  grouped: GremiumGroup[] = [];
+
+ // welche Wahlliste ist gerade aufgeklappt
+  expandedListeId: string | null = null;
+
+    // Feste Fachbereiche (Stammdaten)
+    readonly alleFachbereiche: string[] = [
+      'FB 1',
+      'FB 2',
+      'FB 3',
+      'FB 4',
+      'FB 5'
+    ];
+
+
+  constructor(private store: WahllistenStoreService) {}
 
   ngOnInit(): void {
     this.laden();
   }
+/*wir erzeugen eine klasse AdminWahllisten und durch das interface die ngOnInit() methode,
+die etwas aus der Datenbank laden kann. der konstruktor gibt die Verbindung unserer ts-datei an den service unseres ganzen Projektes,
+welcher auch Verbindung zum backend und Datenbank macht. ngOnInit(): void { this.laden(); } das array
+kann nun mit Wahllisten aus der DB befüllt werden, da der service welcher die Wahllisten Zugang hat diese übergibt.*/
 
+// Lädt die Wahllisten vom Service und baut danach die gruppierte Ansicht auf
   laden(): void {
     this.store.getAlle().subscribe({
-      next: (data) => (this.wahllisten = data),
+      next: (data) => {
+        this.wahllisten = data ?? [];
+        this.buildGrouped();
+      },
       error: (e) => console.error('Wahllisten konnten nicht geladen werden', e),
     });
   }
 
+ // Filter Options (aus vorhandenen Daten)
+ // Liefert alle vorhandenen Gremien aus den geladenen Wahllisten (alphabetisch sortiert)
+  getGremienOptions(): string[] {
+    const set = new Set<string>();
+    for (const w of this.wahllisten) {
+      if (w.gremiumName) set.add(w.gremiumName);
+    }
+    return Array.from(set).sort((a, b) => a.localeCompare(b, 'de'));
+  }
+// Fachbereich-Optionen
+  getFachbereichOptions(): string[] {
+    return this.alleFachbereiche;
+  }
+
+// Fachbereich-Filter nur bei FBR/FSR anzeigen
+  showFachbereichFilter(): boolean {
+    const g = (this.selectedGremiumName || '').toLowerCase();
+    return g.includes('fachbereichsrat') || g.includes('fachschaftsrat');
+  }
+// Beim Wechsel des Gremiums: Fachbereich zurücksetzen und Ansicht neu aufbauen
+  onGremiumChange(): void {
+    this.selectedFachbereichName = '';
+    this.expandedListeId = null;
+    this.buildGrouped();
+  }
+
+  onFachbereichChange(): void {
+    this.expandedListeId = null;
+    this.buildGrouped();
+  }
+
+// Wendet Filter an, gruppiert die Daten nach Gremium und sortiert Gruppen + Listen
+  private buildGrouped(): void {
+    let data = [...this.wahllisten];
+
+    // Filter anwenden
+    if (this.selectedGremiumName) {
+      data = data.filter(w => w.gremiumName === this.selectedGremiumName);
+    }
+    if (this.showFachbereichFilter() && this.selectedFachbereichName) {
+      data = data.filter(w => w.fachbereichName === this.selectedFachbereichName);
+    }
+
+    // Gruppieren
+    const map = new Map<string, WahllisteResponse[]>();
+    for (const w of data) {
+      const key = w.gremiumName || 'Unbekannt';
+      if (!map.has(key)) map.set(key, []);
+      map.get(key)!.push(w);
+    }
+
+    // Sortieren
+    const gremien = Array.from(map.keys()).sort((a, b) => a.localeCompare(b, 'de'));
+
+    this.grouped = gremien.map(g => ({
+      gremiumName: g,
+      listen: (map.get(g) || []).sort((a, b) =>
+        (a.listenname || '').localeCompare((b.listenname || ''), 'de')
+      )
+    }));
+  }
+
+ // Öffnet/Schließt die Details einer Wahlliste
+  toggleListe(liste: WahllisteResponse): void {
+    this.expandedListeId = (this.expandedListeId === liste.id) ? null : liste.id;
+  }
+// Prüft, ob eine Wahlliste aktuell aufgeklappt ist
+  isExpanded(liste: WahllisteResponse): boolean {
+    return this.expandedListeId === liste.id;
+  }
+
+// Öffnet den Bestätigungsdialog für die ausgewählte Wahlliste
   loeschenFragen(liste: WahllisteResponse): void {
     this.listeZumLoeschen = liste;
     this.confirmOpen = true;
   }
 
+// Schließt den Bestätigungsdialog ohne zu löschen
   abbrechenLoeschen(): void {
     this.confirmOpen = false;
     this.listeZumLoeschen = null;
   }
 
+ // Löscht die ausgewählte Wahlliste und lädt anschließend die Daten neu
   bestaetigeLoeschen(): void {
     if (!this.listeZumLoeschen) return;
 
@@ -62,11 +166,7 @@ export class AdminWahllisten implements OnInit {
     });
   }
 
-  /*wir erzeugen eine klasse AdminWahllisten und durch das interface die ngOnInit() methode,
-   die etwas aus der Datenbank laden kann. der konstruktor gibt die Verbindung unserer ts-datei an den service unseres ganzen Projektes,
-    welcher auch Verbindung zum backend und Datenbank macht. ngOnInit(): void { this.wahllisten = this.store.getAlle(); das array
-    kann nun mit Wahllisten aus der DB befüllt werden, da der service welcher die Wahllisten Zugang hat diese übergibt.*/
-
+// Vollständiger Anzeigename inkl. Gremium und optional Fachbereich
   formatWahllisteName(liste: WahllisteResponse): string {
     if (liste.fachbereichName) {
       return `${liste.listenname} – ${liste.gremiumName} (${liste.fachbereichName})`;
@@ -74,5 +174,12 @@ export class AdminWahllisten implements OnInit {
     return `${liste.listenname} – ${liste.gremiumName}`;
   }
 
-}
+// Kurzer Anzeigename (für die Zeile im Accordion)
+ formatWahllisteKurz(liste: WahllisteResponse): string {
+  if (liste.fachbereichName) {
+    return `${liste.listenname} (${liste.fachbereichName})`;
+  }
+  return `${liste.listenname}`;
+ }
 
+}
