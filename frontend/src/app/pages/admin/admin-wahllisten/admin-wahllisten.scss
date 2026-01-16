@@ -178,3 +178,97 @@ button {/*gilt fuer alle butten dieser seite*/
   background: #5cab24;
 }
 
+.filters {
+  display: flex;
+  gap: 12px;
+  margin: 12px 0 18px 0;
+  align-items: end;
+  flex-wrap: wrap;
+}
+
+.filter-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+select {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  background: #fff;
+}
+
+.gremium-box {
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(0, 0, 0, 0.10);
+}
+
+.gremium-title {
+  font-weight: 700;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.liste-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.liste-row:last-child {
+  border-bottom: none;
+}
+
+.liste-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: transparent;
+  border: none;
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.liste-btn:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.liste-name {
+  font-weight: 600;
+}
+
+.kandidaten-panel {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.kandidaten-title {
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.kandidaten-empty {
+  opacity: 0.8;
+}
+
+.kandidaten-list {
+  margin: 0;
+  padding-left: 16px;
+}
