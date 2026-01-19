@@ -4,7 +4,7 @@
     <h1>Wahllisten verwalten</h1>
   </div>
 
-  <!-- Empty-State: Anzeige, wenn noch keine Wahllisten existieren -->
+  <!--  Anzeige, wenn noch keine Wahllisten existieren -->
   <div class="info-box" *ngIf="wahllisten.length === 0"><!--*ngIf zeigt nur Element,wenn bedinung true-->
     <p><strong>Es sind noch keine Wahllisten vorhanden.</strong></p><!-- Strong macht den Text fett -->
     <p>Erstellen Sie jetzt die erste Wahlliste.</p>
@@ -65,14 +65,39 @@
         <button class="btn-danger" (click)="loeschenFragen(liste)">Löschen</button>
       </div>
 
-      <!-- Kandidaten-Panel: nur wenn diese Liste aufgeklappt ist -->
+
+      <!--Kandidatenbereich: wird nur angezeigt, wenn die Wahlliste aufgeklappt ist-->
       <div class="kandidaten-panel" *ngIf="isExpanded(liste)">
         <div class="kandidaten-title">Kandidat:innen</div>
-        <div class="kandidaten-empty">
-          Für diese Wahlliste sind aktuell keine Kandidat:innen sichtbar.
-          Sobald Kandidat:innen zugeordnet sind, erscheint hier automatisch die alphabetische Liste.
+
+        <!-- Ladeanzeige: Kandidat:innen werden aus dem Backend geladen -->
+        <div class="kandidaten-empty" *ngIf="kandidatenLoading[liste.id]">
+          Lade Kandidat:innen...
+        </div>
+
+        <!-- Fehlermeldung -->
+        <div class="kandidaten-empty" *ngIf="!kandidatenLoading[liste.id] && kandidatenError[liste.id]">
+          {{ kandidatenError[liste.id] }}
+        </div>
+
+        <!-- Hinweis: Es sind keine Kandidat:innen für diese Wahlliste vorhanden -->
+        <div class="kandidaten-empty"
+             *ngIf="!kandidatenLoading[liste.id]
+              && !kandidatenError[liste.id]
+              && (kandidatenByListeId[liste.id]?.length ?? 0) === 0">
+          Für diese Wahlliste sind aktuell keine Kandidat:innen vorhanden.
+        </div>
+
+        <!-- Liste der Kandidat:innen -->
+        <div *ngIf="!kandidatenLoading[liste.id]
+              && !kandidatenError[liste.id]
+              && (kandidatenByListeId[liste.id]?.length ?? 0) > 0">
+          <div class="kandidat-row" *ngFor="let k of kandidatenByListeId[liste.id]">
+            {{ k.vorname }} {{ k.nachname }}
+          </div>
         </div>
       </div>
+
 
     </div>
   </div>

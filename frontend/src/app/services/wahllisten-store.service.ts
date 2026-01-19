@@ -44,6 +44,12 @@ export interface WahllisteResponse {
   gremiumName: string;
   fachbereichName?: string | null;
 }
+export interface KandidatListenDto {
+  kandidatenId: UUID;
+  vorname: string;
+  nachname: string;
+}
+
 
 
 
@@ -90,4 +96,11 @@ export class WahllistenStoreService {/*Diese Klasse kümmert sich um das Speiche
     return this.http.delete<void>(`${this.apiUrl}/wahllisten/${id}`);
   }
 
+
+getKandidatenVonWahlliste(wahllisteId: UUID): Observable<KandidatListenDto[]> {
+  return this.http.get<KandidatListenDto[]>(`${this.apiUrl}/api/wahllisten/${wahllisteId}/kandidaten`);
+  }
+
 }
+
+
