@@ -2,14 +2,15 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-
-import { WahllistenStoreService, WahllisteResponse }
+import { WahllistenStoreService, WahllisteResponse, KandidatListenDto }
   from '../../../services/wahllisten-store.service';
+
 
 type GremiumGroup = {
   gremiumName: string;
   listen: WahllisteResponse[];
 };
+
 
 @Component({/*macht aus der ts-klasse angular komponente*/
   selector: 'app-admin-wahllisten',/*selector ist der name der component, die angular einließt*/
@@ -25,7 +26,7 @@ export class AdminWahllisten implements OnInit {
   Wahllisten zu laden und in das Array abzuspeichern*/
 
 
-  // Delete-Modal: Zustand für Bestätigungsdialog und aktuell ausgewählte Liste
+  // Status des Löschdialogs
   confirmOpen = false;
   listeZumLoeschen: WahllisteResponse | null = null;
 
@@ -33,11 +34,16 @@ export class AdminWahllisten implements OnInit {
   selectedGremiumName = '';
   selectedFachbereichName = '';
 
-  // Hierarchie (neu) Wahllisten gruppiert nach Gremium
+  // Gruppierte Darstellung der Wahllisten nach Gremium
   grouped: GremiumGroup[] = [];
 
  // welche Wahlliste ist gerade aufgeklappt
   expandedListeId: string | null = null;
+
+  kandidatenByListeId: Record<string, KandidatListenDto[]> = {};
+  kandidatenLoading: Record<string, boolean> = {};
+  kandidatenError: Record<string, string> = {};
+
 
     // Feste Fachbereiche (Stammdaten)
     readonly alleFachbereiche: string[] = [
@@ -70,7 +76,7 @@ kann nun mit Wahllisten aus der DB befüllt werden, da der service welcher die W
     });
   }
 
- // Filter Options (aus vorhandenen Daten)
+
  // Liefert alle vorhandenen Gremien aus den geladenen Wahllisten (alphabetisch sortiert)
   getGremienOptions(): string[] {
     const set = new Set<string>();
@@ -134,8 +140,37 @@ kann nun mit Wahllisten aus der DB befüllt werden, da der service welcher die W
 
  // Öffnet/Schließt die Details einer Wahlliste
   toggleListe(liste: WahllisteResponse): void {
-    this.expandedListeId = (this.expandedListeId === liste.id) ? null : liste.id;
+    const next = (this.expandedListeId === liste.id) ? null : liste.id;
+    this.expandedListeId = next;
+
+    if (next) {
+      this.ladeKandidaten(liste.id);
+    }
   }
+
+private ladeKandidaten(wahllisteId: string): void {
+  // nicht neu laden,wenn schon da
+  if (this.kandidatenByListeId[wahllisteId]) return;
+
+  this.kandidatenLoading[wahllisteId] = true;
+  this.kandidatenError[wahllisteId] = '';
+
+  this.store.getKandidatenVonWahlliste(wahllisteId).subscribe({
+    next: (data) => {
+      this.kandidatenByListeId[wahllisteId] = data ?? [];
+      this.kandidatenLoading[wahllisteId] = false;
+    },
+    error: (err) => {
+      console.error('GET Kandidaten fehlgeschlagen', err);
+      this.kandidatenByListeId[wahllisteId] = [];
+      this.kandidatenError[wahllisteId] = 'Kandidat:innen konnten nicht geladen werden.';
+      this.kandidatenLoading[wahllisteId] = false;
+    }
+  });
+}
+
+
+
 // Prüft, ob eine Wahlliste aktuell aufgeklappt ist
   isExpanded(liste: WahllisteResponse): boolean {
     return this.expandedListeId === liste.id;
@@ -174,8 +209,8 @@ kann nun mit Wahllisten aus der DB befüllt werden, da der service welcher die W
     return `${liste.listenname} – ${liste.gremiumName}`;
   }
 
-// Kurzer Anzeigename (für die Zeile im Accordion)
- formatWahllisteKurz(liste: WahllisteResponse): string {
+//  Kurzformat des Wahllistennamens für die Anzeige in der Liste
+formatWahllisteKurz(liste: WahllisteResponse): string {
   if (liste.fachbereichName) {
     return `${liste.listenname} (${liste.fachbereichName})`;
   }
