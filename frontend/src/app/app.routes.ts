@@ -68,9 +68,19 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/waehler/waehler').then(m => m.WaehlerComponent)
   },
+
+
+  {
+    path: 'match',
+    loadComponent: () =>
+      import('./pages/match/match').then(m => m.MatchComponent)
+  },
+
+  
   {
     path: '**',
     redirectTo: ''
   }
+
 
 ];

@@ -17,6 +17,8 @@ import { WaehlerService } from '../../services/WaehlerService';
 })
 export class WaehlerComponent implements OnInit {
 
+ 
+
   // Aktuell vom Nutzer vergebene Punkte insgesamt
   genutztePunkte: number = 0;
 
@@ -184,9 +186,9 @@ export class WaehlerComponent implements OnInit {
       next: () => {
         this.saveSuccessMessage = "Alle Bewertungen wurden erfolgreich gespeichert!";
 
-        // 🔥 Nach 5 Sekunden automatisch zurück zur Startseite
+        
         setTimeout(() => {
-          this.router.navigate(['/home']);
+          this.router.navigate(['/match']);
         }, 2000);
       },
       error: (err) => {
