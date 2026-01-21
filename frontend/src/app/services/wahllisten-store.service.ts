@@ -101,6 +101,12 @@ getKandidatenVonWahlliste(wahllisteId: UUID): Observable<KandidatListenDto[]> {
   return this.http.get<KandidatListenDto[]>(`${this.apiUrl}/api/wahllisten/${wahllisteId}/kandidaten`);
   }
 
+loescheKandidatVonWahlliste(wahllisteId: UUID, kandidatId: UUID): Observable<void> {
+  return this.http.delete<void>(
+    `${this.apiUrl}/api/wahllisten/${wahllisteId}/kandidaten/${kandidatId}`
+  );
+}
+
 }
 
 

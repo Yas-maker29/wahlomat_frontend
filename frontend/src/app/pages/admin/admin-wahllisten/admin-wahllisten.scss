@@ -51,7 +51,7 @@
   padding: 12px 14px;/*innenabstand*/
   border-radius: 10px;/*abgerundete ecken*/
 
-  background-color: rgba(255, 255, 255, 0.60);;   /*hellgrauer hintergrund*/
+  background-color: rgba(255, 255, 255, 0.60);   /*hellgrauer hintergrund*/
   border: 1px solid rgba(0, 0, 0, 0.08);      /*jede liste hat eine abgrenzung*/
 
 
@@ -271,4 +271,19 @@ select {
 .kandidaten-list {
   margin: 0;
   padding-left: 16px;
+}
+.kandidat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+}
+
+.kandidat-row span {
+  flex: 1;
+}
+
+.kandidat-row .btn-danger {
+  white-space: nowrap;
 }

@@ -93,8 +93,17 @@
               && !kandidatenError[liste.id]
               && (kandidatenByListeId[liste.id]?.length ?? 0) > 0">
           <div class="kandidat-row" *ngFor="let k of kandidatenByListeId[liste.id]">
-            {{ k.vorname }} {{ k.nachname }}
+            <span>{{ k.vorname }} {{ k.nachname }}</span>
+
+            <!-- Löschen-Button zum Entfernen eines Kandidaten aus der Wahlliste -->
+            <button
+              class="btn-danger"
+              type="button"
+              (click)="$event.stopPropagation(); loescheKandidat(liste.id, k.kandidatenId, k.vorname, k.nachname)">
+              Löschen
+            </button>
           </div>
+
         </div>
       </div>
 

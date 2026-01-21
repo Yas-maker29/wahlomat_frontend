@@ -59,7 +59,7 @@ export class AdminWahllisten implements OnInit {
 
   ngOnInit(): void {
     this.laden();
-  }
+   }
 /*wir erzeugen eine klasse AdminWahllisten und durch das interface die ngOnInit() methode,
 die etwas aus der Datenbank laden kann. der konstruktor gibt die Verbindung unserer ts-datei an den service unseres ganzen Projektes,
 welcher auch Verbindung zum backend und Datenbank macht. ngOnInit(): void { this.laden(); } das array
@@ -168,6 +168,29 @@ private ladeKandidaten(wahllisteId: string): void {
     }
   });
 }
+
+// Entfernt einen Kandidaten aus einer Wahlliste.
+// Es wird nur die Zuordnung gelöscht (nicht der Kandidat im System).
+// Vor dem Aufruf wird eine kurze Bestätigung angezeigt, damit nichts aus Versehen gelöscht wird.
+loescheKandidat(listeId: string, kandidatId: string, vorname: string, nachname: string): void {
+  const ok = confirm(`Kandidat:in ${vorname} ${nachname} wirklich von der Wahlliste entfernen?`);
+  if (!ok) return;// Abbrechen, wenn Nutzer:in nicht bestätigt
+
+  this.store.loescheKandidatVonWahlliste(listeId, kandidatId).subscribe({
+    next: () => {
+      // Nach erfolgreichem Löschen wird die Anzeige direkt aktualisiert,
+     //indem der Kandidat lokal aus der geladenen Liste entfernt wird.
+      this.kandidatenByListeId[listeId] =
+        (this.kandidatenByListeId[listeId] ?? []).filter(k => k.kandidatenId !== kandidatId);
+
+    },
+    error: (err) => {
+      console.error('Kandidat konnte nicht entfernt werden', err);
+      this.kandidatenError[listeId] = 'Kandidat:in konnte nicht entfernt werden.';
+    }
+  });
+
+ }
 
 
 
