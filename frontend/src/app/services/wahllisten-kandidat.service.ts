@@ -9,6 +9,9 @@ export interface WahllisteDto {
   name: string;
   gremiumName?: string;
   fachbereichName?: string;
+  gremiumId?: string;
+// kommt vom neuen endpoint (für gremium)
+
 }
 
 @Injectable({ providedIn: 'root' })
@@ -80,4 +83,22 @@ export class WahllistenKandidatService {
       .delete(`${this.baseUrl}/api/wahlliste/${wahllisteId}/kandidat/${kandidatId}`)
       .pipe(map(() => void 0));
   }
+// neuer endpoint: gefilterte wahllisten für kandidat
+  getVerfuegbareWahllisten(kandidatId: string): Observable<WahllisteDto[]> {
+    return this.http
+      .get<Array<{ id: string; listenname: string; gremiumId: string; gremiumName: string }>>(
+        `${this.baseUrl}/api/wahlliste/kandidaten/${kandidatId}/verfuegbare-wahllisten`
+      )
+      .pipe(
+        map((rows) =>
+          (rows ?? []).map((r) => ({
+            id: r.id,
+            name: r.listenname,
+            gremiumId: r.gremiumId,
+            gremiumName: r.gremiumName
+          }))
+        )
+      );
+  }
+
 }

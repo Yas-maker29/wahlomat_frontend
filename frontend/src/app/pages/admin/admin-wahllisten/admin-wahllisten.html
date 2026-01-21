@@ -1,56 +1,137 @@
- <div class="page">
-        <div class="page-header">
-            <h1>Wahllisten verwalten</h1>
-        </div>
+<div class="page">
+  <!-- Seitenüberschrift der Wahlliste verwalten Seite -->
+  <div class="page-header">
+    <h1>Wahllisten verwalten</h1>
+  </div>
 
-  <div class="info-box" *ngIf="wahllisten.length === 0"> <!--*ngIf zeigt nur Element,wenn bedinung true-->
-    <p><strong>Es sind noch keine Wahllisten vorhanden.</strong></p> <!-- Strong macht den Text fett -->
+  <!--  Anzeige, wenn noch keine Wahllisten existieren -->
+  <div class="info-box" *ngIf="wahllisten.length === 0"><!--*ngIf zeigt nur Element,wenn bedinung true-->
+    <p><strong>Es sind noch keine Wahllisten vorhanden.</strong></p><!-- Strong macht den Text fett -->
     <p>Erstellen Sie jetzt die erste Wahlliste.</p>
   </div>
 
-  <div *ngFor="let liste of wahllisten" class="row">
-    <div class="name">{{ formatWahllisteName(liste) }}</div>
+  <!-- Filterbereich zur Einschränkung der angezeigten Wahllisten -->
+  <div class="filters" *ngIf="wahllisten.length > 0">
+    <!-- Filter nach Gremium -->
+    <div class="filter-item">
+      <label>Gremium</label>
+      <select [(ngModel)]="selectedGremiumName" (ngModelChange)="onGremiumChange()">
+        <option value="">Alle</option>
+        <option *ngFor="let g of getGremienOptions()" [value]="g">{{ g }}</option>
+      </select>
+    </div>
 
-    <!--
-   *ngFor ist eine Schleife.
-   Für jedes Element im Array „wahllisten“ wird eine Variable „liste“ erzeugt
-   und in einer eigenen Zeile angezeigt.
-   Der angezeigte Name wird im Frontend zusammengesetzt:
-   Listenname + Gremium + (optional) Fachbereich.
-   -->
-
-
-
-
-    <button class="btn-danger" (click)="loeschenFragen(liste)">
-      <!--class="btn-danger" macht button rot. durch click wird methode aufgerufen-->
-      Löschen
-    </button>
+    <!-- Fachbereich-Filter: nur relevant für Fachbereichsrat / Fachschaftsrat -->
+    <div class="filter-item" *ngIf="showFachbereichFilter()">
+      <label>Fachbereich</label>
+      <select [(ngModel)]="selectedFachbereichName" (ngModelChange)="onFachbereichChange()">
+        <option value="">Alle</option>
+        <option *ngFor="let fb of getFachbereichOptions()" [value]="fb">{{ fb }}</option>
+      </select>
+    </div>
   </div>
 
-  <div class="footer">
+  <!-- Hinweis: Keine Wahllisten für Auswahl -->
+  <div class="info-box" *ngIf="wahllisten.length > 0 && grouped.length === 0">
+
+    <!-- Wenn Fachbereich aktiv gefiltert wird -->
+    <ng-container *ngIf="showFachbereichFilter() && selectedFachbereichName; else noFb">
+      <p>
+        Für <strong>{{ selectedFachbereichName }}</strong> wurde noch keine Wahlliste angelegt.
+      </p>
+    </ng-container>
+
+    <!-- Allgemeiner Hinweis ohne Fachbereich -->
+    <ng-template #noFb>
+      <p>Für die aktuelle Auswahl sind keine Wahllisten vorhanden.</p>
+    </ng-template>
+
+  </div>
+
+  <!-- Hierarchie,Gruppierung der Wahllisten nach Gremium-->
+  <div *ngFor="let group of grouped" class="gremium-box">
+    <div class="gremium-title">{{ group.gremiumName }}</div>
+
+
+    <!-- Listen innerhalb des Gremiums -->
+    <div *ngFor="let liste of group.listen" class="row-wrap">
+
+      <div class="row">
+        <button class="liste-btn" type="button" (click)="toggleListe(liste)">
+          <span class="name">{{ formatWahllisteKurz(liste) }}</span>
+          <span class="chev">{{ isExpanded(liste) ? '▾' : '▸' }}</span>
+        </button>
+
+        <button class="btn-danger" (click)="loeschenFragen(liste)">Löschen</button>
+      </div>
+
+
+      <!--Kandidatenbereich: wird nur angezeigt, wenn die Wahlliste aufgeklappt ist-->
+      <div class="kandidaten-panel" *ngIf="isExpanded(liste)">
+        <div class="kandidaten-title">Kandidat:innen</div>
+
+        <!-- Ladeanzeige: Kandidat:innen werden aus dem Backend geladen -->
+        <div class="kandidaten-empty" *ngIf="kandidatenLoading[liste.id]">
+          Lade Kandidat:innen...
+        </div>
+
+        <!-- Fehlermeldung -->
+        <div class="kandidaten-empty" *ngIf="!kandidatenLoading[liste.id] && kandidatenError[liste.id]">
+          {{ kandidatenError[liste.id] }}
+        </div>
+
+        <!-- Hinweis: Es sind keine Kandidat:innen für diese Wahlliste vorhanden -->
+        <div class="kandidaten-empty"
+             *ngIf="!kandidatenLoading[liste.id]
+              && !kandidatenError[liste.id]
+              && (kandidatenByListeId[liste.id]?.length ?? 0) === 0">
+          Für diese Wahlliste sind aktuell keine Kandidat:innen vorhanden.
+        </div>
+
+        <!-- Liste der Kandidat:innen -->
+        <div *ngIf="!kandidatenLoading[liste.id]
+              && !kandidatenError[liste.id]
+              && (kandidatenByListeId[liste.id]?.length ?? 0) > 0">
+          <div class="kandidat-row" *ngFor="let k of kandidatenByListeId[liste.id]">
+            <span>{{ k.vorname }} {{ k.nachname }}</span>
+
+            <!-- Löschen-Button zum Entfernen eines Kandidaten aus der Wahlliste -->
+            <button
+              class="btn-danger"
+              type="button"
+              (click)="$event.stopPropagation(); loescheKandidat(liste.id, k.kandidatenId, k.vorname, k.nachname)">
+              Löschen
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+
+    </div>
+  </div>
+
+    <div class="footer">
     <button class="btn-primary" routerLink="/admin/wahllisten/neu"><!-- route zur folgeseite (wahlliste erstellen)-->
       Neue Wahlliste erstellen
     </button>
-
   </div>
-   <div class="modal-backdrop" *ngIf="confirmOpen" (click)="abbrechenLoeschen()">
-     <div class="modal" (click)="$event.stopPropagation()">
-       <div class="modal-title">Wahlliste löschen?</div>
 
+  <!--Box zum Löschen einer Wahlliste -->
+  <div class="modal-backdrop" *ngIf="confirmOpen" (click)="abbrechenLoeschen()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="modal-title">Wahlliste löschen?</div>
 
-     <div class="modal-text">
-         Möchtest du die Wahlliste
-       <strong>"{{ listeZumLoeschen ? formatWahllisteName(listeZumLoeschen) : '' }}"</strong>
+      <div class="modal-text">
+        Möchtest du die Wahlliste
+        <strong>"{{ listeZumLoeschen ? formatWahllisteName(listeZumLoeschen) : '' }}"</strong>
+        wirklich löschen?
+      </div>
 
-       wirklich löschen?
-       </div>
-
-       <div class="modal-actions">
-         <button class="modal-btn cancel" (click)="abbrechenLoeschen()">Abbrechen</button>
-         <button class="modal-btn confirm" (click)="bestaetigeLoeschen()">Löschen</button>
-       </div>
-     </div>
-   </div>
-
- </div>
+      <div class="modal-actions">
+        <button class="modal-btn cancel" (click)="abbrechenLoeschen()">Abbrechen</button>
+        <button class="modal-btn confirm" (click)="bestaetigeLoeschen()">Löschen</button>
+      </div>
+    </div>
+  </div>
+</div>

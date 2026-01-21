@@ -104,6 +104,123 @@
   }
 }
 
+/* ✅ Cards heller + mehr Kontrast */
+.card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 16px;
+
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.card-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #111;
+}
+
+.meta {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: rgba(0, 0, 0, 0.70);
+}
+
+.card-right {
+  display: flex;
+  align-items: center;
+}
+
+/*  Buttons klar (grün für hinzufügen, rot/grau für entfernen) */
+.btn {
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.08s ease, opacity 0.2s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-add {
+  background: #63b300;
+  color: #111;
+  box-shadow: 0 8px 18px rgba(99, 179, 0, 0.25);
+}
+
+.btn-add:hover {
+  opacity: 0.92;
+}
+
+.btn-delete {
+  background: rgba(255, 255, 255, 0.50);
+  color: #111;
+  border: 1px solid rgba(255, 255, 255, 0.80);
+}
+
+.btn-delete:hover {
+  background: rgba(255, 80, 80, 0.20);
+  border-color: rgba(255, 80, 80, 0.35);
+}
+
+.btn[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.filterbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px auto 18px;
+  max-width: 560px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
+}
+
+.filter-label {
+  font-weight: 800;
+  color: #111;
+  min-width: 80px;
+}
+
+.filter-select {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  font-weight: 700;
+  color: #111;
+  outline: none;
+}
+
+.filter-select:focus {
+  border-color: rgba(99, 179, 0, 0.55);
+  box-shadow: 0 0 0 3px rgba(99, 179, 0, 0.18);
+}
+
 .star-burst { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
 .star {
   position: absolute; width: 18px; height: 18px; background: #000;
@@ -124,3 +241,80 @@
 }
 
 @for $i from 1 through 12 { .star:nth-child(#{$i}) { --r: #{($i - 1) * 30}deg; } }
+
+@media only screen and (max-width: 768px) {
+  .match-page {
+    .results-wrapper {
+      flex-direction: column;
+      height: auto;
+      overflow-x: visible;
+      align-items: center;
+    }
+  }
+
+  .gremium-card {
+    width: 100%;
+    min-width: unset;
+    margin-bottom: 20px;
+  }
+
+  .wahllisten-page-main {
+    padding: 20px 15px;
+    align-items: flex-start;
+  }
+
+  .wahllisten-content {
+    padding: 1rem 0.5rem;
+    max-width: 100%;
+  }
+
+  .page-header h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+
+  .subtitle {
+    padding: 8px 10px;
+    font-size: 13px;
+    margin-bottom: 20px;
+    line-height: 1.4;
+  }
+
+  .card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px;
+  }
+
+  .card-left {
+    width: 100%;
+  }
+
+  .card-right {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .btn {
+    padding: 10px 14px;
+    min-height: 44px;
+    font-size: 14px;
+    width: 100%;
+  }
+
+  .title {
+    font-size: 18px;
+  }
+
+  .meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+  }
+
+  .meta span:first-child {
+    margin-bottom: 4px;
+  }
+}
