@@ -7,6 +7,12 @@
         Tritt einer oder mehreren Wahllisten bei, damit deine Kandidatur gültig ist.
       </p>
     </div>
+    <div *ngIf="!loading && !errorMsg" class="filterbar">
+      <label class="filter-label">Gremium</label>
+      <select class="filter-select" [(ngModel)]="selectedGremium">
+        <option *ngFor="let g of gremien" [value]="g">{{ g }}</option>
+      </select>
+    </div>
 
     <div *ngIf="loading" class="info">Lade Wahllisten…</div>
 
@@ -14,12 +20,13 @@
       {{ errorMsg }}
     </div>
 
-    <div *ngIf="!loading && !errorMsg && wahllisten.length === 0" class="info">
+    <div *ngIf="!loading && !errorMsg && gefilterteWahllisten.length === 0" class="info">
       Keine Wahllisten verfügbar.
     </div>
 
-    <div class="list" *ngIf="!loading && wahllisten.length > 0">
-      <div class="card" *ngFor="let w of wahllisten">
+
+    <div class="list" *ngIf="!loading && gefilterteWahllisten.length > 0">
+      <div class="card" *ngFor="let w of gefilterteWahllisten">
         <div class="card-left">
           <div class="title">{{ w.name }}</div>
 
