@@ -18,6 +18,9 @@ export class AdminWahllistenNeu implements OnInit {
   gremium: GremiumAntwort | null = null;
   /*beim laden der HTML ist erst mal nichts eingegeben*/
 
+  fachbereich: string | null = null;
+  fachbereiche: string[] = ['FB1', 'FB2', 'FB3', 'FB4', 'FB5'];
+
   gremien: GremiumAntwort[] = [];
 
 
@@ -57,12 +60,33 @@ export class AdminWahllistenNeu implements OnInit {
     });
   }
 
+  // NEU: true nur bei Fachbereichsrat/Fachschaftsrat
+  showFachbereichDropdown(): boolean {
+    const n = (this.gremium?.name ?? '').toLowerCase().trim();
+    return n.includes('fachbereichsrat') || n.includes('fachschaftsrat');
+  }
+
+  // NEU: wenn Gremium wechselt und kein FB-Gremium ist -> zurücksetzen
+  onGremiumChange(): void {
+    if (!this.showFachbereichDropdown()) {
+      this.fachbereich = null;
+    }
+  }
+
   speichern(): void {
     if (!this.name.trim() || !this.gremium) {
       this.messageType = 'error';
       this.message = 'Bitte Listenname und Gremium auswählen.';
       return;
     }
+
+    // NEU: Fachbereich ist Pflicht, aber nur bei den zwei Gremien
+    if (this.showFachbereichDropdown() && !this.fachbereich) {
+      this.messageType = 'error';
+      this.message = 'Bitte Fachbereich auswählen.';
+      return;
+    }
+
     this.store.erstellen({
       listenname: this.name.trim(),
       gremiumId: this.gremium.gremiumId

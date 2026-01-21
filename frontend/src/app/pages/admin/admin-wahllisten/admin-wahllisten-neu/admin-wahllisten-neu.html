@@ -25,6 +25,15 @@
       </option>
     </select>
 
+    <!-- Neuer Dropdown: nur sichtbar bei Fachbereichsrat oder Fachschaftsrat -->
+    <div *ngIf="showFachbereichDropdown()" class="row">
+      <label class="label">Fachbereich</label>
+      <select class="input" [(ngModel)]="fachbereich">
+        <option [ngValue]="null">Bitte auswählen</option>
+        <option *ngFor="let fb of fachbereiche" [ngValue]="fb">{{ fb }}</option>
+      </select>
+    </div>
+
     <!--eine schleife welche gremien anzeigt temporer dur let g,
     durch auswahl wird gremium in ngvalue an ts uebergeben,{ g } zeigt gremium an-->
 
