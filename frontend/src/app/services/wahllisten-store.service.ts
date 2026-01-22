@@ -7,10 +7,13 @@ export type UUID = string;
 export interface WahllisteResponse {
   id: UUID;
   listenname: string;
+  gremiumName: string;
+  fachbereichName?: string | null;
 }
 export interface WahllisteRequest {
   listenname: string;
   gremiumId: UUID;
+  fachbereichId?: UUID | null;
 }
 
 
@@ -21,7 +24,7 @@ export interface GremiumAntwort {
 }
 
 export interface FachbereichAntwort {
-  id: UUID;
+  id: string;
   name: string;
 }
 
@@ -37,13 +40,6 @@ ob gremiumauswahl vom typ Gremium ist (so wie hier festgelegt)
  oder ob ein lehrer string in ts fuer gremium steht. dann muesste ts admin
  fehlermeldung geben :bitte gremium auswaehlen*/
 
-export interface WahllisteResponse {
-  id: UUID;
-  listenname: string;
-
-  gremiumName: string;
-  fachbereichName?: string | null;
-}
 export interface KandidatListenDto {
   kandidatenId: UUID;
   vorname: string;
@@ -82,7 +78,10 @@ export class WahllistenStoreService {/*Diese Klasse kümmert sich um das Speiche
     return this.http.get<FachbereichAntwort[]>(`${this.apiUrl}/api/fachbereiche`);
   }
 
-
+  //neu: GET /api/fachbereiche/{id}
+  holeFachbereich(id: UUID): Observable<FachbereichAntwort> {
+    return this.http.get<FachbereichAntwort>(`${this.apiUrl}/api/fachbereiche/${id}`);
+  }
 
   getAlle(): Observable<WahllisteResponse[]> {
     return this.http.get<WahllisteResponse[]>(`${this.apiUrl}/wahllisten`);
@@ -97,15 +96,15 @@ export class WahllistenStoreService {/*Diese Klasse kümmert sich um das Speiche
   }
 
 
-getKandidatenVonWahlliste(wahllisteId: UUID): Observable<KandidatListenDto[]> {
-  return this.http.get<KandidatListenDto[]>(`${this.apiUrl}/api/wahllisten/${wahllisteId}/kandidaten`);
+  getKandidatenVonWahlliste(wahllisteId: UUID): Observable<KandidatListenDto[]> {
+    return this.http.get<KandidatListenDto[]>(`${this.apiUrl}/api/wahlliste/${wahllisteId}/kandidaten`);
   }
 
-loescheKandidatVonWahlliste(wahllisteId: UUID, kandidatId: UUID): Observable<void> {
-  return this.http.delete<void>(
-    `${this.apiUrl}/api/wahllisten/${wahllisteId}/kandidaten/${kandidatId}`
-  );
-}
+  loescheKandidatVonWahlliste(wahllisteId: UUID, kandidatId: UUID): Observable<void> {
+    return this.http.delete<void>(
+      `${this.apiUrl}/api/wahlliste/${wahllisteId}/kandidat/${kandidatId}`
+    );
+  }
 
 }
 

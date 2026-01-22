@@ -16,7 +16,7 @@
     placeholder="z.B. Liste 1" beispiel fuer Admin was eine gueltige eingabe ist-->
 
     <label class="label">Gremium</label>
-    <select [(ngModel)]="gremium">
+    <select [(ngModel)]="gremium" (ngModelChange)="onGremiumChange()">
       <option [ngValue]="null">Bitte auswählen</option>
 
       <option *ngFor="let g of gremien" [ngValue]="g">
@@ -28,9 +28,14 @@
     <!-- Neuer Dropdown: nur sichtbar bei Fachbereichsrat oder Fachschaftsrat -->
     <div *ngIf="showFachbereichDropdown()" class="row">
       <label class="label">Fachbereich</label>
-      <select class="input" [(ngModel)]="fachbereich">
+
+      <select class="input"
+              [(ngModel)]="fachbereich"
+              (ngModelChange)="onFachbereichChange()">
         <option [ngValue]="null">Bitte auswählen</option>
-        <option *ngFor="let fb of fachbereiche" [ngValue]="fb">{{ fb }}</option>
+        <option *ngFor="let fb of fachbereiche" [ngValue]="fb">
+          {{ fb.name }}
+        </option>
       </select>
     </div>
 
