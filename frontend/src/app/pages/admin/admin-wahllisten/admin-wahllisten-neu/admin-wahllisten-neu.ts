@@ -18,8 +18,8 @@ export class AdminWahllistenNeu implements OnInit {
   gremium: GremiumAntwort | null = null;
   /*beim laden der HTML ist erst mal nichts eingegeben*/
 
-  fachbereich: string | null = null;
-  fachbereiche: string[] = ['FB1', 'FB2', 'FB3', 'FB4', 'FB5'];
+  fachbereich: FachbereichAntwort | null = null;
+  fachbereiche: FachbereichAntwort[] = [];
 
   gremien: GremiumAntwort[] = [];
 
@@ -66,11 +66,47 @@ export class AdminWahllistenNeu implements OnInit {
     return n.includes('fachbereichsrat') || n.includes('fachschaftsrat');
   }
 
-  // NEU: wenn Gremium wechselt und kein FB-Gremium ist -> zurücksetzen
+  // Wird aufgerufen, sobald das Gremium geändert wird
   onGremiumChange(): void {
+    // Wenn kein FB-Gremium -> reset
     if (!this.showFachbereichDropdown()) {
       this.fachbereich = null;
+      this.fachbereiche = [];
+      return;
     }
+
+    // FB-Gremium -> GET /api/fachbereiche
+    this.store.holeFachbereiche().subscribe({
+      next: (data) => {
+        this.fachbereiche = data;
+        // optional: falls vorher was ausgewählt war, aber Liste neu geladen wird
+        if (this.fachbereich && !data.some(fb => fb.id === this.fachbereich!.id)) {
+          this.fachbereich = null;
+        }
+      },
+      error: () => {
+        this.messageType = 'error';
+        this.message = 'Fachbereiche konnten nicht geladen werden.';
+      }
+    });
+  }
+
+  // Wird aufgerufen, sobald im Dropdown ein Fachbereich gewählt wird
+  onFachbereichChange(): void {
+    if (!this.fachbereich?.id) return;
+
+    // GET /api/fachbereiche/{id}
+    this.store.holeFachbereich(this.fachbereich.id).subscribe({
+      next: (fb) => {
+        // falls du wirklich “den echten” aus dem Backend setzen willst:
+        this.fachbereich = fb;
+      },
+      error: () => {
+        this.messageType = 'error';
+        this.message = 'Ausgewählter Fachbereich konnte nicht geladen werden.';
+        this.fachbereich = null;
+      }
+    });
   }
 
   speichern(): void {
@@ -87,12 +123,14 @@ export class AdminWahllistenNeu implements OnInit {
       return;
     }
 
-    this.store.erstellen({
+    const payload: any = {
       listenname: this.name.trim(),
-      gremiumId: this.gremium.gremiumId
+      gremiumId: this.gremium.gremiumId,
+      // Optional mitsenden, wenn benötigt:
+      ...(this.showFachbereichDropdown() ? { fachbereichId: this.fachbereich!.id } : {})
+    };
 
-
-    }).subscribe({
+    this.store.erstellen(payload).subscribe({
       next: () => {
         this.messageType = 'success';
         this.message = 'Wahlliste erfolgreich erstellt';
