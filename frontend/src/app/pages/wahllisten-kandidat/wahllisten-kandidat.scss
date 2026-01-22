@@ -226,7 +226,7 @@
   flex: 0 1 420px;
   max-width: 420px;
 
-  padding: 8px 12px;
+  padding: 8px 12px;     // etwas weniger Höhe
   border-radius: 12px;
 
   background: rgba(255, 255, 255, 0.9);
@@ -290,13 +290,16 @@
 .page-header {
   text-align: center;
   margin-bottom: 14px;
+
 }
 
 .page-header h2 {
-  margin: 0 0 10px;
-  text-align: center;
-  width: 100%;
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
 }
+
+
 
 .filterbar {
   max-width: 100%;
@@ -379,7 +382,7 @@
     backdrop-filter: blur(10px);  // vorher 14px
     -webkit-backdrop-filter: blur(10px);
 
-    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12); // vorher viel stärker
   }
   .card:hover {
     transform: translateY(-0.5px);
