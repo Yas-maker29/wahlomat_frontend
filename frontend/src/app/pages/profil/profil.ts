@@ -163,7 +163,6 @@ if (userId) {
     }
 
     this.ladeFachbereiche();
-    this.ladeGespeichertenFachbereich();
   }
 
   toggleTheme(): void {
@@ -347,7 +346,17 @@ saveMatrikelnummer() {
   ladeFachbereiche(): void {
     this.fachbereichService.getAlleFachbereiche().subscribe({
       next: (daten) => {
-        this.fachbereiche = daten;
+        this.fachbereiche = (daten ?? [])
+          .slice()
+          .sort((a, b) => {
+            // versucht führende Zahl aus "1 - ..." / "FB 1" / "1" zu ziehen
+            const na = parseInt(String(a.name).match(/\d+/)?.[0] ?? '0', 10);
+            const nb = parseInt(String(b.name).match(/\d+/)?.[0] ?? '0', 10);
+            return na - nb;
+          });
+
+        // wichtig: erst NACH dem Laden kannst du den gespeicherten FB korrekt matchen
+        this.ladeGespeichertenFachbereich();
       },
       error: (err) => console.error('Fehler beim Laden der Fachbereiche', err)
     });
