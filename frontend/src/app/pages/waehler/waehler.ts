@@ -17,7 +17,7 @@ import { WaehlerService } from '../../services/WaehlerService';
 })
 export class WaehlerComponent implements OnInit {
 
- 
+
 
   // Aktuell vom Nutzer vergebene Punkte insgesamt
   genutztePunkte: number = 0;
@@ -72,21 +72,22 @@ export class WaehlerComponent implements OnInit {
   loadAussagen() {
     this.aussagenService.holeAlleAussagen().subscribe({
       next: (data) => {
-        // Mappt die Backend-Daten in lokale Aussagen-Objekte
         this.statements = data.map(a => ({
           id: a.id,
           inhalt: a.inhalt,
-          punktzahl: 0,     // Startwert für die Bewertung
-          maxPunktzahl: 10, // Maximalpunkte pro Aussage
-          answer: null      // Platzhalter für Auswahl (optional)
+          punktzahl: 0,
+          maxPunktzahl: 3, // ✅ 3 Punkte pro Aussage
+          answer: null
         }));
 
-        // Kopie der initialen Aussagen für "Abbrechen"-Funktion
+        // ✅ Maximalpunkte dynamisch setzen
+        this.maxGesamtPunkte = this.statements.length * 3;
+
         this.initialStatements = JSON.parse(JSON.stringify(this.statements));
-      },
-      error: (err) => console.error("Fehler beim Laden der Aussagen:", err)
+      }
     });
   }
+
 
   /**
    * Berechnet die Summe aller vergebenen Punkte
@@ -160,43 +161,25 @@ export class WaehlerComponent implements OnInit {
       return;
     }
 
-    if (this.genutztePunkte !== this.maxGesamtPunkte) {
-      this.saveErrorMessage = `Bitte genau ${this.maxGesamtPunkte} Punkte vergeben.`;
-      return;
-    }
+    const requests = this.statements.map(aussage => ({
+      aussageId: aussage.id,
+      punkte: aussage.punktzahl,
+      waehlerId: this.waehlerId
+    })).map(body =>
+      this.http.post(`${this.api}/waehler-bewertungen`, body)
+    );
 
-    this.saveErrorMessage = null;
-    this.saveSuccessMessage = null;
-
-    // Alle POST-Requests sammeln
-    const requests = this.statements
-      .filter(s => s.punktzahl > 0)
-      .map(aussage => {
-        const body = {
-          aussageId: aussage.id,
-          punkte: aussage.punktzahl,
-          waehlerId: this.waehlerId
-        };
-
-        return this.http.post(`${this.api}/waehler-bewertungen`, body);
-      });
-
-    // Warten bis ALLE Requests fertig sind
     forkJoin(requests).subscribe({
       next: () => {
-        this.saveSuccessMessage = "Alle Bewertungen wurden erfolgreich gespeichert!";
-
-        
-        setTimeout(() => {
-          this.router.navigate(['/match']);
-        }, 2000);
+        this.router.navigate(['/match']);
       },
-      error: (err) => {
-        this.saveErrorMessage = "Fehler beim Speichern der Bewertungen.";
-        console.error(err);
+      error: err => {
+        console.error("Fehler beim Speichern", err);
       }
     });
   }
+
+
 
   /**
    * Bricht die Bewertung ab:
@@ -211,7 +194,7 @@ export class WaehlerComponent implements OnInit {
     // Wähler-ID verwerfen
     this.waehlerId = null;
 
-    alert("Bewertung abgebrochen.");
+
     this.router.navigate(['/home']);
   }
 }
