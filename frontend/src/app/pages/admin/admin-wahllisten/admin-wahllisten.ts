@@ -30,6 +30,16 @@ export class AdminWahllisten implements OnInit {
   confirmOpen = false;
   listeZumLoeschen: WahllisteResponse | null = null;
 
+  // Status des Kandidat-Entfernen-Dialogs
+  kandidatConfirmOpen = false;
+  kandidatZumLoeschen: {
+    listeId: string;
+    kandidatId: string;
+    vorname: string;
+    nachname: string;
+  } | null = null;
+
+
  // Filter: aktuell gewählte Filterwerte
   selectedGremiumName = '';
   selectedFachbereichName = '';
@@ -52,6 +62,7 @@ export class AdminWahllisten implements OnInit {
       'FB 3',
       'FB 4',
       'FB 5'
+
     ];
 
 
@@ -167,31 +178,44 @@ private ladeKandidaten(wahllisteId: string): void {
       this.kandidatenLoading[wahllisteId] = false;
     }
   });
+
+
 }
 
 // Entfernt einen Kandidaten aus einer Wahlliste.
 // Es wird nur die Zuordnung gelöscht (nicht der Kandidat im System).
 // Vor dem Aufruf wird eine kurze Bestätigung angezeigt, damit nichts aus Versehen gelöscht wird.
-loescheKandidat(listeId: string, kandidatId: string, vorname: string, nachname: string): void {
-  const ok = confirm(`Kandidat:in ${vorname} ${nachname} wirklich von der Wahlliste entfernen?`);
-  if (!ok) return;// Abbrechen, wenn Nutzer:in nicht bestätigt
+// Öffnet den Dialog zum Entfernen eines Kandidaten
+kandidatLoeschenFragen(listeId: string, kandidatId: string, vorname: string, nachname: string): void {
+  this.kandidatZumLoeschen = { listeId, kandidatId, vorname, nachname };
+  this.kandidatConfirmOpen = true;
+}
+
+// Schließt den Dialog ohne zu entfernen
+abbrechenKandidatLoeschen(): void {
+  this.kandidatConfirmOpen = false;
+  this.kandidatZumLoeschen = null;
+}
+
+// Entfernt den Kandidaten nach Bestätigung
+bestaetigeKandidatLoeschen(): void {
+  if (!this.kandidatZumLoeschen) return;
+
+  const { listeId, kandidatId } = this.kandidatZumLoeschen;
 
   this.store.loescheKandidatVonWahlliste(listeId, kandidatId).subscribe({
     next: () => {
-      // Nach erfolgreichem Löschen wird die Anzeige direkt aktualisiert,
-     //indem der Kandidat lokal aus der geladenen Liste entfernt wird.
       this.kandidatenByListeId[listeId] =
         (this.kandidatenByListeId[listeId] ?? []).filter(k => k.kandidatenId !== kandidatId);
 
+      this.abbrechenKandidatLoeschen();
     },
     error: (err) => {
       console.error('Kandidat konnte nicht entfernt werden', err);
       this.kandidatenError[listeId] = 'Kandidat:in konnte nicht entfernt werden.';
     }
   });
-
- }
-
+}
 
 
 // Prüft, ob eine Wahlliste aktuell aufgeklappt ist
