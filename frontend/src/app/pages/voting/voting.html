@@ -1,29 +1,54 @@
 
+//loclhost confrim
+<div class="modal-backdrop" *ngIf="showConfirm">
+  <div class="mini-confirm">
+    <div class="mini-confirm-title">Bewertung speichern?</div>
+
+    <div class="mini-confirm-actions">
+      <button class="mini-btn mini-cancel" (click)="confirmSave(false)">Abbrechen</button>
+      <button class="mini-btn mini-ok" (click)="confirmSave(true)">Speichern</button>
+    </div>
+  </div>
+</div>
 
 <!-- Hauptteil mit den Aussagen -->
 <main class="voting-page-main">
   <div class="voting-content">
     <div class="page-header">
-      <h1 class="page-title">Aussage bewerten </h1>
-      <div class="points-display-body">
+      <h1 class="page-title">Aussage bewerten</h1>
+    </div>
+
+    <div class="points-sticky" [class.compact]="compactPoints">
+      <div class="points-display-body" [class.compact]="compactPoints">
         <span class="points-text">genutzte Punkte:</span>
         <span class="points-value">{{ genutztePunkte }} / {{ maxGesamtPunkte }}</span>
+
         <div class="help-button-container">
           <div class="help-button">?
-            <span class="tooltip-text">Dies ist die Abstimmungsseite. Sie haben maximal 30 Punkte, wählen Sie weise!</span>
+            <span class="tooltip-text">
+          Sie können bis zu {{ maxGesamtPunkte }} Punkte vergeben. Speichern ist endgültig.
+        </span>
           </div>
         </div>
       </div>
     </div>
-    <!-- kurzer Info-Text für Kandidat -->
+
     <div class="intro-text">
-      <p> Unten sehen Sie verschiedene Aussagen zur HTW. Als Kandidat bewerten Sie jede Aussage von 0 bis 10 Punkten, um zu zeigen, wie wichtig Ihnen dieses Thema ist.</p>
-      <p>Sie haben insgesamt <strong>30 Punkte</strong>, die Sie frei auf die Aussagen verteilen können. Die Bewertung kann <strong>nur einmalig gespeichert</strong> werden und ist danach <strong>nicht mehr änderbar</strong>.</p>
+      <p>
+        Unten sehen Sie verschiedene Aussagen zur HTW. Bewerten Sie jede Aussage mit <strong>0 bis 10 Punkten</strong>,
+        um zu zeigen, wie wichtig Ihnen das Thema ist.
+      </p>
+      <p>
+        Sie können insgesamt bis zu <strong>{{ maxGesamtPunkte }} Punkte</strong> vergeben.
+        Nach dem Speichern sind Ihre Bewertungen <strong>endgültig</strong> und nicht mehr änderbar.
+      </p>
     </div>
 
+
     <div *ngIf="saveSuccessMessage" class="message success">
-      {{ saveSuccessMessage }} – Ihre Antworten sind nun endgültig gespeichert.
+      {{ saveSuccessMessage }}
     </div>
+
     <div *ngIf="saveErrorMessage" class="message error">
       {{ saveErrorMessage }}
     </div>

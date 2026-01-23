@@ -13,6 +13,7 @@ import { Router } from '@angular/router';
 //also aussagetdo zb wie die aussage aus dem backend geliefert wird und statement auch bloß mit der eigenene punktzahl dazu
 interface AussageDto { id:string; inhalt:string }
 interface Statement extends AussageDto { punktzahl:number }
+interface BewertungDto { aussageId: string; punkte: number }
 
 @Component({
   selector:'app-voting',
@@ -28,12 +29,13 @@ export class Voting implements OnInit {
 
 //liste mit allen aussagen die man bewerten kann
   statements:Statement[]=[]
+  compactPoints = false;
 
   //wv punkte der kandidat bisher verteilt hat
   genutztePunkte=0
 
- //höchstens 30 puntke insg verteilbar
-  maxGesamtPunkte=30
+  punkteProAussage = 3;
+  maxGesamtPunkte = 0;
 
   //ob button speichern ode rabrechen angezeigt wird  egrade
   buttonsVisible=false
@@ -43,7 +45,9 @@ export class Voting implements OnInit {
 
   //wenn einmal endgültig gespeichert darf nichts mehr verändert werden
   public bewertungFinal=false
-
+//öffnet schließt modal
+  showConfirm = false;
+private pendingSave = false
 //genutzt erst wenn man ganz runter scrollt
   isScrolledToBottom=false
 
@@ -57,33 +61,69 @@ export class Voting implements OnInit {
 
   ngOnInit(){ this.ladeAussagen() }//holt ausagen aus server
 
-//darkmode knopf
   toggleTheme(){ this.themeService.toggleTheme() }
 
   //erkennt ob ganz nach unten gescrollt
-  @HostListener('window:scroll',[]) onWindowScroll(){
-    const pos=window.innerHeight+window.scrollY
-    const height=document.body.offsetHeight
-    this.isScrolledToBottom = height-pos < 50
+  @HostListener('window:scroll')
+  onScroll(): void {
+    const threshold = 180;
+    this.compactPoints = window.scrollY > threshold;
   }
+
 
   //holt alle ausagen vom server und legt in die liste
   private ladeAussagen(){
     this.http.get<AussageDto[]>(`${this.apiApi}/aussagen`).subscribe({
       next:data=>{
-        //jede aussage bekommt zusätzlich ein startwert für 0 punkte zb
         this.statements=data.map(a=>({...a,punktzahl:0}))
+        this.maxGesamtPunkte = this.statements.length * this.punkteProAussage;
 
-//dalls es schon gespeicherte bewertungen gib aus dem browser
-        this.ladeBewertungenAusLocalStorage()
-  //falls schon einmal final gespeichert wurde
-        this.ladeFinalStatusAusLocalStorage()
-//rechnet aus wv punkte bisher genutzt wurden
+        this.ladeBewertungenVomBackend();
+
         this.berechneGenutztePunkte()
       },
       error:err=>console.error('Fehler beim Laden der Aussagen:',err)
     })
   }
+
+
+  //wenn vorhanden => final + buttons aus
+  private ladeBewertungenVomBackend() {
+    const kandidatId = this.auth.getId();
+    if (!kandidatId) return;
+
+    this.http.get<BewertungDto[]>(`${this.apiBase}/bewertungen/kandidat/${kandidatId}`).subscribe({
+      next: (rows) => {
+        const list = rows ?? [];
+
+        if (list.length === 0) {
+          this.bewertungFinal = false;
+          this.buttonsVisible = true;
+          this.berechneGenutztePunkte();
+          return;
+        }
+
+        const map = new Map<string, number>();
+        for (const r of list) map.set(String(r.aussageId), Number(r.punkte) || 0);
+
+        for (const s of this.statements) {
+          s.punktzahl = map.get(String(s.id)) ?? 0;
+        }
+
+        this.bewertungFinal = true;
+        this.buttonsVisible = false;
+        this.saveSuccessMessage = 'Ihre Bewertungen sind bereits gespeichert.';
+        this.saveErrorMessage = null;
+        this.berechneGenutztePunkte();
+      },
+      error: (err) => {
+        console.error('Fehler beim Laden der Bewertungen vom Backend:', err);
+        this.buttonsVisible = true;
+      }
+    });
+  }
+
+
 //schlüsselname im speicher für bewertungen
   private getRatingsKey(){ const id=this.auth.getId(); return id?`kandidat-ratings-${id}`:null }
   //schlüsselname für finalen status
@@ -137,26 +177,20 @@ export class Voting implements OnInit {
     this.saveSuccessMessage=null
     this.saveErrorMessage=null
     this.berechneGenutztePunkte()//neu berechnen
-    this.speichereBewertungenInLocalStorage()//und dann merken
-  }
+     }
 //rechnet zsm wv punkte isgesamt vergeben wurden
   private berechneGenutztePunkte(){
     this.genutztePunkte=this.statements.map(s=>s.punktzahl||0).reduce((a,b)=>a+b,0)
     //darf speihern nur wenn man genau 30 pkt verteilt
-    this.darfSpeichern=this.genutztePunkte===this.maxGesamtPunkte
-
-    //anzeigen falls etwas bewertet wurde und noch nicht final ist
-    this.buttonsVisible=!this.bewertungFinal && this.genutztePunkte>0
+    this.darfSpeichern = true;//speichern immer erlaubr
+    this.buttonsVisible = !this.bewertungFinal;//buttons immer sichtbar wenn nicht final
   }
 //ausgeführt wenn man auf bewertung speichern klick
   speichereBewertung(){
     const id=this.auth.getId()
     if(!id){ this.saveErrorMessage='Keine Kandidaten-ID gefunden. Bitte erneut einloggen.'; return }
-
- const ok = confirm(
-    'Achtung: Speichern ist endgültig.\n\nWenn Sie jetzt speichern, können Sie später nichts mehr ändern.'
-  );
-  if (!ok) return;
+    this.showConfirm = true;
+    return;//sstoppt alte save logik
 
 
     //falls nicht genau 30 pkt vergeben sind
@@ -167,26 +201,12 @@ export class Voting implements OnInit {
     //liste aller aussagen die pkt bekommen haben
     const liste = this.statements
 
-    /*const liste=this.statements.filter(s=>s.punktzahl>0)
-    const sum=liste.map(s=>s.punktzahl).reduce((a,b)=>a+b,0)
-
-    //wenn summe der punkte nicht 30 its
-    if(sum!==this.maxGesamtPunkte){
-      this.saveErrorMessage=`Sie müssen genau ${this.maxGesamtPunkte} Punkte verteilen.`; return
-    }*/
-
-    /*//wenn überhaupt keine aussage bewertet wurte
-    if(liste.length===0){ this.saveErrorMessage='Keine Bewertungen gesetzt.'; return }*/
-
     //erfolgsmeldungz zeigen
     this.saveErrorMessage=null
     this.saveSuccessMessage='Bewertungen wurden gespeichert.'
     this.bewertungFinal=true
     this.buttonsVisible=false
 
-    //im browser merken dass endgültig gspeichert wurde
-    this.speichereFinalStatusInLocalStorage()
-    this.speichereBewertungenInLocalStorage()
 
 
     //jetzt jede bewertung einzeln ans backend schicken
@@ -200,6 +220,34 @@ export class Voting implements OnInit {
     }
     this.router.navigate(['/profil']).catch(err => console.error(err));
   }
+
+  confirmSave(ok: boolean) {
+    this.showConfirm = false;
+    if (!ok) return;
+
+    const id=this.auth.getId()
+    if(!id){ this.saveErrorMessage='Keine Kandidaten-ID gefunden. Bitte erneut einloggen.'; return }
+
+    const liste = this.statements
+
+    this.saveErrorMessage=null
+    this.saveSuccessMessage='Bewertungen wurden gespeichert.'
+    this.bewertungFinal=true
+    this.buttonsVisible=false
+
+    this.speichereFinalStatusInLocalStorage()
+    this.speichereBewertungenInLocalStorage()
+
+    for(const s of liste){
+      const body={ kandidatId:id, aussageId:s.id, punkte:s.punktzahl ?? 0  }
+      this.http.post(`${this.apiBase}/bewertungen`,body).subscribe({
+        next:()=>{},
+        error:err=>console.error('Fehler beim Speichern',s.id,err)
+      })
+    }
+    this.router.navigate(['/profil']).catch(err => console.error(err));
+  }
+
 
 
 //wenn man abrechen klickt alles wieder wie a anfang
@@ -216,8 +264,7 @@ abbrechen(): void {
   this.saveSuccessMessage = null;
   this.saveErrorMessage = null;
 
-  const k = this.getRatingsKey();
-  if (k) localStorage.removeItem(k);
+
 
   // dann navigieren zum profil
   this.router.navigate(['/profil']).catch(err => console.error(err));
