@@ -5,6 +5,7 @@ import { AuthService } from '../../services/auth.service';
 import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FachbereichService, Fachbereich } from '../../services/fachbereich.service';
+import { Router } from '@angular/router';
 
 
 @Component({
@@ -25,7 +26,6 @@ export class ProfilComponent implements OnInit {
   fachbereichGespeichert = false;
 
 
-
   studiengangInput = '';
   matrikelnummerInput = '';
 
@@ -37,8 +37,6 @@ export class ProfilComponent implements OnInit {
 
   private prevStudiengangInput = '';
   private prevMatrikelnummerInput = '';
-
-
 
 
   infoText = '';
@@ -58,7 +56,8 @@ export class ProfilComponent implements OnInit {
     private themeService: ThemeToggle,
     public auth: AuthService,
     private fachbereichService: FachbereichService
-  ) {}
+  ) {
+  }
 
   ngOnInit(): void {
     this.email = this.auth.getEmail() || '';
@@ -73,13 +72,11 @@ export class ProfilComponent implements OnInit {
     this.studiengangKey = `profil_studiengang_${keySuffix}`;
     this.matrikelKey = `profil_matrikelnummer_${keySuffix}`;
 
-   const storedStudiengang = localStorage.getItem(this.studiengangKey);
-   if (storedStudiengang) {
-     this.studiengang = storedStudiengang;
-     this.studiengangInput = storedStudiengang;
-   }
-
-
+    const storedStudiengang = localStorage.getItem(this.studiengangKey);
+    if (storedStudiengang) {
+      this.studiengang = storedStudiengang;
+      this.studiengangInput = storedStudiengang;
+    }
 
 
     const storedMatrikel = localStorage.getItem(this.matrikelKey);
@@ -88,35 +85,37 @@ export class ProfilComponent implements OnInit {
       this.matrikelnummerInput = storedMatrikel;
     }
 
-if (userId) {
-        // Studiengang aus Backend laden
-        this.auth.getStudiengang(userId).subscribe({
-          next: (resp: any) => {
-            if (resp?.ok) {
-              this.studiengang = resp.studiengang ?? null;
-              this.studiengangInput = this.studiengang ?? '';
-              if (this.studiengang) {
-                localStorage.setItem(this.studiengangKey, this.studiengang);
-              }
+    if (userId) {
+      // Studiengang aus Backend laden
+      this.auth.getStudiengang(userId).subscribe({
+        next: (resp: any) => {
+          if (resp?.ok) {
+            this.studiengang = resp.studiengang ?? null;
+            this.studiengangInput = this.studiengang ?? '';
+            if (this.studiengang) {
+              localStorage.setItem(this.studiengangKey, this.studiengang);
             }
-          },
-          error: () => {}
-        });
+          }
+        },
+        error: () => {
+        }
+      });
 
-        // Matrikelnummer aus Backend laden
-        this.auth.getMatrikelnummer(userId).subscribe({
-          next: (resp: any) => {
-            if (resp?.ok) {
-              this.matrikelnummer = resp.matrikelnummer ?? null;
-              this.matrikelnummerInput = this.matrikelnummer ?? '';
-              if (this.matrikelnummer) {
-                localStorage.setItem(this.matrikelKey, this.matrikelnummer);
-              }
+      // Matrikelnummer aus Backend laden
+      this.auth.getMatrikelnummer(userId).subscribe({
+        next: (resp: any) => {
+          if (resp?.ok) {
+            this.matrikelnummer = resp.matrikelnummer ?? null;
+            this.matrikelnummerInput = this.matrikelnummer ?? '';
+            if (this.matrikelnummer) {
+              localStorage.setItem(this.matrikelKey, this.matrikelnummer);
             }
-          },
-          error: () => {}
-        });
-      }
+          }
+        },
+        error: () => {
+        }
+      });
+    }
 
 
 // Fachbereich aus localStorage laden
@@ -153,7 +152,8 @@ if (userId) {
           const url = URL.createObjectURL(blob);
           this.profileImage = url;
         },
-        error: () => {}
+        error: () => {
+        }
       })
     } else {
       const storedText = localStorage.getItem(this.infoKeyText);
@@ -252,96 +252,96 @@ if (userId) {
 
 
 // Inline Edit: Studiengang
-beginEditStudiengang() {
-  this.isEditingStudiengang = true;
-  this.prevStudiengangInput = this.studiengangInput;
-  this.studiengangInput = this.studiengang ?? this.studiengangInput ?? '';
-}
-
-
-cancelEditStudiengang() {
-  this.isEditingStudiengang = false;
-  this.studiengangInput = this.prevStudiengangInput;
-}
-
-saveStudiengang() {
-  const value = (this.studiengangInput || '').trim();
-  if (!value) {
-    this.cancelEditStudiengang();
-    return;
+  beginEditStudiengang() {
+    this.isEditingStudiengang = true;
+    this.prevStudiengangInput = this.studiengangInput;
+    this.studiengangInput = this.studiengang ?? this.studiengangInput ?? '';
   }
 
-  const userId = this.auth.getId();
-  if (!userId) {
-    alert('Nicht eingeloggt: Kandidaten-ID fehlt.');
-    this.cancelEditStudiengang();
-    return;
+
+  cancelEditStudiengang() {
+    this.isEditingStudiengang = false;
+    this.studiengangInput = this.prevStudiengangInput;
   }
 
-  // UI sofort + local cache
-  this.studiengang = value;
-  this.studiengangInput = value;
-  localStorage.setItem(this.studiengangKey, value);
-
-  // Backend speichern
-  this.auth.setStudiengang(userId, value).subscribe({
-    next: () => {
-      this.isEditingStudiengang = false;
-    },
-    error: (e) => {
-      console.error(e);
-      alert(e?.error?.message ?? 'Studiengang konnte nicht gespeichert werden.');
-      this.isEditingStudiengang = false;
+  saveStudiengang() {
+    const value = (this.studiengangInput || '').trim();
+    if (!value) {
+      this.cancelEditStudiengang();
+      return;
     }
-  });
-}
+
+    const userId = this.auth.getId();
+    if (!userId) {
+      alert('Nicht eingeloggt: Kandidaten-ID fehlt.');
+      this.cancelEditStudiengang();
+      return;
+    }
+
+    // UI sofort + local cache
+    this.studiengang = value;
+    this.studiengangInput = value;
+    localStorage.setItem(this.studiengangKey, value);
+
+    // Backend speichern
+    this.auth.setStudiengang(userId, value).subscribe({
+      next: () => {
+        this.isEditingStudiengang = false;
+      },
+      error: (e) => {
+        console.error(e);
+        alert(e?.error?.message ?? 'Studiengang konnte nicht gespeichert werden.');
+        this.isEditingStudiengang = false;
+      }
+    });
+  }
 
 
 //  Inline Edit: Matrikelnummer
-beginEditMatrikelnummer() {
-  this.isEditingMatrikelnummer = true;
-  this.prevMatrikelnummerInput = this.matrikelnummerInput;
-  this.matrikelnummerInput =
-    this.matrikelnummer ?? this.matrikelnummerInput ?? '';
-}
-
-
-cancelEditMatrikelnummer() {
-  this.isEditingMatrikelnummer = false;
-  this.matrikelnummerInput = this.prevMatrikelnummerInput;
-}
-
-saveMatrikelnummer() {
-  const value = (this.matrikelnummerInput || '').trim();
-  if (!value) {
-    this.cancelEditMatrikelnummer();
-    return;
+  beginEditMatrikelnummer() {
+    this.isEditingMatrikelnummer = true;
+    this.prevMatrikelnummerInput = this.matrikelnummerInput;
+    this.matrikelnummerInput =
+      this.matrikelnummer ?? this.matrikelnummerInput ?? '';
   }
 
-  const userId = this.auth.getId();
-  if (!userId) {
-    alert('Nicht eingeloggt: Kandidaten-ID fehlt.');
-    this.cancelEditMatrikelnummer();
-    return;
+
+  cancelEditMatrikelnummer() {
+    this.isEditingMatrikelnummer = false;
+    this.matrikelnummerInput = this.prevMatrikelnummerInput;
   }
 
-  // UI sofort + local cache
-  this.matrikelnummer = value;
-  this.matrikelnummerInput = value;
-  localStorage.setItem(this.matrikelKey, value);
-
-  // Backend speichern
-  this.auth.setMatrikelnummer(userId, value).subscribe({
-    next: () => {
-      this.isEditingMatrikelnummer = false;
-    },
-    error: (e) => {
-      console.error(e);
-      alert(e?.error?.message ?? 'Matrikelnummer konnte nicht gespeichert werden.');
-      this.isEditingMatrikelnummer = false;
+  saveMatrikelnummer() {
+    const value = (this.matrikelnummerInput || '').trim();
+    if (!value) {
+      this.cancelEditMatrikelnummer();
+      return;
     }
-  });
-}
+
+    const userId = this.auth.getId();
+    if (!userId) {
+      alert('Nicht eingeloggt: Kandidaten-ID fehlt.');
+      this.cancelEditMatrikelnummer();
+      return;
+    }
+
+    // UI sofort + local cache
+    this.matrikelnummer = value;
+    this.matrikelnummerInput = value;
+    localStorage.setItem(this.matrikelKey, value);
+
+    // Backend speichern
+    this.auth.setMatrikelnummer(userId, value).subscribe({
+      next: () => {
+        this.isEditingMatrikelnummer = false;
+      },
+      error: (e) => {
+        console.error(e);
+        alert(e?.error?.message ?? 'Matrikelnummer konnte nicht gespeichert werden.');
+        this.isEditingMatrikelnummer = false;
+      }
+    });
+  }
 
   ladeFachbereiche(): void {
     this.fachbereichService.getAlleFachbereiche().subscribe({
@@ -435,6 +435,23 @@ saveMatrikelnummer() {
     if (action === 'matrikelnummer') this.saveMatrikelnummer();
     if (action === 'info') this.saveInfo();
     if (action === 'fachbereich') this.speichereFachbereich();
+  }
+
+  showFbPopup = false;
+  fbPopupText =
+    'Wähle deinen Fachbereich im Profil aus bevor du dich in Wahllisten einträgst.';
+
+  onWahllisteVerwaltenClick(event: MouseEvent): void {
+    if (!this.ausgewaehlterFachbereich) {
+      event.preventDefault();
+      event.stopPropagation();
+      (event as any).stopImmediatePropagation?.();
+      this.showFbPopup = true;
+    }
+  }
+
+  closeFbPopup(): void {
+    this.showFbPopup = false;
   }
 
 }

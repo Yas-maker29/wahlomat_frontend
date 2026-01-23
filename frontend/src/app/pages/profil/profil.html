@@ -175,7 +175,7 @@
 
       <div class="profile-actions">
         <a routerLink="/voting" class="btn btn-primary">Aussagen bewerten</a>
-        <a routerLink="/wahllisten-kandidat" class="btn btn-primary">Wahlliste verwalten</a>
+        <a class="btn btn-primary" [routerLink]="ausgewaehlterFachbereich ? '/wahllisten-kandidat' : null" (click)="onWahllisteVerwaltenClick($event)" >Wahlliste verwalten</a>
       </div>
     </div>
   </div>
@@ -195,5 +195,15 @@
       </div>
     </div>
   </div>
+
+  <div class="modal-backdrop" *ngIf="showFbPopup">
+    <div class="modal">
+      <p>{{ fbPopupText }}</p>
+      <div class="modal-actions">
+        <button class="btn btn-primary" type="button" (click)="closeFbPopup()">OK</button>
+      </div>
+    </div>
+  </div>
+
 </main>
 
