@@ -44,10 +44,8 @@ export interface KandidatListenDto {
   kandidatenId: UUID;
   vorname: string;
   nachname: string;
+  matrikelnummer: string | null;
 }
-
-
-
 
 /*hier wird festgelegt, wie eine Wahlliste im Frontend aussehen soll.*/
 
@@ -96,15 +94,20 @@ export class WahllistenStoreService {/*Diese Klasse kümmert sich um das Speiche
   }
 
 
-  getKandidatenVonWahlliste(wahllisteId: UUID): Observable<KandidatListenDto[]> {
-    return this.http.get<KandidatListenDto[]>(`${this.apiUrl}/api/wahlliste/${wahllisteId}/kandidaten`);
-  }
+ getKandidatenVonWahlliste(wahllisteId: UUID): Observable<KandidatListenDto[]> {
+   return this.http.get<KandidatListenDto[]>(
+     `${this.apiUrl}/api/wahllisten/${wahllisteId}/kandidaten`
+   );
+ }
 
-  loescheKandidatVonWahlliste(wahllisteId: UUID, kandidatId: UUID): Observable<void> {
-    return this.http.delete<void>(
-      `${this.apiUrl}/api/wahlliste/${wahllisteId}/kandidat/${kandidatId}`
-    );
-  }
+ loescheKandidatVonWahlliste(wahllisteId: UUID, kandidatId: UUID): Observable<void> {
+   return this.http.delete<void>(
+     `${this.apiUrl}/api/wahllisten/${wahllisteId}/kandidaten/${kandidatId}`
+   );
+ }
+
+
+
 
 }
 

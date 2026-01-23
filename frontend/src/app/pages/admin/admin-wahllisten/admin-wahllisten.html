@@ -93,15 +93,20 @@
               && !kandidatenError[liste.id]
               && (kandidatenByListeId[liste.id]?.length ?? 0) > 0">
           <div class="kandidat-row" *ngFor="let k of kandidatenByListeId[liste.id]">
-            <span>{{ k.vorname }} {{ k.nachname }}</span>
+            <span>
+              {{ k.vorname }} {{ k.nachname }} ({{ k.matrikelnummer || '-' }})
+               </span>
+
+
 
             <!-- Löschen-Button zum Entfernen eines Kandidaten aus der Wahlliste -->
             <button
               class="btn-danger"
               type="button"
-              (click)="$event.stopPropagation(); loescheKandidat(liste.id, k.kandidatenId, k.vorname, k.nachname)">
+              (click)="$event.stopPropagation(); kandidatLoeschenFragen(liste.id, k.kandidatenId, k.vorname, k.nachname)">
               Löschen
             </button>
+
           </div>
 
         </div>
@@ -134,4 +139,22 @@
       </div>
     </div>
   </div>
+  <!-- Box zum Entfernen eines Kandidaten -->
+  <div class="modal-backdrop" *ngIf="kandidatConfirmOpen" (click)="abbrechenKandidatLoeschen()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="modal-title">Kandidat:in entfernen?</div>
+
+      <div class="modal-text">
+        Möchtest du Kandidat:in
+        <strong>"{{ kandidatZumLoeschen?.vorname }} {{ kandidatZumLoeschen?.nachname }}"</strong>
+        wirklich von der Wahlliste entfernen?
+      </div>
+
+      <div class="modal-actions">
+        <button class="modal-btn cancel" (click)="abbrechenKandidatLoeschen()">Abbrechen</button>
+        <button class="modal-btn confirm" (click)="bestaetigeKandidatLoeschen()">Entfernen</button>
+      </div>
+    </div>
+  </div>
+
 </div>
