@@ -106,19 +106,25 @@
   border-color: var(--color-primary);
 }
 
-/* oben punkteanzeige */
 .points-display-body {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 15px;
-  background: rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(8px);
-  padding: 10px 15px;
-  border-radius: 12px;
-  color: #000000;
-  font-weight: 500;
-  font-size: 1rem;
+  gap: 10px;
+
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(10px);
+
+  padding: 10px 14px;
+  border-radius: 14px;
+
+  color: #111;
+  font-weight: 650;
+  font-size: 0.95rem;
+
+  box-shadow: 0 10px 24px rgba(0,0,0,0.10);
 }
+
 
 /* ? hilfe button */
 .help-button {
@@ -212,4 +218,196 @@
   opacity: .6;
   cursor: not-allowed;
   pointer-events: none;
+}
+
+
+.modal-backdrop{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.45);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index: 2000;
+}
+
+.mini-confirm{
+  background: #2f2f2f;
+  border-radius: 14px;
+  padding: 16px 20px;
+  box-shadow: 0 14px 40px rgba(0,0,0,.4);
+  width: min(440px, 90vw);
+}
+
+.mini-confirm-title{
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.mini-confirm-actions{
+  display:flex;
+  gap: 18px;
+  justify-content: center;
+}
+
+.mini-btn{
+  border: 0;
+  border-radius: 9px;
+  padding: 10px 26px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mini-cancel{
+  background: #5f5f5f;
+  color: #fff;
+}
+
+.mini-ok{
+  background: #78b600;
+  color: #fff;
+}
+
+
+
+/* Sticky Wrapper: bleibt oben sichtbar beim Scrollen */
+.points-sticky {
+  position: sticky;
+  top: 14px;
+  z-index: 50;
+
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 18px;
+  transform: translateX(0);
+  transition: transform 720ms cubic-bezier(.22,.61,.36,1);
+}
+
+/* Text & Wert optisch trennen */
+.points-text {
+  opacity: 0.75;
+  font-weight: 600;
+
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 160px;
+  opacity: 1;
+  transition: max-width 220ms ease, opacity 160ms ease, margin 220ms ease;
+}
+
+.points-value {
+  font-weight: 800;
+}
+
+/* smooth animation default */
+.points-display-body {
+  transition: padding 220ms ease, border-radius 220ms ease, box-shadow 220ms ease;
+}
+
+/* compact mode: kleiner pill rechts */
+.points-display-body.compact {
+  padding: 8px 10px;
+  border-radius: 999px;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.10);
+}
+
+/* Text “genutzte Punkte:” klappt weg */
+.points-display-body.compact .points-text {
+  max-width: 0;
+  opacity: 0;
+  margin-right: 0;
+}
+
+/* der wert bleibt sichtbar + wirkt wie "mini box" */
+.points-display-body.compact .points-value {
+  font-weight: 900;
+}
+
+/* optional: help button etwas tighter im compact */
+.points-display-body.compact .help-button {
+  width: 26px;
+  height: 26px;
+}
+
+/* Wenn gescrollt: aus dem Content raus -> an den Viewport-Rand */
+.points-sticky.compact {
+  position: fixed;
+  top: 14px;
+  right: 170px;
+  left: auto;
+
+  margin: 0;
+  justify-content: flex-end;
+
+  z-index: 999;
+  transform: translateX(10px);
+}
+
+/* Optional: “kleiner” im compact mode */
+.points-sticky.compact .points-display-body {
+  padding: 8px 10px;
+  border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+}
+
+/* Optional: Text kürzen */
+.points-sticky.compact .points-text {
+  display: none;
+}
+
+/* ===== Modal ===== */
+.modal-backdrop{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.45);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index: 2000;
+}
+
+.mini-confirm{
+  background: #2f2f2f;
+  border-radius: 14px;
+  padding: 16px 20px;
+  box-shadow: 0 14px 40px rgba(0,0,0,.4);
+  width: min(440px, 90vw);
+}
+
+.mini-confirm-title{
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.mini-confirm-actions{
+  display:flex;
+  gap: 18px;
+  justify-content: center;
+}
+
+.mini-btn{
+  border: 0;
+  border-radius: 9px;
+  padding: 10px 26px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mini-cancel{
+  background: #5f5f5f;
+  color: #fff;
+}
+
+.mini-ok{
+  background: #78b600;
+  color: #fff;
 }
