@@ -17,6 +17,16 @@ import { AuthService } from '../../services/auth.service';
 export class Home implements OnInit {
 
   showPopup = false;
+  showInfo = false;
+
+  openInfo() {
+    this.showInfo = true;
+  }
+
+  closeInfo() {
+    this.showInfo = false;
+  }
+
 
   fachbereiche: Fachbereich[] = [];
   selectedFB: Fachbereich | null = null;
@@ -89,7 +99,7 @@ export class Home implements OnInit {
   }
 
   openPopup() {
-    // ✅ Extra-Schutz: selbst wenn jemand irgendwie klickt, Popup bleibt zu
+    //  Extra-Schutz: selbst wenn jemand irgendwie klickt, Popup bleibt zu
     if (this.wahlomatGesperrt) return;
 
     this.showPopup = true;

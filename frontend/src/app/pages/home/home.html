@@ -4,7 +4,6 @@
     <h1>HTWahl-O-Mat</h1>
     <h2>Welcome</h2>
 
-
     <button
       class="btn btn-primary"
       [disabled]="wahlomatGesperrt"
@@ -12,6 +11,34 @@
     >
       Wahl-O-Mat starten
     </button>
+
+
+    <!-- Dezent anklickbarer Hinweis -->
+    <button type="button" class="info-link" (click)="openInfo()">
+      Wie funktioniert der HTWahl-O-Mat?
+    </button>
+    <!-- INFO-MODAL -->
+    <div class="modal-backdrop info-backdrop" *ngIf="showInfo" (click)="closeInfo()">
+
+    <div class="modal info-modal" (click)="$event.stopPropagation()">
+        <div class="modal-head">
+          <h2>So funktioniert der HTWahl-O-Mat</h2>
+        </div>
+      <p class="subtitle">
+        Du bewertest verschiedene Aussagen. Auf Grundlage deiner Antworten ermittelt der HTWahl-O-Mat deine besten Matches, die deine Interessen am besten vertreten.
+      </p>
+
+      <p class="subtitle">
+        Für jedes Gremium erhältst du passende Empfelungen mit ihrer zugehörigen Wahlliste. So kannst du nachvollziehen, welche weiteren Kandidat*innen gemeinsam in das jeweilige Gremium einziehen.
+      </p>
+
+
+
+        <div class="modal-actions">
+          <button class="btn btn-add" (click)="closeInfo()">Schließen</button>
+        </div>
+      </div>
+    </div>
 
 
     <p *ngIf="wahlomatGesperrt" class="hint">
