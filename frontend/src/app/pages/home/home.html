@@ -1,14 +1,24 @@
-
 <main class="auth-main">
   <div class="container2">
 
     <h1>HTWahl-O-Mat</h1>
     <h2>Welcome</h2>
-    <button class="btn btn-primary" (click)="openPopup()">Wahl-O-Mat  starten</button>
 
+
+    <button
+      class="btn btn-primary"
+      [disabled]="wahlomatGesperrt"
+      (click)="openPopup()"
+    >
+      Wahl-O-Mat starten
+    </button>
+
+
+    <p *ngIf="wahlomatGesperrt" class="hint">
+      Der Wahl-O-Mat ist nur für Wähler gedacht. Bitte logge dich aus, um zu starten.
+    </p>
 
   </div>
-
 
   <!-- POPUP -->
   <div class="modal-backdrop" *ngIf="showPopup">
@@ -28,7 +38,6 @@
         </div>
       </div>
 
-
       <div class="modal-actions">
         <button class="btn btn-delete" (click)="closePopup()">
           Zurück
@@ -46,4 +55,3 @@
     </div>
   </div>
 </main>
-
