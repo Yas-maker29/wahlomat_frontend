@@ -160,6 +160,19 @@
 }
 
 .btn[disabled] {
-  opacity: 0.5;
+  opacity: 0.55;
   cursor: not-allowed;
 }
+.hint {
+  margin-top: 16px;
+  padding: 12px 16px;
+
+  font-size: 1rem;        // größer
+  font-weight: 600;       // „schwerer“ Text
+  color: #ffffff;          // fast schwarz → sehr gut lesbar
+
+
+
+  border-radius: 8px;
+}
+

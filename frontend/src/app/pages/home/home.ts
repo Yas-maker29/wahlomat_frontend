@@ -4,7 +4,8 @@ import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 
 import { Fachbereich, FachbereichService } from '../../services/fachbereich.service';
-import { WaehlerService } from '../../services/WaehlerService'; //  importieren
+import { WaehlerService } from '../../services/WaehlerService';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-home',
@@ -23,34 +24,54 @@ export class Home implements OnInit {
   loading = false;
   errorMsg = '';
 
-  waehlerId: string | null = null; // ✅ Property deklarieren
+  waehlerId: string | null = null;
 
   private apiUrl = 'http://localhost:8080';
 
   constructor(
     private fachbereichService: FachbereichService,
-    private waehlerService: WaehlerService, // ✅ Service injizieren
+    private waehlerService: WaehlerService,
     private http: HttpClient,
-    private router: Router
+    private router: Router,
+    private authService: AuthService
   ) {}
 
+  /**
+   *  Admin/Kandidat eingeloggt => Wahl-O-Mat Start gesperrt
+   * Wähler (nicht eingeloggt) => darf starten
+   */
+  get wahlomatGesperrt(): boolean {
+    // Sobald eine ID im AuthService existiert, ist jemand (Admin/Kandidat) eingeloggt
+    return !!this.authService.getId();
+
+    // Alternative (wenn du lieber über Rolle gehen willst):
+    // const rolle = this.authService.getRolle();
+    // return rolle === 'ADMIN' || rolle === 'KANDIDAT';
+  }
+
   ngOnInit() {
+    //  Wenn Admin/Kandidat eingeloggt ist: keinen Wähler erzeugen
+    if (this.wahlomatGesperrt) {
+      // Fachbereiche kannst du trotzdem laden, falls du sie auf Home anzeigen willst.
+      this.ladeFachbereiche();
+      return;
+    }
+
+    //  Wähler-Flow wie vorher
     this.waehlerId = this.waehlerService.getWaehlerId();
 
     if (!this.waehlerId) {
-      // Wenn noch keine ID existiert, erzeugen
       this.waehlerService.erzeugeNeuenWaehler().subscribe({
         next: (id) => {
           this.waehlerId = id;
-          console.log("Wähler-ID in HomeComponent erzeugt:", id);
+          console.log('Wähler-ID in HomeComponent erzeugt:', id);
         },
-        error: (err) => console.error("Fehler beim Erzeugen des Wählers:", err)
+        error: (err) => console.error('Fehler beim Erzeugen des Wählers:', err)
       });
     }
 
     this.ladeFachbereiche();
   }
-
 
   ladeFachbereiche() {
     this.loading = true;
@@ -68,6 +89,9 @@ export class Home implements OnInit {
   }
 
   openPopup() {
+    // ✅ Extra-Schutz: selbst wenn jemand irgendwie klickt, Popup bleibt zu
+    if (this.wahlomatGesperrt) return;
+
     this.showPopup = true;
   }
 
@@ -97,6 +121,4 @@ export class Home implements OnInit {
       error: () => this.errorMsg = 'Speichern des Fachbereichs fehlgeschlagen'
     });
   }
-
-
 }
