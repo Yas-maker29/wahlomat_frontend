@@ -5,7 +5,6 @@ import { AuthService } from '../../services/auth.service';
 import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FachbereichService, Fachbereich } from '../../services/fachbereich.service';
-import { Router } from '@angular/router';
 
 
 @Component({
@@ -441,6 +440,10 @@ export class ProfilComponent implements OnInit {
   fbPopupText =
     'Wähle deinen Fachbereich im Profil aus bevor du dich in Wahllisten einträgst.';
 
+  showWahllistePopup = false;
+  wahllistePopupText =
+    'Trage dich in deine Wahllisten ein bevor du die Aussagen bewertest!';
+
   onWahllisteVerwaltenClick(event: MouseEvent): void {
     if (!this.ausgewaehlterFachbereich) {
       event.preventDefault();
@@ -452,6 +455,35 @@ export class ProfilComponent implements OnInit {
 
   closeFbPopup(): void {
     this.showFbPopup = false;
+  }
+
+  onAussagenBewertenClick(event: MouseEvent): void {
+    event.preventDefault();
+    event.stopPropagation();
+    (event as any).stopImmediatePropagation?.();
+
+    const kandidatId = this.auth.getId();
+    if (!kandidatId) {
+      window.location.href = '/login';
+      return;
+    }
+
+    this.auth.kandidatHatWahlliste(kandidatId).subscribe({
+      next: (res) => {
+        if (res?.hatWahlliste) {
+          window.location.href = '/voting';
+        } else {
+          this.showWahllistePopup = true;
+        }
+      },
+      error: () => {
+        this.showWahllistePopup = true;
+      }
+    });
+  }
+
+  closeWahllistePopup(): void {
+    this.showWahllistePopup = false;
   }
 
 }

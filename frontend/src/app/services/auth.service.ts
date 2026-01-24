@@ -190,5 +190,9 @@ getMatrikelnummer(kandidatId: string) {
     );
   }
 
-
+  kandidatHatWahlliste(kandidatId: string): Observable<{ hatWahlliste: boolean }> {
+    return this.http.get<{ hatWahlliste: boolean }>(
+      `${this.apiUrl}/wahlliste/kandidaten/${kandidatId}/hat-wahlliste`
+    );
+  }
 }

@@ -105,10 +105,6 @@ export class WahllistenStoreService {/*Diese Klasse kümmert sich um das Speiche
      `${this.apiUrl}/api/wahllisten/${wahllisteId}/kandidaten/${kandidatId}`
    );
  }
-
-
-
-
 }
 
 
