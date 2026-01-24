@@ -1,0 +1,56 @@
+<main class="auth-main">
+  <div class="auth-content profile-content">
+    <div class="profile-container">
+
+      <div *ngIf="isLoading" class="status-msg">Lade Profil…</div>
+      <div *ngIf="error" class="status-msg error">{{ error }}</div>
+
+      <div class="profile-body" *ngIf="!isLoading && !error">
+
+        <!-- LINKS -->
+        <div class="profile-image-section">
+          <div class="profile-image-box">
+            <img
+              *ngIf="profileImage"
+              [src]="profileImage"
+              class="uploaded-image"
+              onerror="this.src='assets/img/default.png'"
+            />
+            <span *ngIf="!profileImage">Bild</span>
+          </div>
+
+          <div class="info-section info-section--left">
+            <h3>Über mich</h3>
+            <div class="form-group">
+              <textarea rows="6" [value]="freitext" readonly></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- RECHTS -->
+        <div class="profile-info-section">
+          <div class="form-group">
+            <label>Name und Nachname</label>
+            <input type="text" [value]="name" readonly>
+          </div>
+
+          <div class="form-group">
+            <label>Studiengang</label>
+            <input type="text" [value]="studiengang" readonly>
+          </div>
+
+          <div class="form-group">
+            <label>Fachbereich</label>
+            <input type="text" [value]="fachbereichName" readonly>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="profile-actions">
+        <a class="btn btn-primary" routerLink="/match">← Zurück</a>
+      </div>
+
+    </div>
+  </div>
+</main>

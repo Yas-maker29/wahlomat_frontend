@@ -9,7 +9,7 @@
       <div class="top-candidate" *ngIf="res.candidates[0]">
         <div class="rank-badge">1</div>
         <div class="img-container">
-          <div class="img-box" [routerLink]="['/profil', res.candidates[0].id]">
+          <div class="img-box" [routerLink]="['/kandidaten', res.candidates[0].id]">
             <img [src]="res.candidates[0].imageUrl" onerror="this.src='assets/img/default.png'">
           </div>
           <div class="star-burst" *ngIf="showEffects">
@@ -17,8 +17,8 @@
           </div>
         </div>
         <div class="text-box">
-          <span class="name" [routerLink]="['/profil', res.candidates[0].id]">{{ res.candidates[0].name }}</span>
-       
+          <span class="name" [routerLink]="['/kandidaten', res.candidates[0].id]">{{ res.candidates[0].name }}</span>
+
           <span class="list-info-link" [routerLink]="['/full-list', res.gremiumId]">
             Liste: #{{ res.candidates[0].listenplatz }}
           </span>
@@ -30,14 +30,14 @@
         <div class="candidate-item" *ngFor="let c of res.candidates.slice(1); let i = index">
           <span class="rank-num">{{ i + 2 }}</span>
           <div class="c-details">
-            <span class="c-name" [routerLink]="['/profil', c.id]">{{ c.name }}</span>
-          
+            <span class="c-name" [routerLink]="['/kandidaten', c.id]">{{ c.name }}</span>
+
             <span class="c-list-link" [routerLink]="['/full-list', res.gremiumId]">
               Liste: #{{ c.listenplatz }}
             </span>
           </div>
           <span class="c-pct">{{ c.matchPercentage }}%</span>
-          <a class="full-list-link" [routerLink]="['/full-list', res.gremiumId]">🔗</a>
+          <a class="full-list-link" [routerLink]="['/kandidaten', c.id]">🔗</a>
         </div>
       </div>
     </div>
