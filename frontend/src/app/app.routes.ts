@@ -56,6 +56,13 @@ export const routes: Routes = [
     canActivate: [kandidatGuard]
   },
   {
+    path: 'kandidaten/:id',
+    loadComponent: () =>
+      import('./pages/KandidatPublicProfil/kandidat-public-profil')
+        .then(m => m.KandidatPublicProfil),
+  },
+
+  {
     path: 'wahllisten-kandidat',
     loadComponent: () =>
       import('./pages/wahllisten-kandidat/wahllisten-kandidat').then(m => m.WahllistenKandidatComponent),
@@ -76,7 +83,7 @@ export const routes: Routes = [
       import('./pages/match/match').then(m => m.MatchComponent)
   },
 
-  
+
   {
     path: '**',
     redirectTo: ''
