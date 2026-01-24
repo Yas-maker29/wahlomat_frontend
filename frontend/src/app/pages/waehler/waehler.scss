@@ -79,7 +79,7 @@
 }
 .points-display-body {
   position: fixed;
-  top: 20px;
+  top: 80px;
   right: 30px;
   z-index: 9999;
 
@@ -92,8 +92,11 @@
   border-radius: 12px;
   color: #000;
   font-weight: 500;
+  justify-content: flex-end;
   font-size: 1rem;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  transform: translateX(0);
+  transition: transform 720ms cubic-bezier(.22,.61,.36,1);
 }
 
 .help-button-container {

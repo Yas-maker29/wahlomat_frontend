@@ -76,7 +76,7 @@ export class WaehlerComponent implements OnInit {
           id: a.id,
           inhalt: a.inhalt,
           punktzahl: 0,
-          maxPunktzahl: 3, // ✅ 3 Punkte pro Aussage
+          maxPunktzahl:10,
           answer: null
         }));
 
