@@ -6,37 +6,73 @@
     <div class="gremium-card" *ngFor="let res of allResults">
       <h2 class="gremium-header">{{ res.name }}</h2>
 
+      <!-- TOP Kandidat -->
       <div class="top-candidate" *ngIf="res.candidates[0]">
         <div class="rank-badge">1</div>
+
         <div class="img-container">
           <div class="img-box" [routerLink]="['/kandidaten', res.candidates[0].id]">
             <img [src]="res.candidates[0].imageUrl" onerror="this.src='assets/img/default.png'">
           </div>
+
           <div class="star-burst" *ngIf="showEffects">
             <div class="star" *ngFor="let s of [1,2,3,4,5,6,7,8,9,10,11,12]"></div>
           </div>
         </div>
-        <div class="text-box">
-          <span class="name" [routerLink]="['/kandidaten', res.candidates[0].id]">{{ res.candidates[0].name }}</span>
 
-          <span class="list-info-link" [routerLink]="['/full-list', res.gremiumId]">
-            Liste: #{{ res.candidates[0].listenplatz }}
+        <div class="text-box">
+          <span class="name" [routerLink]="['/kandidaten', res.candidates[0].id]">
+            {{ res.candidates[0].name }}
           </span>
+
+          <!-- Wahllisten klickbar -->
+          <ng-container *ngIf="res.candidates[0].wahllisten?.length; else noListTop">
+            <div class="list-links">
+              <a
+                class="list-info-link"
+                *ngFor="let w of res.candidates[0].wahllisten"
+                [routerLink]="['/wahlliste', w.id]"
+              >
+                Wahlliste: {{ w.listenname }}
+              </a>
+            </div>
+          </ng-container>
+          <ng-template #noListTop>
+            <span class="list-info-link">Keine Wahlliste</span>
+          </ng-template>
+
           <span class="pct">{{ res.candidates[0].matchPercentage }}% Übereinstimmung</span>
         </div>
       </div>
 
+      <!-- Weitere Kandidaten -->
       <div class="other-candidates-list">
         <div class="candidate-item" *ngFor="let c of res.candidates.slice(1); let i = index">
           <span class="rank-num">{{ i + 2 }}</span>
+
           <div class="c-details">
             <span class="c-name" [routerLink]="['/kandidaten', c.id]">{{ c.name }}</span>
 
-            <span class="c-list-link" [routerLink]="['/full-list', res.gremiumId]">
-              Liste: #{{ c.listenplatz }}
-            </span>
+            <!-- Wahllisten klickbar -->
+            <ng-container *ngIf="c.wahllisten?.length; else noList">
+              <div class="c-list-links">
+                <a
+                  class="c-list-link"
+                  *ngFor="let w of c.wahllisten"
+                  [routerLink]="['/wahlliste', w.id]"
+                >
+                  {{ w.listenname }}
+                </a>
+              </div>
+            </ng-container>
+            <ng-template #noList>
+              <span class="c-list-link">Keine Wahlliste</span>
+            </ng-template>
           </div>
+
           <span class="c-pct">{{ c.matchPercentage }}%</span>
+
+          <!-- Profil-Link bleibt -->
           <a class="full-list-link" [routerLink]="['/kandidaten', c.id]">🔗</a>
         </div>
       </div>
