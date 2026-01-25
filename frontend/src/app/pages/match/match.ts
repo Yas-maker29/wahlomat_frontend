@@ -4,6 +4,19 @@ import { RouterModule } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { WaehlerService } from '../../services/WaehlerService';
 
+interface WahllisteKurzAntwort {
+  id: string;        // UUID kommt als string aus dem JSON
+  listenname: string;
+}
+
+interface MatchKandidat {
+  id: string;
+  name: string;
+  matchPercentage: number;
+  wahllisten: WahllisteKurzAntwort[];
+  imageUrl: string;
+}
+
 @Component({
   selector: 'app-match',
   standalone: true,
@@ -12,7 +25,12 @@ import { WaehlerService } from '../../services/WaehlerService';
   styleUrls: ['./match.scss']
 } )
 export class MatchComponent implements OnInit {
-  allResults: any[] = [];
+  allResults: {
+    name: string;
+    gremiumId: string;
+    candidates: MatchKandidat[];
+  }[] = [];
+
   showEffects: boolean = true;
   isLoading: boolean = true;
   errorMessage: string | null = null;
@@ -47,7 +65,7 @@ export class MatchComponent implements OnInit {
               id: k.kandidatId,
               name: k.name,
               matchPercentage: k.prozent,
-              listenplatz: k.listenplatz || '-',
+              wahllisten: k.wahllisten ?? [],
               imageUrl: `http://localhost:8080/api/profil/kandidaten/${k.kandidatId}/profilbild`
             } ))
           }));
