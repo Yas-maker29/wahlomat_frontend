@@ -1,0 +1,77 @@
+<div class="auth-page">
+  <main class="auth-main">
+    <div class="auth-content profile-content">
+      <div class="profile-container">
+        <!-- Zeigt Ladehinweis an, solange Daten abgerufen werden -->
+        <div *ngIf="laden" class="loading-state">Lade Profil…</div>
+
+        <!-- Zeigt Fehlermeldung an, falls beim Laden etwas schiefgelaufen ist -->
+        <div *ngIf="fehler && !laden" class="error-state">{{ fehler }}</div>
+
+        <!-- Hauptinhalt des Profils – nur sichtbar, wenn Daten geladen wurden und kein Fehler vorliegt -->
+        <div *ngIf="profil && !laden && !fehler" class="profile-body">
+          <!-- Linker Bereich: Freitext des Kandidaten (nur lesbar) -->
+          <div class="info-section--left">
+            <div class="form-group">
+              <textarea readonly>{{ profil.text || 'Kein Freitext vorhanden' }}</textarea>
+            </div>
+          </div>
+
+          <!-- Rechter Bereich: Strukturierte Profildaten -->
+          <div class="profile-info-section">
+            <div class="form-group">
+              <label>Name</label>
+              <div class="click-edit">{{ profil.name }}</div>
+            </div>
+            <div class="form-group">
+              <label>Matrikelnummer</label>
+              <div class="click-edit">{{ profil.matrikelnummer || '–' }}</div>
+            </div>
+            <div class="form-group">
+              <label>Studiengang</label>
+              <div class="click-edit">{{ profil.studiengang || '–' }}</div>
+            </div>
+            <div class="form-group">
+              <label>Fachbereich</label>
+              <div class="click-edit">{{ profil.fachbereichName || '–' }}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin-spezifische Aktionen: Nur sichtbar, wenn Profil geladen ist -->
+        <div class="profile-actions" *ngIf="profil && !laden && !fehler">
+          <button class="btn btn-secondary" (click)="oeffneModal('freitext')">
+            Freitext loeschen
+          </button>
+          <button class="btn btn-danger" (click)="oeffneModal('kandidat')">
+            Kandidaten loeschen
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal zur Bestaetigung des Loeschens des Freitexts -->
+  <div class="modal-backdrop" *ngIf="zeigeModal && aktion === 'freitext'" (click)="schliesseModal()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="modal-title">Freitext loeschen?</div>
+      <div class="modal-text">Moechtest du den Freitext wirklich loeschen? Diese Aktion kann nicht rueckgaengig gemacht werden.</div>
+      <div class="modal-actions">
+        <button class="modal-btn cancel" (click)="schliesseModal()">Abbrechen</button>
+        <button class="modal-btn confirm" (click)="bestaetigeAktion()">Loeschen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal zur Bestaetigung des vollstaendigen Loeschens des Kandidaten -->
+  <div class="modal-backdrop" *ngIf="zeigeModal && aktion === 'kandidat'" (click)="schliesseModal()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="modal-title">Kandidaten loeschen?</div>
+      <div class="modal-text">Moechtest du diesen Kandidaten wirklich loeschen? Diese Aktion kann nicht rueckgaengig gemacht werden.</div>
+      <div class="modal-actions">
+        <button class="modal-btn cancel" (click)="schliesseModal()">Abbrechen</button>
+        <button class="modal-btn confirm" (click)="bestaetigeAktion()">Loeschen</button>
+      </div>
+    </div>
+  </div>
+</div>

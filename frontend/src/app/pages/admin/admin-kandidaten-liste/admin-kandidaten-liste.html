@@ -1,0 +1,45 @@
+<div class="page">
+  <div class="list-container">
+    <!-- Hauptueberschrift der Seite -->
+    <div class="page-header">
+      <h1>Kandidaten verwalten</h1>
+    </div>
+
+    <!-- Hinweistext fuer Administratoren: Erklaert die Interaktion mit der Liste -->
+    <div class="info-box">
+      <p>Klicke auf einen Kandidaten, um sein Profil anzuzeigen und zu bearbeiten.</p>
+    </div>
+
+    <!-- Suchfeld zur Filterung der Kandidatenliste nach Name oder Matrikelnummer -->
+    <div class="search-section">
+      <input
+        type="text"
+        [(ngModel)]="suchbegriff"
+        (input)="suche()"
+        placeholder="Suche nach Name oder Matrikelnummer…"
+        class="search-input"
+      />
+    </div>
+
+    <!-- Liste der gefilterten Kandidaten. Wird nur angezeigt, wenn Treffer vorhanden sind -->
+    <div class="list" *ngIf="gefilterteKandidaten.length > 0; else keineKandidaten">
+      <!-- Jeder Kandidat wird als klickbare Zeile dargestellt -->
+      <div
+        class="row"
+        *ngFor="let k of gefilterteKandidaten"
+        (click)="goToProfil(k.kandidatenId)"
+        role="button"
+        tabindex="0"
+      >
+        {{ k.vorname }} {{ k.nachname }}
+        <!-- Matrikelnummer in Klammern, falls vorhanden -->
+        <span class="matrikelnummer" *ngIf="k.matrikelnummer">({{ k.matrikelnummer }})</span>
+      </div>
+    </div>
+
+    <!-- Alternativansicht, falls keine Kandidaten gefunden wurden -->
+    <ng-template #keineKandidaten>
+      <div class="empty">Keine Kandidaten gefunden.</div>
+    </ng-template>
+  </div>
+</div>

@@ -48,6 +48,21 @@ export const routes: Routes = [
         .then(m => m.AdminWahllistenNeu),
     canActivate: [adminGuard]
   },
+  {
+    path: 'admin/kandidaten',
+    loadComponent: () =>
+      import('./pages/admin/admin-kandidaten-liste/admin-kandidaten-liste')
+        .then(m => m.AdminKandidatenListe),
+    canActivate: [adminGuard]
+  },
+
+  {
+    path: 'admin/kandidaten/:id',
+    loadComponent: () =>
+      import('./pages/admin/admin-kandidaten-profil/admin-kandidaten-profil')
+        .then(m => m.AdminKandidatenProfil),
+    canActivate: [adminGuard]
+  },
 
   {
     path: 'profil',
@@ -61,33 +76,24 @@ export const routes: Routes = [
       import('./pages/KandidatPublicProfil/kandidat-public-profil')
         .then(m => m.KandidatPublicProfil),
   },
-
   {
     path: 'wahllisten-kandidat',
     loadComponent: () =>
       import('./pages/wahllisten-kandidat/wahllisten-kandidat').then(m => m.WahllistenKandidatComponent),
     canActivate: [kandidatGuard]
   },
-
-
   {
     path: 'waehler',
     loadComponent: () =>
       import('./pages/waehler/waehler').then(m => m.WaehlerComponent)
   },
-
-
   {
     path: 'match',
     loadComponent: () =>
       import('./pages/match/match').then(m => m.MatchComponent)
   },
-
-
   {
     path: '**',
     redirectTo: ''
   }
-
-
 ];

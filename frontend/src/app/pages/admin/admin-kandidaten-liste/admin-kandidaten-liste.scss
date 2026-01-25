@@ -1,0 +1,106 @@
+// Aussenabstand der gesamten Seite
+.page {
+  padding: 24px;
+}
+
+// Weisse Hintergrundbox fuer den Inhalt – leicht transparent, weich gerahmt
+.list-container {
+  background-color: rgba(255, 255, 255, 0.92);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+// Stil der Hauptueberschrift
+.page-header h1 {
+  font-size: 1.7rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: #222;
+  padding: 0;
+}
+
+// Abstand unterhalb des Suchfelds
+.search-section {
+  margin-bottom: 24px;
+}
+
+// Gestaltung des Such-Eingabefelds
+.search-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 1rem;
+  box-sizing: border-box;
+  background: #fff;
+}
+
+// Container fuer die Kandidatenliste – vertikale Anordnung mit Abstand
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+// Einzelne Kandidatenzeile: klickbar, leicht transparenter Hintergrund
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.60);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  transition: background-color 0.2s;
+  cursor: pointer;
+}
+
+// Hover-Effekt: leicht dunkler transparenter Overlay
+.row:hover {
+  background-color: rgba(0, 0, 0, 0.035);
+}
+
+// Textformatierung fuer Namen und Zeileninhalt
+.name,
+.row {
+  font-weight: 600;
+  color: #222;
+  text-decoration: none;
+  display: block;
+}
+
+// Matrikelnummer – dezenter als der Name
+.matrikelnummer {
+  color: #666;
+  font-size: 0.9rem;
+  margin-left: 8px;
+}
+
+// Hinweis bei leerer Liste
+.empty {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.04);
+  opacity: 0.8;
+  text-align: center;
+  color: #666;
+  font-style: italic;
+}
+
+// Info-Box fuer Administratoren – gruener linker Balken (HTW-Farbe)
+.info-box {
+  background-color: rgba(255, 255, 255, 0.92);
+  border-left: 6px solid #6dbf2a;
+  padding: 16px 20px;
+  margin: 20px 0;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+// Text innerhalb der Info-Box
+.info-box p {
+  margin: 0;
+  color: #2b2b2b;
+}
