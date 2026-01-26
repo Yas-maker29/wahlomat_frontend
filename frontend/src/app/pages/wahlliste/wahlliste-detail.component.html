@@ -1,0 +1,63 @@
+<div class="page">
+
+  <!-- Loading / Error für Wahlliste -->
+  <div *ngIf="isLoading" class="status">
+    Wahlliste wird geladen…
+  </div>
+
+  <div *ngIf="errorMessage" class="status error">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Inhalt -->
+  <div *ngIf="!isLoading && wahlliste" class="card">
+    <h1 class="title">{{ wahlliste.listenname }}</h1>
+
+    <p class="meta">
+  <span>
+    <strong>Gremium:</strong> {{ wahlliste.gremiumName }}
+  </span>
+
+      <span *ngIf="wahlliste.fachbereichName" class="sep">•</span>
+
+      <span *ngIf="wahlliste.fachbereichName">
+    <strong>Fachbereich:</strong>
+        {{ wahlliste.fachbereichName.replace('FB', '').trim() }}
+  </span>
+    </p>
+
+
+    <!-- Kandidaten -->
+    <h2 class="section-title">Kandidaten</h2>
+
+    <div *ngIf="isKandidatenLoading" class="status">
+      Kandidaten werden geladen…
+    </div>
+
+    <div *ngIf="kandidatenError" class="status error">
+      {{ kandidatenError }}
+    </div>
+
+    <div *ngIf="!isKandidatenLoading && !kandidatenError">
+      <p *ngIf="kandidaten.length === 0" class="empty">
+        Keine Kandidaten in dieser Wahlliste.
+      </p>
+
+      <div *ngIf="kandidaten.length > 0" class="k-list">
+        <div class="k-item" *ngFor="let k of kandidaten">
+          <div class="k-name">
+            {{ k.vorname }} {{ k.nachname }}
+          </div>
+        </div>
+
+      </div>
+      <div class="footer-actions">
+        <button
+          class="back-btn"
+          routerLink="/match"
+        >
+          Zurück zu deinen Matches
+        </button>
+      </div>
+
+    </div>
