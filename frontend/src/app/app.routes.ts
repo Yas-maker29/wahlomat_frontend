@@ -93,6 +93,15 @@ export const routes: Routes = [
       import('./pages/match/match').then(m => m.MatchComponent)
   },
   {
+    path: 'wahlliste/:id',
+    loadComponent: () =>
+      import('./pages/wahlliste/wahlliste-detail.component')
+        .then(m => m.WahllisteDetailComponent)
+  },
+
+
+
+  {
     path: '**',
     redirectTo: ''
   }
