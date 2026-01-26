@@ -41,10 +41,10 @@
         <!-- Admin-spezifische Aktionen: Nur sichtbar, wenn Profil geladen ist -->
         <div class="profile-actions" *ngIf="profil && !laden && !fehler">
           <button class="btn btn-secondary" (click)="oeffneModal('freitext')">
-            Freitext loeschen
+            Freitext löschen
           </button>
           <button class="btn btn-danger" (click)="oeffneModal('kandidat')">
-            Kandidaten loeschen
+            Kandidaten löschen
           </button>
         </div>
       </div>
@@ -54,11 +54,11 @@
   <!-- Modal zur Bestaetigung des Loeschens des Freitexts -->
   <div class="modal-backdrop" *ngIf="zeigeModal && aktion === 'freitext'" (click)="schliesseModal()">
     <div class="modal" (click)="$event.stopPropagation()">
-      <div class="modal-title">Freitext loeschen?</div>
-      <div class="modal-text">Moechtest du den Freitext wirklich loeschen? Diese Aktion kann nicht rueckgaengig gemacht werden.</div>
+      <div class="modal-title">Freitext löschen?</div>
+      <div class="modal-text">Möchtest du den Freitext wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden.</div>
       <div class="modal-actions">
         <button class="modal-btn cancel" (click)="schliesseModal()">Abbrechen</button>
-        <button class="modal-btn confirm" (click)="bestaetigeAktion()">Loeschen</button>
+        <button class="modal-btn confirm" (click)="bestaetigeAktion()">Löschen</button>
       </div>
     </div>
   </div>
@@ -66,11 +66,11 @@
   <!-- Modal zur Bestaetigung des vollstaendigen Loeschens des Kandidaten -->
   <div class="modal-backdrop" *ngIf="zeigeModal && aktion === 'kandidat'" (click)="schliesseModal()">
     <div class="modal" (click)="$event.stopPropagation()">
-      <div class="modal-title">Kandidaten loeschen?</div>
-      <div class="modal-text">Moechtest du diesen Kandidaten wirklich loeschen? Diese Aktion kann nicht rueckgaengig gemacht werden.</div>
+      <div class="modal-title">Kandidaten löschen?</div>
+      <div class="modal-text">Möchtest du diesen Kandidaten wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden.</div>
       <div class="modal-actions">
         <button class="modal-btn cancel" (click)="schliesseModal()">Abbrechen</button>
-        <button class="modal-btn confirm" (click)="bestaetigeAktion()">Loeschen</button>
+        <button class="modal-btn confirm" (click)="bestaetigeAktion()">Löschen</button>
       </div>
     </div>
   </div>
