@@ -2,22 +2,31 @@
   <div *ngIf="isLoading" class="status-msg">Ergebnisse werden berechnet...</div>
   <div *ngIf="errorMessage" class="status-msg error">{{ errorMessage }}</div>
 
+  <h1 class="page-title" *ngIf="!isLoading && !errorMessage">
+    Deine 3 besten Matches für jedes Gremium
+  </h1>
+
   <div class="results-wrapper" *ngIf="!isLoading && !errorMessage">
     <div class="gremium-card" *ngFor="let res of allResults">
-      <h2 class="gremium-header">{{ res.name }}</h2>
+      <h2 class="gremium-header" [title]="res.name">{{ res.name }}</h2>
 
-      <!-- TOP Kandidat -->
+      
       <div class="top-candidate" *ngIf="res.candidates[0]">
-        <div class="rank-badge">1</div>
-
-        <div class="img-container">
-          <div class="img-box" [routerLink]="['/kandidaten', res.candidates[0].id]">
-            <img [src]="res.candidates[0].imageUrl" onerror="this.src='assets/img/default.png'">
+        <div class="img-box" [routerLink]="['/kandidaten', res.candidates[0].id]">
+         
+          <div class="rank-star">
+            <span>1</span>
           </div>
-
-          <div class="star-burst" *ngIf="showEffects">
-            <div class="star" *ngFor="let s of [1,2,3,4,5,6,7,8,9,10,11,12]"></div>
+          
+          <div class="stars-container">
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
           </div>
+          <img [src]="res.candidates[0].imageUrl" onerror="this.src='assets/img/default.png'">
         </div>
 
         <div class="text-box">
@@ -25,55 +34,28 @@
             {{ res.candidates[0].name }}
           </span>
 
-          <!-- Wahllisten klickbar -->
-          <ng-container *ngIf="res.candidates[0].wahllisten?.length; else noListTop">
-            <div class="list-links">
-              <a
-                class="list-info-link"
-                *ngFor="let w of res.candidates[0].wahllisten"
-                [routerLink]="['/wahlliste', w.id]"
-              >
-                Wahlliste: {{ w.listenname }}
-              </a>
-            </div>
-          </ng-container>
-          <ng-template #noListTop>
-            <span class="list-info-link">Keine Wahlliste</span>
-          </ng-template>
+          <div class="list-links" *ngIf="res.candidates[0].wahllisten?.length">
+            <button class="list-info-btn" *ngFor="let w of res.candidates[0].wahllisten">
+              {{ w.listenname }}
+            </button>
+          </div>
 
           <span class="pct">{{ res.candidates[0].matchPercentage }}% Übereinstimmung</span>
         </div>
       </div>
 
-      <!-- Weitere Kandidaten -->
       <div class="other-candidates-list">
         <div class="candidate-item" *ngFor="let c of res.candidates.slice(1); let i = index">
           <span class="rank-num">{{ i + 2 }}</span>
-
           <div class="c-details">
             <span class="c-name" [routerLink]="['/kandidaten', c.id]">{{ c.name }}</span>
-
-            <!-- Wahllisten klickbar -->
-            <ng-container *ngIf="c.wahllisten?.length; else noList">
-              <div class="c-list-links">
-                <a
-                  class="c-list-link"
-                  *ngFor="let w of c.wahllisten"
-                  [routerLink]="['/wahlliste', w.id]"
-                >
-                  {{ w.listenname }}
-                </a>
-              </div>
-            </ng-container>
-            <ng-template #noList>
-              <span class="c-list-link">Keine Wahlliste</span>
-            </ng-template>
+            <div class="c-list-links" *ngIf="c.wahllisten?.length">
+              <button class="c-list-btn" *ngFor="let w of c.wahllisten">
+                {{ w.listenname }}
+              </button>
+            </div>
           </div>
-
           <span class="c-pct">{{ c.matchPercentage }}%</span>
-
-          <!-- Profil-Link bleibt -->
-          <a class="full-list-link" [routerLink]="['/kandidaten', c.id]">🔗</a>
         </div>
       </div>
     </div>

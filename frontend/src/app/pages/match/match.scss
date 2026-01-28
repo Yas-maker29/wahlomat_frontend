@@ -1,169 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&display=swap');
+
 .match-page {
-  padding: 20px;
-  min-height: 90vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: #000;
+  height: 100vh; width: 100vw; display: flex; flex-direction: column;
+  padding: 15px; box-sizing: border-box; overflow: hidden; background: transparent;
+}
 
-  .status-msg { font-size: 1.5rem; font-weight: bold; &.error { color: red; } }
+.page-title {
+  color: #000; font-family: 'Montserrat', sans-serif; font-size: 1.8rem;
+  font-weight: 900; text-align: center; margin: 5px 0 15px; flex-shrink: 0;
+}
 
-  .results-wrapper {
-    display: flex;
-    gap: 25px;
-    padding: 20px;
-    width: 100%;
-    height: 85vh;
-    overflow-x: auto;
-    align-items: stretch;
-    &::-webkit-scrollbar { height: 8px; }
-    &::-webkit-scrollbar-thumb { background: #0093BA; border-radius: 10px; }
-  }
+.results-wrapper {
+  display: flex; gap: 20px; width: 100%; height: 100%;
+  flex-direction: row; overflow-x: auto; overflow-y: hidden;
+  align-items: flex-start; padding-bottom: 10px;
 }
 
 .gremium-card {
-  flex: 1;
-  min-width: 350px;
-  max-width: 450px;
-  background: linear-gradient(135deg, rgba(0, 147, 186, 0.85) 0%, rgba(255, 215, 0, 0.85) 100%);
-  border: 3px solid rgba(0, 0, 0, 0.2);
-  backdrop-filter: blur(10px);
-  border-radius: 30px;
-  padding: 30px;
+  flex: 0 0 350px; display: flex; flex-direction: column;
+  background: linear-gradient(135deg, rgba(80, 136, 240, 0.85) 0%, rgba(218, 196, 89, 0.85) 100%);
+  border: 3px solid rgba(0, 0, 0, 0.2); backdrop-filter: blur(10px);
+  border-radius: 25px; padding: 20px; height: 78vh; max-height: 800px;
+}
+
+.gremium-header {
+  font-size: 1.3rem; text-align: center; margin-bottom: 15px;
+  font-weight: 900; border-bottom: 2px solid rgba(0, 0, 0, 0.1); padding-bottom: 10px;
+}
+
+
+.top-candidate { text-align: center; margin-bottom: 20px; }
+
+.img-box {
+  width: 140px; height: 140px; margin: 0 auto 15px;
+  border-radius: 20px; border: 4px solid #000; position: relative; background: #fff;
+}
+
+.img-box img { width: 100%; height: 100%; object-fit: cover; border-radius: 16px; z-index: 2; position: relative; }
+
+
+.rank-star {
+  position: absolute;
+  top: -15px;
+  left: -15px;
+  width: 45px;
+  height: 45px;
+  background: gold;
+  z-index: 10;
   display: flex;
-  flex-direction: column;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-  transition: all 0.3s ease;
-
-  &:hover {
-    transform: translateY(-40px);
-    border-color: rgba(0, 0, 0, 0.5);
-    background: linear-gradient(135deg, rgba(0, 147, 186, 0.95) 0%, rgba(255, 215, 0, 0.95) 100%);
-  }
-
-  .gremium-header {
-    font-size: 1.6rem;
-    text-align: center;
-    margin-bottom: 25px;
-    font-weight: 800;
-    border-bottom: 2px solid rgba(0, 0, 0, 0.15);
-    padding-bottom: 15px;
-    color: #000;
-  }
+  align-items: center;
+  justify-content: center;
+  
+  clip-path: polygon(50% 0%, 65% 15%, 85% 15%, 85% 35%, 100% 50%, 85% 65%, 85% 85%, 65% 85%, 50% 100%, 35% 85%, 15% 85%, 15% 65%, 0% 50%, 15% 35%, 15% 15%, 35% 15%);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
 }
 
-.top-candidate {
-  text-align: center;
-  margin-bottom: 30px;
-  position: relative;
-
-  .rank-badge {
-    position: absolute; top: -10px; left: 20px; 
-    background: #000; color: #FFD700;
-    width: 45px; height: 45px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-weight: 900; font-size: 1.3rem; z-index: 10;
-  }
-
-  .img-container {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    margin-bottom: 15px;
-  }
-
-  .img-box {
-    width: 200px; height: 200px; border-radius: 20px;
-    overflow: hidden; border: 5px solid #000;
-    z-index: 5; cursor: pointer;
-    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
-    img { width: 100%; height: 100%; object-fit: cover; }
-  }
-
-  .text-box {
-    .name { display: block; font-size: 1.3rem; font-weight: 800; color: #000; cursor: pointer; }
-    .list-info-link { 
-      display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 5px; 
-      color: rgba(0, 0, 0, 0.7); cursor: pointer;
-      &:hover { text-decoration: underline; color: #000; }
-    }
-    .pct { font-weight: 700; background: rgba(255, 255, 255, 0.3); padding: 3px 12px; border-radius: 15px; color: #000; }
-  }
+.rank-star span {
+  color: #000;
+  font-weight: 900;
+  font-size: 1.4rem;
+  font-family: 'Montserrat', sans-serif;
 }
 
-.other-candidates-list {
-  flex-grow: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-
-  .candidate-item {
-    display: flex; align-items: center; gap: 15px;
-    background: rgba(255, 255, 255, 0.25);
-    padding: 12px 18px; border-radius: 15px;
-    border: 1px solid rgba(0, 0, 0, 0.05);
-    .rank-num { font-weight: 900; opacity: 0.6; color: #000; }
-    .c-details {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      .c-name { font-weight: 700; color: #000; cursor: pointer; }
-      .c-list-link { 
-        font-size: 0.8rem; font-weight: 500; opacity: 0.8; color: #000; cursor: pointer;
-        &:hover { text-decoration: underline; opacity: 1; }
-      }
-    }
-    .c-pct { font-weight: 800; color: #000; }
-    .full-list-link { text-decoration: none; color: #000; font-weight: bold; }
-  }
+.top-candidate .name {
+  display: block; font-size: 1.8rem; font-weight: 900; color: #000;
+  margin-bottom: 8px; line-height: 1.2;
 }
 
-.star-burst { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.list-info-btn {
+  background: #000; color: #fff; border: none; padding: 5px 15px;
+  border-radius: 20px; font-size: 0.85rem; font-weight: 700; margin-bottom: 10px;
+}
+
+.pct {
+  font-weight: 800; background: rgba(255, 255, 255, 0.5);
+  padding: 4px 12px; border-radius: 15px; font-size: 0.9rem;
+}
+
+
+.candidate-item {
+  display: flex; align-items: center; gap: 12px;
+  background: rgba(255, 255, 255, 0.25); padding: 10px 15px;
+  border-radius: 15px; margin-bottom: 8px;
+}
+
+.rank-num { font-weight: 900; font-size: 1.4rem; color: #000; opacity: 0.7; min-width: 30px; }
+
+.c-name { font-weight: 800; font-size: 1.25rem; color: #000; display: block; }
+
+.c-list-btn {
+  background: rgba(0, 0, 0, 0.08); border: 1px solid rgba(0, 0, 0, 0.15);
+  padding: 2px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 700;
+}
+
+.c-pct { font-weight: 900; font-size: 1.1rem; color: #000; margin-left: auto; }
+
+
+.stars-container { position: absolute; top: -15px; left: -15px; right: -15px; bottom: -15px; z-index: 1; }
 .star {
-  position: absolute; width: 18px; height: 18px; background: #000;
+  position: absolute; width: 18px; height: 18px; background: gold;
   clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
-  opacity: 0;
-  @for $i from 1 through 12 {
-    &:nth-child(#{$i}) {
-      $angle: ($i - 1) * 30deg;
-      animation: burst 1.5s ease-out forwards;
-      transform: rotate($angle) translateY(0);
-    }
-  }
+  opacity: 0; animation: star-animation 3s infinite ease-in-out;
+}
+.star:nth-child(1) { top: 0%; left: 50%; animation-delay: 0s; }
+.star:nth-child(2) { top: 50%; left: 100%; animation-delay: 0.5s; }
+.star:nth-child(3) { top: 100%; left: 50%; animation-delay: 1s; }
+.star:nth-child(4) { top: 50%; left: 0%; animation-delay: 1.5s; }
+.star:nth-child(5) { top: 10%; left: 90%; animation-delay: 2s; }
+.star:nth-child(6) { top: 90%; left: 10%; animation-delay: 2.5s; }
+
+@keyframes star-animation {
+  0%, 100% { transform: scale(0) rotate(0deg); opacity: 0; }
+  50% { transform: scale(1.3) rotate(180deg); opacity: 1; }
 }
 
-@keyframes burst {
-  0% { transform: rotate(var(--r)) translateY(0); opacity: 1; }
-  100% { transform: rotate(var(--r)) translateY(-160px); opacity: 0; }
-}
-
-@for $i from 1 through 12 { .star:nth-child(#{$i}) { --r: #{($i - 1) * 30}deg; } }
-
-@media (max-width: 768px) {
-  .match-page {
-    padding: 10px;
-    
-    .results-wrapper {
-      flex-direction: column; 
-      height: auto;           
-      overflow-x: visible;    
-      align-items: center;    
-      gap: 20px;
-    }
-  }
-
-  .gremium-card {
-    width: 100%;           
-    min-width: unset;    
-    max-width: 100%;
-    margin-bottom: 15px;
-    padding: 20px;          
-  }
-
-  .top-candidate {
-    .img-box {
-      width: 150px;        
-      height: 150px;
-    }
-  }
+@media (max-width: 767px) {
+  .match-page { overflow-y: auto; height: auto; }
+  .results-wrapper { flex-direction: column; align-items: center; }
+  .gremium-card { width: 100%; height: auto; min-height: 500px; margin-bottom: 20px; }
 }
