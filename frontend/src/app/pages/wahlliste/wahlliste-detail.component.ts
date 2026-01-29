@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
+import { AuthService } from '../../services/auth.service';
+
 
 
 
@@ -44,9 +46,13 @@ export class WahllisteDetailComponent implements OnInit {
   private wahllisteApiUrl = 'http://localhost:8080/api/wahlliste';
   private kandidatenApiUrl = 'http://localhost:8080/api/wahllisten';
 
+  kandidatHatBewertet = false;
+  private readonly apiBase = 'http://localhost:8080';
+
   constructor(
     private route: ActivatedRoute,
-    private http: HttpClient
+    private http: HttpClient,
+    private auth: AuthService
   ) {}
 
 
@@ -59,7 +65,7 @@ export class WahllisteDetailComponent implements OnInit {
       this.isLoading = false;
       return;
     }
-
+    this.checkBewertungenFinal();
     this.loadWahlliste(id);
   }
 
@@ -106,6 +112,22 @@ export class WahllisteDetailComponent implements OnInit {
           this.isKandidatenLoading = false;
         }
       });
+  }
+
+  private checkBewertungenFinal(): void {
+    const kandidatId = this.auth.getId();
+    if (!kandidatId) return;
+
+    this.http.get<any[]>(`${this.apiBase}/bewertungen/kandidat/${kandidatId}`).subscribe({
+      next: (rows) => {
+        const list = rows ?? [];
+        this.kandidatHatBewertet = list.length > 0;
+      },
+      error: () => {
+        // Bei Fehler lieber nicht sperren (sonst ist UI evtl. grundlos blockiert)
+        this.kandidatHatBewertet = false;
+      }
+    });
   }
 }
 

@@ -1,9 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-
 import { AuthService } from '../../services/auth.service';
 import { WahllistenKandidatService, WahllisteDto } from '../../services/wahllisten-kandidat.service';
+import { HttpClient } from '@angular/common/http';
+
 
 @Component({
   selector: 'app-wahllisten-kandidat',
@@ -24,10 +25,13 @@ export class WahllistenKandidatComponent implements OnInit {
   // dropdown filter
   selectedGremium: string = 'Alle';
   gremien: string[] = ['Alle'];
+  kandidatHatBewertet = false;
+  private readonly apiBase = 'http://localhost:8080';
 
   constructor(
     private auth: AuthService,
-    private service: WahllistenKandidatService
+    private service: WahllistenKandidatService,
+    private http: HttpClient
   ) {}
 
   ngOnInit(): void {
@@ -37,6 +41,8 @@ export class WahllistenKandidatComponent implements OnInit {
       this.errorMsg = 'Nicht eingeloggt: Kandidaten-ID fehlt.';
       return;
     }
+
+    this.checkBewertungenFinal(kandidatId);
 
     // 1) alle Wahllisten laden
     this.service.getAlleWahllisten().subscribe({
@@ -115,6 +121,7 @@ export class WahllistenKandidatComponent implements OnInit {
   hinzufuegen(w: WahllisteDto): void {
     const kandidatId = this.auth.getId();
     if (!kandidatId) return;
+    if (this.kandidatHatBewertet) return;
 
     this.errorMsg = '';
 
@@ -134,6 +141,7 @@ export class WahllistenKandidatComponent implements OnInit {
   loeschen(w: WahllisteDto): void {
     const kandidatId = this.auth.getId();
     if (!kandidatId) return;
+    if (this.kandidatHatBewertet) return;
 
     this.errorMsg = '';
 
@@ -194,6 +202,19 @@ export class WahllistenKandidatComponent implements OnInit {
 
         this.gremien = this.buildGremien(merged);
         this.wahllisten = merged;
+      }
+    });
+  }
+
+  private checkBewertungenFinal(kandidatId: string): void {
+    this.http.get<any[]>(`${this.apiBase}/bewertungen/kandidat/${kandidatId}`).subscribe({
+      next: (rows) => {
+        const list = rows ?? [];
+        this.kandidatHatBewertet = list.length > 0;
+      },
+      error: () => {
+        // Wenn Backend-Check fehlschlägt: lieber nicht sperren, damit Seite nutzbar bleibt
+        this.kandidatHatBewertet = false;
       }
     });
   }
