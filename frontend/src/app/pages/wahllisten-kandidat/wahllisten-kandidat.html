@@ -14,6 +14,10 @@
       </select>
     </div>
 
+    <div *ngIf="kandidatHatBewertet" class="info">
+      Du hast deine Aussagen bereits bewertet. Änderungen an Wahllisten sind nicht mehr möglich.
+    </div>
+
     <div *ngIf="loading" class="info">Lade Wahllisten…</div>
 
     <div *ngIf="!loading && errorMsg" class="error">
@@ -38,14 +42,14 @@
 
         <div class="card-right">
           <button
-            *ngIf="!istEingetragen(w.id)"
+            *ngIf="!kandidatHatBewertet && !istEingetragen(w.id)"
             class="btn btn-add"
             (click)="hinzufuegen(w)">
             Hinzufügen
           </button>
 
           <button
-            *ngIf="istEingetragen(w.id)"
+            *ngIf="!kandidatHatBewertet && istEingetragen(w.id)"
             class="btn btn-delete"
             (click)="loeschen(w)">
             Entfernen
