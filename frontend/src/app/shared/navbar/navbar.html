@@ -15,7 +15,7 @@
 
       <ng-container *ngIf="istNichtEingeloggt()">
         <a routerLink="/login" (click)="isMenuOpen = false">Login</a>
-        <a routerLink="/register" (click)="isMenuOpen = false">Registrieren</a>
+
       </ng-container>
 
       <ng-container *ngIf="!istNichtEingeloggt() && !istAdmin() && !istKandidat()">
@@ -24,15 +24,11 @@
 
       <ng-container *ngIf="istKandidat()">
         <a routerLink="/profil" (click)="isMenuOpen = false">Profil</a>
-        <a routerLink="/voting" (click)="isMenuOpen = false">Aussagen bewerten</a>
-        <a routerLink="/wahllisten-kandidat" (click)="isMenuOpen = false">Wahllisten verwalten</a>
         <button class="btn-logout" type="button" (click)="logout(); isMenuOpen = false">Logout</button>
       </ng-container>
 
       <ng-container *ngIf="istAdmin()">
         <a routerLink="/admin" (click)="isMenuOpen = false">Admin</a>
-        <a routerLink="/admin/aussagen" (click)="isMenuOpen = false">Aussagen verwalten</a>
-        <a routerLink="/admin/wahllisten" (click)="isMenuOpen = false">Wahllisten verwalten</a>
         <button class="btn-logout" type="button" (click)="logout(); isMenuOpen = false">Logout</button>
       </ng-container>
     </nav>
