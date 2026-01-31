@@ -2,35 +2,37 @@
   <div class="container">
     <div class="logo" routerLink="/" style="cursor: pointer;">HTWahl-O-Mat</div>
 
-    <button class="menu-toggle" (click)="toggleMenu()" type="button" *ngIf="!isMenuOpen">
+    @if (!isMenuOpen) {
+    <button class="menu-toggle" (click)="toggleMenu()" type="button">
       <span class="bar"></span>
       <span class="bar"></span>
       <span class="bar"></span>
     </button>
-
+    }
     <nav class="nav" [class.active]="isMenuOpen">
-      <button class="close-menu" (click)="isMenuOpen = false" type="button" *ngIf="isMenuOpen">&times;</button>
-
+      @if (isMenuOpen) {
+      <button class="close-menu" (click)="isMenuOpen = false" type="button">&times;</button>
+      }
       <a routerLink="/" (click)="isMenuOpen = false">Startseite</a>
 
-      <ng-container *ngIf="istNichtEingeloggt()">
+      @if (istNichtEingeloggt()) {
         <a routerLink="/login" (click)="isMenuOpen = false">Login</a>
 
-      </ng-container>
+      }
 
-      <ng-container *ngIf="!istNichtEingeloggt() && !istAdmin() && !istKandidat()">
+      @if (!istNichtEingeloggt() && !istAdmin() && !istKandidat()) {
         <a routerLink="/waehler" (click)="isMenuOpen = false">Wahl-O-Mat starten</a>
-      </ng-container>
+      }
 
-      <ng-container *ngIf="istKandidat()">
+      @if (istKandidat()) {
         <a routerLink="/profil" (click)="isMenuOpen = false">Profil</a>
         <button class="btn-logout" type="button" (click)="logout(); isMenuOpen = false">Logout</button>
-      </ng-container>
+      }
 
-      <ng-container *ngIf="istAdmin()">
+      @if (istAdmin()) {
         <a routerLink="/admin" (click)="isMenuOpen = false">Admin</a>
         <button class="btn-logout" type="button" (click)="logout(); isMenuOpen = false">Logout</button>
-      </ng-container>
+      }
     </nav>
   </div>
 </header>

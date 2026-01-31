@@ -5,6 +5,10 @@ import { AuthService } from '../../services/auth.service';
 import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FachbereichService, Fachbereich } from '../../services/fachbereich.service';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatSelectModule } from '@angular/material/select';
+import { MatOptionModule } from '@angular/material/core';
+
 
 
 @Component({
@@ -12,7 +16,7 @@ import { FachbereichService, Fachbereich } from '../../services/fachbereich.serv
   standalone: true,
   templateUrl: './profil.html',
   styleUrls: ['./profil.scss'],
-  imports: [RouterLink, FormsModule, CommonModule]
+  imports: [RouterLink, FormsModule, CommonModule ,MatFormFieldModule, MatSelectModule, MatOptionModule]
 })
 export class ProfilComponent implements OnInit {
   firstName = '';
@@ -23,6 +27,9 @@ export class ProfilComponent implements OnInit {
   fachbereiche: Fachbereich[] = [];
   ausgewaehlterFachbereich: Fachbereich | null = null;
   fachbereichGespeichert = false;
+  compareFb = (a: Fachbereich | null, b: Fachbereich | null) =>
+    a?.id === b?.id;
+
 
 
   studiengangInput = '';
