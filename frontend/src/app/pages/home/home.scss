@@ -270,3 +270,52 @@
 
 
 
+.container2 {
+  background: rgba(255, 255, 255, 0.55) !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.22) !important;
+
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+
+  border-radius: 18px !important;
+}
+
+
+.container2 h1,
+.container2 h2 {
+  color: #111 !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+
+.container2 .btn {
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.14);
+  border-radius: 12px !important;
+}
+
+
+.hint {
+  color: rgba(0, 0, 0, 0.85) !important;
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+
+.info-link {
+  color: rgba(0, 0, 0, 0.7) !important;
+}
+
+.info-link:hover {
+  color: rgba(0, 0, 0, 0.95) !important;
+}
+
+
+
+@media (max-width: 600px) {
+  .container2 {
+    padding: 28px !important;
+  }
+}
+
+
