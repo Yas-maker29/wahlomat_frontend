@@ -145,23 +145,26 @@
           </div>
 
           <!-- Fachbereich rechts unter Matrikelnummer -->
-          <div class="form-group">
+          <div class="form-group fachbereich-group">
             <label>Fachbereich</label>
 
-            <select
-              class="fachbereich-select"
-              [(ngModel)]="ausgewaehlterFachbereich"
-              [disabled]="fachbereichGespeichert"
-            >
-              <option [ngValue]="null">Bitte wählen…</option>
-              <option *ngFor="let fb of fachbereiche" [ngValue]="fb">
-                {{ fb.name }}
-              </option>
-            </select>
+            <mat-form-field appearance="outline" class="fachbereich-field">
+              <mat-select
+                placeholder="Bitte wählen…"
+                [(ngModel)]="ausgewaehlterFachbereich"
+                [disabled]="fachbereichGespeichert"
+                [compareWith]="compareFb"
+                panelClass="fachbereich-panel"
+              >
+                <mat-option *ngFor="let fb of fachbereiche" [value]="fb">
+                  {{ fb.name }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
 
             <button
               *ngIf="!fachbereichGespeichert"
-              class="btn btn-secondary"
+              class="btn btn-secondary fachbereich-save"
               type="button"
               (click)="openSaveConfirm('fachbereich')"
               [disabled]="!ausgewaehlterFachbereich"
@@ -169,6 +172,10 @@
               Speichern
             </button>
           </div>
+
+
+
+
 
         </div>
       </div>
