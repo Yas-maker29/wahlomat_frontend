@@ -3,12 +3,15 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { WahllistenStoreService, GremiumAntwort, FachbereichAntwort } from '../../../../services/wahllisten-store.service';
+import {MatFormFieldModule} from '@angular/material/form-field';
+import {MatSelectModule} from '@angular/material/select';
+import {MatOptionModule} from '@angular/material/core';
 
 
 @Component({
   selector: 'app-admin-wahllisten-neu',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, MatFormFieldModule, MatSelectModule, MatOptionModule],
   templateUrl: './admin-wahllisten-neu.html',
   styleUrls: ['./admin-wahllisten-neu.scss']
 })
@@ -93,21 +96,9 @@ export class AdminWahllistenNeu implements OnInit {
 
   // Wird aufgerufen, sobald im Dropdown ein Fachbereich gewählt wird
   onFachbereichChange(): void {
-    if (!this.fachbereich?.id) return;
-
-    // GET /api/fachbereiche/{id}
-    this.store.holeFachbereich(this.fachbereich.id).subscribe({
-      next: (fb) => {
-        // falls du wirklich “den echten” aus dem Backend setzen willst:
-        this.fachbereich = fb;
-      },
-      error: () => {
-        this.messageType = 'error';
-        this.message = 'Ausgewählter Fachbereich konnte nicht geladen werden.';
-        this.fachbereich = null;
-      }
-    });
+    // absichtlich leer
   }
+
 
   speichern(): void {
     if (!this.name.trim() || !this.gremium) {

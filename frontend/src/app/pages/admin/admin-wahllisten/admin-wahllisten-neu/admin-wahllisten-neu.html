@@ -16,28 +16,44 @@
     placeholder="z.B. Liste 1" beispiel fuer Admin was eine gueltige eingabe ist-->
 
     <label class="label">Gremium</label>
-    <select [(ngModel)]="gremium" (ngModelChange)="onGremiumChange()">
-      <option [ngValue]="null">Bitte auswählen</option>
 
-      <option *ngFor="let g of gremien" [ngValue]="g">
-        {{ g.name }}
-        <span *ngIf="g.fachbereichName"> ({{ g.fachbereichName }})</span>
-      </option>
-    </select>
+    <mat-form-field appearance="outline" class="filter-field">
+      <mat-select
+        [(value)]="gremium"
+        (selectionChange)="onGremiumChange()"
+        [panelClass]="'filter-panel'"
+      >
+        <mat-option [value]="null">Bitte auswählen</mat-option>
+
+        <mat-option *ngFor="let g of gremien" [value]="g">
+          {{ g.name }}<span *ngIf="g.fachbereichName"> ({{ g.fachbereichName }})</span>
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
 
     <!-- Neuer Dropdown: nur sichtbar bei Fachbereichsrat oder Fachschaftsrat -->
-    <div *ngIf="showFachbereichDropdown()" class="row">
+
+    <div *ngIf="showFachbereichDropdown()" class="field-group">
+
       <label class="label">Fachbereich</label>
 
-      <select class="input"
-              [(ngModel)]="fachbereich"
-              (ngModelChange)="onFachbereichChange()">
-        <option [ngValue]="null">Bitte auswählen</option>
-        <option *ngFor="let fb of fachbereiche" [ngValue]="fb">
-          {{ fb.name }}
-        </option>
-      </select>
+      <mat-form-field appearance="outline" class="filter-field full-width">
+        <mat-select
+          [(value)]="fachbereich"
+          (selectionChange)="onFachbereichChange()"
+          [panelClass]="'filter-panel'"
+        >
+          <mat-option [value]="null">Bitte auswählen</mat-option>
+
+          <mat-option *ngFor="let fb of fachbereiche" [value]="fb">
+            {{ fb.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
     </div>
+
 
     <!--eine schleife welche gremien anzeigt temporer dur let g,
     durch auswahl wird gremium in ngvalue an ts uebergeben,{ g } zeigt gremium an-->

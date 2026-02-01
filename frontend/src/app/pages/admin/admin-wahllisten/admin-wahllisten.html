@@ -12,24 +12,44 @@
 
   <!-- Filterbereich zur Einschränkung der angezeigten Wahllisten -->
   <div class="filters" *ngIf="wahllisten.length > 0">
+
     <!-- Filter nach Gremium -->
     <div class="filter-item">
       <label>Gremium</label>
-      <select [(ngModel)]="selectedGremiumName" (ngModelChange)="onGremiumChange()">
-        <option value="">Alle</option>
-        <option *ngFor="let g of getGremienOptions()" [value]="g">{{ g }}</option>
-      </select>
+
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-select
+          [(value)]="selectedGremiumName"
+          (selectionChange)="onGremiumChange()"
+          [panelClass]="'filter-panel'"
+        >
+          <mat-option value="">Alle</mat-option>
+          <mat-option *ngFor="let g of getGremienOptions()" [value]="g">
+            {{ g }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
     </div>
 
-    <!-- Fachbereich-Filter: nur relevant für Fachbereichsrat / Fachschaftsrat -->
+    <!-- Fachbereich-Filter -->
     <div class="filter-item" *ngIf="showFachbereichFilter()">
       <label>Fachbereich</label>
-      <select [(ngModel)]="selectedFachbereichName" (ngModelChange)="onFachbereichChange()">
-        <option value="">Alle</option>
-        <option *ngFor="let fb of getFachbereichOptions()" [value]="fb">{{ fb }}</option>
-      </select>
+
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-select
+          [(value)]="selectedFachbereichName"
+          (selectionChange)="onFachbereichChange()"
+          [panelClass]="'filter-panel'"
+        >
+          <mat-option value="">Alle</mat-option>
+          <mat-option *ngFor="let fb of getFachbereichOptions()" [value]="fb">
+            {{ fb }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
     </div>
-  </div>
+
+  </div> <!-- filters HIER schließen -->
 
   <!-- Hinweis: Keine Wahllisten für Auswahl -->
   <div class="info-box" *ngIf="wahllisten.length > 0 && grouped.length === 0">

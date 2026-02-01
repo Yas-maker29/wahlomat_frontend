@@ -4,6 +4,9 @@ import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { WahllistenStoreService, WahllisteResponse, KandidatListenDto }
   from '../../../services/wahllisten-store.service';
+import {MatFormFieldModule} from '@angular/material/form-field';
+import {MatSelectModule} from '@angular/material/select';
+import {MatOptionModule} from '@angular/material/core';
 
 
 type GremiumGroup = {
@@ -15,7 +18,7 @@ type GremiumGroup = {
 @Component({/*macht aus der ts-klasse angular komponente*/
   selector: 'app-admin-wahllisten',/*selector ist der name der component, die angular einließt*/
   standalone: true,/*macht component selbstaendig(gibt ihr alles was sie braucht*/
-  imports: [CommonModule, RouterLink, FormsModule],/*macht bestimmte Funktionen im HTML möglich, z. B. eine Schleife*/
+  imports: [CommonModule, RouterLink, FormsModule, MatFormFieldModule, MatSelectModule, MatOptionModule],/*macht bestimmte Funktionen im HTML möglich, z. B. eine Schleife*/
   templateUrl: './admin-wahllisten.html',/*zeigt component den weg zur html-datei*/
   styleUrls: ['./admin-wahllisten.scss']/*git den weg zu css*/
 })

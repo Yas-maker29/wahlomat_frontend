@@ -31,7 +31,7 @@
 
 .admin-card {
   // Halbtransparenter Hintergrund fuer den Glas-Effekt
-  background: rgba(44, 44, 44, 0.5);
+  background: rgba(255, 255, 255, 0.55);
   backdrop-filter: blur(15px);
   -webkit-backdrop-filter: blur(15px);
   border: 1px solid rgba(68, 68, 68, 0.5);
@@ -40,7 +40,7 @@
   padding: 40px;
   width: 100%;
   max-width: 600px;
-  color: #f0f0f0; // Standard-Textfarbe hell
+  color: #000000; // Standard-Textfarbe
   position: relative;
   z-index: 1;
 }
@@ -53,7 +53,7 @@
 }
 
 .admin-header h1 {
-  color: #fff; // Helle Ueberschrift fuer helles Design
+  color: #232222;
   margin-bottom: 30px;
   font-size: 2em;
   border-bottom: 2px solid rgba(255, 255, 255, 0.2);
@@ -68,12 +68,12 @@
 .admin-info, .admin-greeting {
   margin-bottom: 15px;
   font-size: 1.1em;
-  color: #e0e0e0; // Helle Textfarbe
+  color: #0e0b0b; // Helle Textfarbe
 }
 
 .admin-greeting {
   font-weight: bold;
-  color: #56b6f6; // Hellblaue Akzentfarbe
+  color: #101112; // Hellblaue Akzentfarbe
 }
 
 .btn-primary {
@@ -141,7 +141,7 @@ body.dark-mode .btn-primary:hover {
 
 /* Responsive Design für die Admin-Seite */
 @media (max-width: 768px) {
-  
+
   /* Hauptkarte der Admin-Seite für mobile Geräte anpassen */
   .admin-card {
     margin: 10px !important;
@@ -163,7 +163,7 @@ body.dark-mode .btn-primary:hover {
   }
 
   /* Admin-Informationen und Begrüßungstext zentrieren */
-  .admin-info, 
+  .admin-info,
   .admin-greeting {
     text-align: center !important;
     font-size: 1.1rem !important;
