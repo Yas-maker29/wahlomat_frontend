@@ -7,7 +7,7 @@ import { ThemeToggle } from '../../services/theme-toggle';
 @Component({
   selector: 'app-admin',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule ],
   templateUrl: './admin.html',
   styleUrls: ['./admin.scss']
 })

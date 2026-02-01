@@ -7,17 +7,76 @@
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
 }
 
+
+/*  Beste Variante (Chrome/Safari neu): mat-form-field, das ein geöffnetes mat-select enthält */
+:host ::ng-deep mat-form-field.filter-field:has(mat-select.mat-mdc-select-opened),
+.mdc-notched-outline__leading,
+:host ::ng-deep mat-form-field.filter-field:has(mat-select.mat-mdc-select-opened),
+.mdc-notched-outline__notch,
+:host ::ng-deep mat-form-field.filter-field:has(mat-select.mat-mdc-select-opened),
+.mdc-notched-outline__trailing {
+  border-color: #6dbf2a !important;
+}
+
+:host ::ng-deep mat-form-field.filter-field:has(mat-select.mat-mdc-select-opened),
+.mdc-text-field--outlined {
+  box-shadow: 0 0 0 2px rgba(109, 191, 42, 0.25) !important;
+}
+
+/*  Fallback: wenn :has nicht supported ist ->  Fokus immer grün */
+:host ::ng-deep mat-form-field.filter-field.mat-focused
+.mdc-notched-outline__leading,
+:host ::ng-deep mat-form-field.filter-field.mat-focused
+.mdc-notched-outline__notch,
+:host ::ng-deep mat-form-field.filter-field.mat-focused
+.mdc-notched-outline__trailing {
+  border-color: #6dbf2a !important;
+}
+
+:host ::ng-deep mat-form-field.filter-field
+.mdc-notched-outline__leading,
+:host ::ng-deep mat-form-field.filter-field
+.mdc-notched-outline__notch,
+:host ::ng-deep mat-form-field.filter-field
+.mdc-notched-outline__trailing {
+  border-color: rgba(0, 0, 0, 0.19) !important;
+}
+/* mat-select Hintergrund wie normales Input-Feld */
+
+:host ::ng-deep mat-form-field.filter-field
+.mdc-text-field--outlined {
+  background-color: #ffffff !important; /* wie "Name der Wahlliste" */
+}
+
+/* optional: Hover NICHT grau */
+:host ::ng-deep mat-form-field.filter-field
+.mdc-text-field--outlined:hover {
+  background-color: #ffffff !important;
+}
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+
+
+
 h1 {
   font-size: 1.7rem;
   font-weight: 700;
   margin-bottom: 18px;
-  padding: 10px 14px;
   color: #222;
-  background-color: rgba(0, 0, 0, 0.19);
-  border-radius: 12px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-}
 
+  /* KEIN Hintergrund */
+  background: none;
+  border: none;
+  padding: 0;
+}
 .form {
   display: flex;/*aktiviert flexbox*/
   flex-direction: column;/*Elemente untereinander*/
@@ -86,4 +145,10 @@ button {/* Gilt für alle button in dieser Komponente */
   margin-bottom: 8px;
 
   border: 1px solid rgba(0, 0, 0, 0.14);
+}
+.fachbereich-row {
+  background: transparent;   /* gleicher Hintergrund wie Karte */
+  border: none;               /* kein extra Rahmen */
+  padding: 0;                 /* kein Box-Gefühl */
+  margin-bottom: 8px;
 }
