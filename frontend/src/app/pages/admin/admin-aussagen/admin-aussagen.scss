@@ -259,7 +259,7 @@
 
 // Inhalt des Modals
 .modal-content {
-  background: rgba(44, 44, 44, 0.9); // Dunkler Hintergrund mit Transparenz
+  background: rgba(255, 255, 255, 60); // Dunkler Hintergrund mit Transparenz
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   padding: 20px;
@@ -267,7 +267,7 @@
   box-shadow: 0 4px 12px rgba(0,0,0,0.5);
   text-align: center;
   max-width: 400px;
-  color: #f0f0f0;
+  color: #434242;
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
