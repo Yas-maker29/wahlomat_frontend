@@ -34,16 +34,16 @@
 // Karte fuer die Aussagenverwaltung
 .admin-card {
   // Halbtransparenter Hintergrund fuer Glas-Effekt
-  background: rgba(44, 44, 44, 0.5);
+  background: rgba(255, 255, 255, 0.60);
   backdrop-filter: blur(15px);
   -webkit-backdrop-filter: blur(15px);
-  border: 1px solid rgba(68, 68, 68, 0.5);
+  border: 1px solid rgba(68, 68, 68, 0);
   box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
   border-radius: 15px;
   padding: 40px;
   width: 100%;
   max-width: 800px; // Maximalbreite fuer bessere Lesbarkeit
-  color: #f0f0f0; // Helle Textfarbe
+  color: #000000; // Helle Textfarbe
   position: relative;
   z-index: 1;
 }
@@ -52,12 +52,12 @@
 .admin-card h1 {
   font-size: 2rem;
   margin-bottom: 10px;
-  color: #fff; // Weiße Farbe fuer Kontrast
+  color: #434242; // Weiße Farbe fuer Kontrast
 }
 
 // Stil fuer den Informations-Text unter der Ueberschrift
 .admin-card .info-text {
-  color: #e0e0e0; // Helle Graufarbe
+  color: #434242; // Helle Graufarbe
   margin-bottom: 30px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1); // Duenne Trennlinie
   padding-bottom: 15px;
@@ -197,18 +197,19 @@
   padding: 10px 15px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 4px;
-  background-color: rgba(255, 255, 255, 0.05);
+  background-color: rgba(255, 255, 255, 0.6);
+
   transition: background-color 0.2s ease;
 }
 
 .aussage-item:hover {
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(255, 255, 255, 0);
 }
 
 // Stil fuer den Text der Aussage
 .aussage-text {
   flex-grow: 1; // Nimmt den verfuegbaren Platz ein
-  color: #f0f0f0;
+  color: #434242;
 }
 
 // Container fuer Loesch-Buttons (falls spaeter mehrere Aktionen kommen)
@@ -235,7 +236,7 @@
 // Nachricht, wenn keine Aussagen vorhanden sind
 .no-aussagen {
   text-align: center;
-  color: #b0b0b0;
+  color: #434242;
   padding: 20px;
   border: 1px dashed rgba(255, 255, 255, 0.2);
   border-radius: 4px;
