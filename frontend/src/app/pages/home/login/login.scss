@@ -54,24 +54,33 @@
   padding: 50px;
   display: flex;
   flex-direction: column;
-  background: rgba(44, 44, 44, 0.5);
+  background: rgba(225, 225, 225, 0.60);
   backdrop-filter: blur(15px);
   -webkit-backdrop-filter: blur(15px);
-  border: 1px solid rgba(68, 68, 68, 0.5);
+  border: 1px solid rgba(68, 68, 68, 0.2);
   box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
   border-radius: 15px;
 }
+/* Labels für Login / Register */
+.login-form-container label,
+.register-form-container label {
+  color: #434242;        /* oder #f0f0f0 bei dunkler Box */
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: block;
+}
+
 
 .login-form-container h2,
 .register-form-container h2 {
   font-size: 2rem;
-  color: #f0f0f0;
+  color: #434242;
   margin-bottom: 30px;
   text-align: center;
 }
 
 .text-light {
-  color: #e0e0e0;  /* Hellgrau – gut lesbar auf dunklem Hintergrund */
+  color: #434242;  /* Hellgrau – gut lesbar auf dunklem Hintergrund */
 }
 
 /* Vertical Strips/Cards Section */
@@ -246,7 +255,7 @@ body.dark-mode .strip-item {
 /* Allgemeine Fehlermeldungen (Server oder Formular) */
 .login-form-container .error {
   color: #ff4d4f; /* Alarm-Rot */
-  background-color: rgba(255, 77, 79, 0.1);
+
   padding: 5px 10px;
   border-radius: 5px;
   font-weight: 600;
