@@ -54,24 +54,27 @@
   padding: 50px;
   display: flex;
   flex-direction: column;
-  background: rgba(44, 44, 44, 0.5);
+  background: rgba(225, 225, 225, 0.60);
   backdrop-filter: blur(15px);
   -webkit-backdrop-filter: blur(15px);
-  border: 1px solid rgba(68, 68, 68, 0.5);
+  border: 1px solid rgba(68, 68, 68, 0.1);
   box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
   border-radius: 15px;
 }
 
+
+
+
 .login-form-container h2,
 .register-form-container h2 {
   font-size: 2rem;
-  color: #f0f0f0;
+  color: #434242;
   margin-bottom: 30px;
   text-align: center;
 }
 
 .text-light {
-  color: #e0e0e0;  /* Hellgrau – gut lesbar auf dunklem Hintergrund */
+  color: #434242;  /* Hellgrau – gut lesbar auf dunklem Hintergrund */
 }
 
 /* Vertical Strips/Cards Section */
@@ -216,7 +219,7 @@ body.dark-mode .strip-item {
 /* Allgemeine Fehlermeldungen (Server oder Formular) */
 .register-form-container .error {
   color: #ff4d4f; /* Alarm-Rot */
-  background-color: rgba(255, 77, 79, 0.1);
+
   padding: 5px 10px;
   border-radius: 5px;
   font-weight: 600;
@@ -234,7 +237,7 @@ body.dark-mode .strip-item {
 /* Input Feld Fehler-Rahmen */
 .register-form-container input.ng-invalid.ng-touched {
   border-color: #ff4d4f !important;
-  background-color: rgba(255, 77, 79, 0.05);
+
 }
 
 /* Label rot + Ausrufezeichen */
@@ -242,7 +245,7 @@ body.dark-mode .strip-item {
   position: relative;
   display: inline-block;
   font-weight: 600;
-  color: #f0f0f0; /* Standard Label Farbe */
+  color: #434242; /* Standard Label Farbe */
   margin-bottom: 5px;
 }
 
