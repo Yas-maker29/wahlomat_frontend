@@ -88,7 +88,17 @@ export class Home implements OnInit {
 
     this.fachbereichService.getAlleFachbereiche().subscribe({
       next: (data) => {
-        this.fachbereiche = data;
+        this.fachbereiche = data
+          .map(fb => {
+            // Zahl aus dem Namen ziehen (z.B. "Fachbereich 3 – Informatik")
+            const match = fb.name.match(/(\d+)/);
+            const nr = match ? Number(match[1]) : null;
+
+            return { ...fb, nummer: nr };
+          })
+          .filter(fb => fb.nummer !== null && fb.nummer >= 1 && fb.nummer <= 5)
+          .sort((a, b) => (a.nummer ?? 0) - (b.nummer ?? 0));
+
         this.loading = false;
       },
       error: () => {
@@ -97,6 +107,7 @@ export class Home implements OnInit {
       }
     });
   }
+
 
   openPopup() {
     //  Extra-Schutz: selbst wenn jemand irgendwie klickt, Popup bleibt zu
