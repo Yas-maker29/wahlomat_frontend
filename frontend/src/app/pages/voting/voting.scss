@@ -162,6 +162,15 @@
   font-size: 0.9rem;
 }
 
+/* Tooltip hell wie Glass-Cards */
+.help-button .tooltip-text {
+  background: rgba(255, 255, 255, 0.95);
+  color: #111;
+  border: 1px solid rgba(0,0,0,0.12);
+  box-shadow: 0 14px 40px rgba(0,0,0,0.18);
+  backdrop-filter: blur(10px);
+}
+
 .help-button:hover .tooltip-text {
   visibility: visible;
   opacity: 1;
@@ -220,6 +229,14 @@
   pointer-events: none;
 }
 
+.modal-backdrop .mini-confirm {
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.modal-backdrop .mini-confirm-title {
+  color: #111;
+  font-weight: 700;
+}
 
 .modal-backdrop{
   position: fixed;
