@@ -82,12 +82,15 @@
 
 .points-tooltip {
   position: absolute;
-  top: 100%;
-  left: 50%;
-  transform: translateX(-50%);
+  top: calc(100% + 10px);
+
+  /* ✅ nach links öffnen statt zentriert */
+  right: 0;
+  left: auto;
+  transform: none;
 
   width: 240px;
-  max-width: 90vw;
+  max-width: min(240px, calc(100vw - 24px));
 
   background: #1f1f1f;
   color: #ffffff;
@@ -102,7 +105,11 @@
   visibility: hidden;
   transition: opacity 0.25s ease;
   z-index: 10000;
+
+  /* optional nicer: falls ganz oben scroll */
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
 }
+
 
 .help-button:hover + .points-tooltip,
 .points-display-body:hover .points-tooltip {
@@ -296,15 +303,18 @@
     gap: 1rem;
   }
 
+  /* ✅ bleibt FIXED – nicht relative */
   .points-display-body {
-    position: relative !important;
-    top: auto !important;
-    right: auto !important;
-    width: 100%;
-    max-width: 350px;
-    margin: 1rem auto;
-    justify-content: center;
-    z-index: 100 !important;
+    position: fixed !important;
+    top: 95px !important;     /* damit es nicht unter navbar hängt */
+    right: 12px !important;
+    left: auto !important;
+    width: auto !important;
+    max-width: calc(100vw - 24px);
+    padding: 8px 10px !important;
+    font-size: 0.85rem !important;
+    gap: 10px !important;
+    z-index: 9999 !important;
   }
 
   .rating-circles {
@@ -312,5 +322,8 @@
     flex-wrap: wrap;
   }
 
-  .circle { width: 24px; height: 24px; }
+  .circle {
+    width: 24px;
+    height: 24px;
+  }
 }
