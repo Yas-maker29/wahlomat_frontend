@@ -41,23 +41,6 @@
   gap: 8px;/*gleichmaesiger abstand*/
 }
 
-.row {
-
-  margin-bottom: 6px;
-  display: flex;/*horizontale Anordnung*/
-  align-items: center;/*zentriert*/
-  justify-content: space-between;
-
-  padding: 12px 14px;/*innenabstand*/
-  border-radius: 10px;/*abgerundete ecken*/
-
-  background-color: rgba(255, 255, 255, 0.60);   /*hellgrauer hintergrund*/
-  border: 1px solid rgba(255, 255, 255, 0.95);      /*jede liste hat eine abgrenzung*/
-
-
-}
-
-
 
 .name {/*name der wahlliste*/
   font-weight: 600;/*dickere schrift*/
@@ -82,7 +65,7 @@ button {/*gilt fuer alle butten dieser seite*/
   border: none;/*sehen einheitlich aus, egal welcher browser verwendet wird*/
   border-radius: 10px;/*runde ecken*/
   cursor: pointer;/*mauszeiger wird zur hand,wenn auf button geht*/
-  padding: 10px 14px;/*Innenabstand des Buttons*/
+  padding: 6px 10px;/*Innenabstand des Buttons*/
 }
 
 .btn-primary {/*hebt den butten neue Wahlliste erstellen deutlicher hervor*/
@@ -91,7 +74,7 @@ button {/*gilt fuer alle butten dieser seite*/
 
 .btn-danger {/*beschreibung des loeschen-button*/
   background-color: #d9534f;   /* Rot */
-  color: rgba(255, 255, 255, 0.67);/*textfarbe*/
+  color:#ffffff; /*textfarbe*/
   font-weight: 600;/*halbfett*/
 
   border: none;/*ohne rand*/
@@ -163,10 +146,6 @@ button {/*gilt fuer alle butten dieser seite*/
   background: rgba(74, 74, 74, 0.84);
   color: #ffffff;
   font-weight: 700;
-}
-
-.modal-btn.cancel:hover {
-  background: #3a3a3a;
 }
 
 
@@ -241,9 +220,6 @@ button {/*gilt fuer alle butten dieser seite*/
   text-shadow: 0 1px 2px rgba(255, 255, 255, 0.61);
 }
 
-
-
-
 .gremium-box {
   margin-bottom: 14px;
   padding: 12px 14px;
@@ -259,19 +235,24 @@ button {/*gilt fuer alle butten dieser seite*/
   border-bottom: 1px solid rgba(0, 0, 0, 0.08);
 }
 
-.liste-row {
-  position: relative;
-  display: flex;
+.row {
+  margin-bottom: 6px;
+  display: grid; /* damit der Löschen-Button bei langen Namen nie überlappt */
+  grid-template-columns: 1fr auto;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 10px 0;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  gap: 12px;
+
+  padding: 12px 14px;
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.60);
+  border: 1px solid rgba(255, 255, 255, 0.95);
 }
 
-.liste-row:last-child {
-  border-bottom: none;
+/* Button darf nicht umbrechen, wenn links viel Text steht */
+.row > .btn-danger {
+  white-space: nowrap;
 }
+
 
 .liste-btn {
   flex: 1;
@@ -320,22 +301,31 @@ button {/*gilt fuer alle butten dieser seite*/
   padding-left: 16px;
 }
 .kandidat-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
   gap: 12px;
   padding: 6px 0;
 }
 
-.kandidat-row span {
-  flex: 1;
-}
-
-.kandidat-row .btn-danger {
+.kandidat-row > .btn-danger {
   white-space: nowrap;
 }
-.row-wrap {
-  margin-bottom: 8px;
+
+/* Zweizeilige Darstellung */
+.kandidat-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
 }
 
+.k-name {
+  font-weight: 600;
+}
+
+.k-mat {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
 
