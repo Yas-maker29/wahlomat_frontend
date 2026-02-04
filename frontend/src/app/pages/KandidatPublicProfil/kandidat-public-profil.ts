@@ -34,7 +34,7 @@ export class KandidatPublicProfil implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private http: HttpClient
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id');
@@ -46,7 +46,19 @@ export class KandidatPublicProfil implements OnInit {
     }
 
     this.kandidatId = id;
-    this.profileImage = `${this.kandidatBase}/${id}/profilbild`;
+
+    // Profilbild URL vom Backend laden (JSON)
+    this.http.get<any>(`${this.kandidatBase}/${id}/profilbild`).subscribe({
+      next: (res) => {
+        if (res && res.ok && res.url) {
+          this.profileImage = res.url;
+        }
+      },
+      error: () => {
+        // Fallback oder Standardbild
+        this.profileImage = '';
+      }
+    });
 
     const name$ = this.http.get<NameDto>(`${this.kandidatBase}/${id}/name`).pipe(
       map(d => `${d?.vorname ?? ''} ${d?.nachname ?? ''}`.trim() || '—'),
