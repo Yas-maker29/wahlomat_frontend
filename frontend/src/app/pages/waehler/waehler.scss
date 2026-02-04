@@ -2,7 +2,6 @@
    Bewertungsseite Styles
    ========================================================================== */
 
-/* Hauptbereich der Seite – zentriert den Inhalt vertikal und horizontal */
 .auth-main {
   display: flex;
   justify-content: center;
@@ -10,14 +9,12 @@
   min-height: 100vh;
 }
 
-/* Container fuer den gesamten Seiteninhalt */
 .wahl-container {
   max-width: 900px;
   width: 100%;
   padding: 2rem;
 }
 
-/* Seitentitel – grosse, fette Schrift */
 .page-title {
   color: black;
   font-size: 2.5rem;
@@ -25,13 +22,11 @@
   margin-bottom: 1rem;
 }
 
-/* Heller Text fuer besondere Elemente */
 .text-light {
   color: black;
   font-weight: 750;
 }
 
-/* Kopfzeile – enthaelt Titel und Punkteanzeige */
 .page-header {
   display: flex;
   justify-content: center;
@@ -40,10 +35,9 @@
 }
 
 /* ==========================================================================
-   Punkteanzeige (weisse Box rechts)
+   Punkteanzeige
    ========================================================================== */
 
-/* Punkteanzeige – fixed positioniert rechts oben (auf Desktop) */
 .points-display-body {
   position: fixed;
   top: 160px;
@@ -66,13 +60,11 @@
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
 }
 
-/* Container fuer den Fragezeichen-Button */
 .help-button-container {
   display: flex;
   align-items: center;
 }
 
-/* Fragezeichen-Button – kreisfoermig, farbig */
 .help-button {
   width: 28px;
   height: 28px;
@@ -88,17 +80,11 @@
   cursor: help;
 }
 
-/* ==========================================================================
-   Tooltip – erscheint beim Hover ueber dem Fragezeichen
-   ========================================================================== */
-
-/* Tooltip-Box – schwarz, zentriert unter der Punktebox */
 .points-tooltip {
   position: absolute;
   top: 100%;
   left: 50%;
   transform: translateX(-50%);
-  margin-top: 0;
 
   width: 240px;
   max-width: 90vw;
@@ -115,10 +101,9 @@
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.25s ease;
-  z-index: 10000; /* Hoher Z-Index für Vordergrund */
+  z-index: 10000;
 }
 
-/* Hover-Effekt – Tooltip wird sichtbar beim Hover ueber ? oder gesamte Box */
 .help-button:hover + .points-tooltip,
 .points-display-body:hover .points-tooltip {
   opacity: 1;
@@ -126,15 +111,13 @@
 }
 
 /* ==========================================================================
-   Aussagen-Liste
+   Aussagen
    ========================================================================== */
 
-/* Liste aller Aussagen – Abstand nach oben */
 .aussagen-liste {
   margin-top: 2rem;
 }
 
-/* Einzelne Aussage-Box – weiss, abgerundet, mit Schatten */
 .aussage {
   background: rgba(255, 255, 255, 0.6);
   backdrop-filter: blur(10px);
@@ -144,24 +127,17 @@
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
 }
 
-/* Aussagen-Titel – groessere Schrift */
 .aussage h3 {
   font-size: 1.4rem;
   margin-bottom: 1rem;
 }
 
-/* ==========================================================================
-   Bewertungskreise
-   ========================================================================== */
-
-/* Container fuer die 10 Bewertungskreise */
 .rating-circles {
   display: flex;
   gap: 15px;
   margin-bottom: 1rem;
 }
 
-/* Einzelner Kreis – leerer Kreis */
 .circle {
   width: 30px;
   height: 30px;
@@ -170,7 +146,6 @@
   cursor: pointer;
 }
 
-/* Gefuellter Kreis – wenn Punkte vergeben wurden */
 .circle.rated {
   background-color: var(--color-primary);
   border-color: var(--color-primary);
@@ -180,7 +155,6 @@
    Buttons
    ========================================================================== */
 
-/* Container fuer die Buttons unter den Aussagen */
 .buttons-container {
   display: flex;
   justify-content: center;
@@ -192,28 +166,95 @@
    Meldungen
    ========================================================================== */
 
-/* Allgemeine Meldung – Abstand und abgerundete Ecken */
 .message {
   margin-bottom: 1rem;
   padding: 0.75rem 1rem;
   border-radius: 8px;
 }
 
-/* Erfolgsmeldung – gruener Hintergrund, dunkelgruene Schrift */
 .message.success {
   background: #d4edda;
   color: #155724;
 }
 
+.message.error {
+  background: #f8d7da;
+  color: #721c24;
+}
+
 /* ==========================================================================
-   Responsive Design
+   Modal (zentriert, wie euer Design)
    ========================================================================== */
 
-/* Tablet-Ansicht */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.mini-modal {
+  width: min(460px, 92vw);
+  border-radius: 16px;
+  padding: 16px 18px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+}
+
+.mini-modal.glass {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(10px);
+}
+
+.mini-modal-title {
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: #111;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.mini-modal-body {
+  text-align: center;
+  color: #111;
+  font-weight: 650;
+}
+
+.mini-modal-sub {
+  margin-top: 6px;
+  opacity: 0.85;
+  font-weight: 600;
+}
+
+.mini-modal-actions {
+  margin-top: 14px;
+  display: flex;
+  justify-content: center;
+}
+
+.mini-btn {
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 26px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mini-ok {
+  background: var(--color-primary);
+  color: white;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
 @media (max-width: 992px) {
-  .page-title {
-    font-size: 2rem;
-  }
+  .page-title { font-size: 2rem; }
 
   .points-display-body {
     top: 120px;
@@ -228,18 +269,9 @@
     font-size: 0.9rem;
   }
 
-  .aussage {
-    padding: 1.5rem;
-  }
-
-  .aussage h3 {
-    font-size: 1.2rem;
-  }
-
-  .circle {
-    width: 26px;
-    height: 26px;
-  }
+  .aussage { padding: 1.5rem; }
+  .aussage h3 { font-size: 1.2rem; }
+  .circle { width: 26px; height: 26px; }
 
   .buttons-container {
     flex-direction: column;
@@ -253,7 +285,6 @@
   }
 }
 
-/* Mobile-Ansicht */
 @media (max-width: 768px) {
   .page-title {
     font-size: 1.8rem;
@@ -269,32 +300,11 @@
     position: relative !important;
     top: auto !important;
     right: auto !important;
-    left: auto !important;
-    bottom: auto !important;
     width: 100%;
     max-width: 350px;
     margin: 1rem auto;
-    padding: 12px 20px;
     justify-content: center;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
     z-index: 100 !important;
-  }
-
-  .points-tooltip {
-    width: 280px;
-    font-size: 0.9rem;
-    padding: 8px 12px;
-    z-index: 10000 !important;
-  }
-
-  .aussage {
-    padding: 1.2rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .aussage h3 {
-    font-size: 1.1rem;
-    line-height: 1.4;
   }
 
   .rating-circles {
@@ -302,81 +312,5 @@
     flex-wrap: wrap;
   }
 
-  .circle {
-    width: 24px;
-    height: 24px;
-  }
-
-  .text-light {
-    font-size: 0.95rem;
-  }
-
-  .buttons-container {
-    flex-direction: column;
-    align-items: center;
-    gap: 0.8rem;
-  }
-
-  .buttons-container button {
-    width: 100%;
-    max-width: 300px;
-    padding: 0.9rem;
-    font-size: 1rem;
-  }
-
-  .message {
-    padding: 0.6rem 0.9rem;
-    font-size: 0.9rem;
-  }
-}
-
-/* Sehr kleine Mobile-Geraete */
-@media (max-width: 480px) {
-  .page-title {
-    font-size: 1.6rem;
-  }
-
-  .points-display-body {
-    padding: 10px 16px;
-    font-size: 0.85rem;
-    max-width: 300px;
-    z-index: 100 !important;
-  }
-
-  .points-text,
-  .points-value {
-    font-size: 0.85rem;
-  }
-
-  .help-button {
-    width: 22px;
-    height: 22px;
-    font-size: 0.8rem;
-  }
-
-  .aussage {
-    padding: 1rem;
-  }
-
-  .aussage h3 {
-    font-size: 1rem;
-  }
-
-  .rating-circles {
-    gap: 8px;
-  }
-
-  .circle {
-    width: 22px;
-    height: 22px;
-  }
-
-  .text-light {
-    font-size: 0.9rem;
-  }
-
-  .buttons-container button {
-    padding: 0.8rem;
-    font-size: 0.95rem;
-  }
+  .circle { width: 24px; height: 24px; }
 }

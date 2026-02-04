@@ -1,3 +1,19 @@
+<!-- Overlimit Modal -->
+<div class="modal-backdrop" *ngIf="showLimitModal">
+  <div class="mini-modal glass">
+    <div class="mini-modal-title">Zu viele Punkte</div>
+
+    <div class="mini-modal-body">
+      <div>{{ limitTitle }}</div>
+      <div class="mini-modal-sub">{{ limitSub }}</div>
+    </div>
+
+    <div class="mini-modal-actions">
+      <button class="mini-btn mini-ok" (click)="closeLimitModal()">OK</button>
+    </div>
+  </div>
+</div>
+
 <!-- Hauptbereich der Bewertungsseite -->
 <main class="auth-main">
   <div class="wahl-container">
@@ -8,36 +24,34 @@
 
       <!-- Punkteanzeige mit Tooltip -->
       <div class="points-display-body">
-        <!-- Anzeige der bisher verwendeten Punkte -->
         <span class="points-text">genutzte Punkte:</span>
         <span class="points-value">{{ genutztePunkte }} / {{ maxGesamtPunkte }}</span>
 
-        <!-- Fragezeichen-Button fuer Tooltip -->
         <div class="help-button-container">
           <div class="help-button">?</div>
         </div>
 
-        <!-- Infotext, der beim Hover ueber das Fragezeichen erscheint -->
         <div class="points-tooltip">
-          Dies ist die Abstimmungsseite. Sie haben maximal 30 Punkte, wählen Sie weise!
+          Sie können maximal {{ maxGesamtPunkte }} Punkte vergeben.
         </div>
       </div>
     </div>
 
     <!-- Erfolgsmeldung nach dem Speichern -->
     <div *ngIf="saveSuccessMessage" class="message success">
-      {{ saveSuccessMessage }} – Ihre Antworten sind nun endgültig gespeichert.
+      {{ saveSuccessMessage }}
     </div>
 
-    <!-- Liste aller Aussagen, die der Benutzer bewerten kann -->
-    <div class="aussagen-liste">
+    <!-- Fehler -->
+    <div *ngIf="saveErrorMessage" class="message error">
+      {{ saveErrorMessage }}
+    </div>
 
-      <!-- Einzelne Aussage, Darstellung erfolgt dynamisch durch *ngFor -->
+    <!-- Liste aller Aussagen -->
+    <div class="aussagen-liste">
       <div class="aussage" *ngFor="let item of statements">
-        <!-- Inhalt der Aussage -->
         <h3>{{ item.inhalt }}</h3>
 
-        <!-- Bewertungskreise von 1 bis 10 -->
         <div class="rating-circles">
           <div
             *ngFor="let punkt of [1,2,3,4,5,6,7,8,9,10]"
@@ -47,16 +61,14 @@
           </div>
         </div>
 
-        <!-- Aktuell zugewiesene Punkte pro Aussage -->
         <b class="text-light">
           Aktuelle Punktzahl: {{ item.punktzahl }} / 10
         </b>
       </div>
     </div>
 
-    <!-- Buttons unter allen Aussagen -->
+    <!-- Buttons -->
     <div class="buttons-container">
-      <!-- Abbrechen-Button mit Link zur Startseite -->
       <button
         routerLink="/"
         class="btn btn-success reset-button"
@@ -64,7 +76,6 @@
         Abbrechen
       </button>
 
-      <!-- Speichern-Button fuer die Bewertung -->
       <button
         class="btn btn-primary save-button"
         (click)="speichernBewertung()">
