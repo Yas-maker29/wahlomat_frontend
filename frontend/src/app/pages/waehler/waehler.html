@@ -2,26 +2,29 @@
 <main class="auth-main">
   <div class="wahl-container">
 
-    <!-- Kopfzeile der Seite mit Titel und Punkteübersicht -->
+    <!-- Kopfzeile der Seite mit Titel und Punkteuebersicht -->
     <div class="page-header">
-      <h1 class="page-title">Aussage bewerten</h1>
+      <h1 class="page-title">Aussagen bewerten</h1>
 
+      <!-- Punkteanzeige mit Tooltip -->
       <div class="points-display-body">
         <!-- Anzeige der bisher verwendeten Punkte -->
         <span class="points-text">genutzte Punkte:</span>
         <span class="points-value">{{ genutztePunkte }} / {{ maxGesamtPunkte }}</span>
 
-        <!-- Tooltip zur Erklärung des Punktesystems -->
+        <!-- Fragezeichen-Button fuer Tooltip -->
         <div class="help-button-container">
-          <div class="help-button">
-            ?
-            <span class="tooltip-text">
-                Dies ist die Abstimmungsseite. Sie haben maximal 30 Punkte, wählen Sie weise!
-              </span>
-          </div>
+          <div class="help-button">?</div>
+        </div>
+
+        <!-- Infotext, der beim Hover ueber das Fragezeichen erscheint -->
+        <div class="points-tooltip">
+          Dies ist die Abstimmungsseite. Sie haben maximal 30 Punkte, wählen Sie weise!
         </div>
       </div>
     </div>
+
+    <!-- Erfolgsmeldung nach dem Speichern -->
     <div *ngIf="saveSuccessMessage" class="message success">
       {{ saveSuccessMessage }} – Ihre Antworten sind nun endgültig gespeichert.
     </div>
@@ -30,10 +33,11 @@
     <div class="aussagen-liste">
 
       <!-- Einzelne Aussage, Darstellung erfolgt dynamisch durch *ngFor -->
-      <div class="aussage" *ngFor="let item of statements; let index = index">
+      <div class="aussage" *ngFor="let item of statements">
+        <!-- Inhalt der Aussage -->
         <h3>{{ item.inhalt }}</h3>
 
-        <!-- Bewertungskreise von 1 bis 3-->
+        <!-- Bewertungskreise von 1 bis 10 -->
         <div class="rating-circles">
           <div
             *ngFor="let punkt of [1,2,3,4,5,6,7,8,9,10]"
@@ -44,13 +48,15 @@
         </div>
 
         <!-- Aktuell zugewiesene Punkte pro Aussage -->
-        <b class="text-light">Aktuelle Punktzahl: {{ item.punktzahl }} / 10</b>
+        <b class="text-light">
+          Aktuelle Punktzahl: {{ item.punktzahl }} / 10
+        </b>
       </div>
-
     </div>
 
     <!-- Buttons unter allen Aussagen -->
     <div class="buttons-container">
+      <!-- Abbrechen-Button mit Link zur Startseite -->
       <button
         routerLink="/"
         class="btn btn-success reset-button"
@@ -58,6 +64,7 @@
         Abbrechen
       </button>
 
+      <!-- Speichern-Button fuer die Bewertung -->
       <button
         class="btn btn-primary save-button"
         (click)="speichernBewertung()">
@@ -65,5 +72,5 @@
       </button>
     </div>
 
-  </div> <!-- Ende wahl-container -->
+  </div>
 </main>
