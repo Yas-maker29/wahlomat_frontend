@@ -143,14 +143,15 @@ export class WahllistenKandidatComponent implements OnInit {
     // Kandidaten laden
     this.service.getKandidatenFuerWahlliste(wahllisteId).subscribe({
       next: (kandidaten: KandidatListenDto[]) => {
-        this.kandidaten = kandidaten;
+        this.kandidaten = kandidaten
+          .slice() // Kopie, damit Originaldaten nicht verändert werden
+          .sort((a, b) =>
+            a.nachname.localeCompare(b.nachname, 'de', { sensitivity: 'base' })
+          );
+
         this.kandidatenLaden = false;
       },
-      error: () => {
-        this.errorMsg = 'Fehler beim Laden der Kandidaten.';
-        this.kandidatenLaden = false;
-        this.geoeffneteWahllisteId = null;
-      }
+
     });
   }
 
