@@ -44,6 +44,7 @@ export class AdminKandidatenProfil implements OnInit {
     this.laden = true;
     this.fehler = null;
 
+
     this.adminService.getKandidatProfil(this.kandidatId).subscribe({
       next: (profil) => {
         this.profil = profil;
@@ -55,6 +56,11 @@ export class AdminKandidatenProfil implements OnInit {
         console.error('Fehler beim Laden des Profils:', err);
       }
     });
+  }
+
+  // Navigiert zurück zur Kandidatenliste (Kandidaten verwalten)
+  zurueckZurListe(): void {
+    this.router.navigate(['/admin/kandidaten']);
   }
 
   // Loescht den gesamten Kandidaten und leitet zur Kandidatenliste zurück
