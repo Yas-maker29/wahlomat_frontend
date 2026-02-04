@@ -1,5 +1,20 @@
+<!-- Overlimit Modal (statt "localhost:4200" Alert) -->
+<div class="modal-backdrop" *ngIf="showLimitModal">
+  <div class="mini-modal glass">
+    <div class="mini-modal-title">Zu viele Punkte</div>
 
+    <div class="mini-modal-body">
+      <div>{{ limitTitle }}</div>
+      <div class="mini-modal-sub">{{ limitSub }}</div>
+    </div>
 
+    <div class="mini-modal-actions">
+      <button class="mini-btn mini-ok" (click)="closeLimitModal()">OK</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Modal -->
 <div class="modal-backdrop" *ngIf="showConfirm">
   <div class="mini-confirm">
     <div class="mini-confirm-title">Bewertung speichern?</div>
@@ -14,21 +29,21 @@
 <!-- Hauptteil mit den Aussagen -->
 <main class="voting-page-main">
   <div class="voting-content">
+
     <div class="page-header">
       <h1 class="page-title">Aussagen bewerten</h1>
-    </div>
 
-    <div class="points-sticky" [class.compact]="compactPoints">
-      <div class="points-display-body" [class.compact]="compactPoints">
+      <!-- ✅ Punkteanzeige wie beim Wähler (fixed rechts + tooltip) -->
+      <div class="points-display-body">
         <span class="points-text">genutzte Punkte:</span>
         <span class="points-value">{{ genutztePunkte }} / {{ maxGesamtPunkte }}</span>
 
         <div class="help-button-container">
-          <div class="help-button">?
-            <span class="tooltip-text">
-          Sie können bis zu {{ maxGesamtPunkte }} Punkte vergeben. Speichern ist endgültig.
-        </span>
-          </div>
+          <div class="help-button">?</div>
+        </div>
+
+        <div class="points-tooltip">
+          Sie können maximal {{ maxGesamtPunkte }} Punkte vergeben. Speichern ist endgültig.
         </div>
       </div>
     </div>
@@ -44,7 +59,6 @@
       </p>
     </div>
 
-
     <div *ngIf="saveSuccessMessage" class="message success">
       {{ saveSuccessMessage }}
     </div>
@@ -52,31 +66,32 @@
     <div *ngIf="saveErrorMessage" class="message error">
       {{ saveErrorMessage }}
     </div>
-    <!-- hier alle Aussagen aufgelistet -->
+
+    <!-- Aussagen -->
     <div *ngFor="let item of statements; let index = index" class="glass-card aussage-item">
       <div class="aussage-title">{{ item.inhalt }}</div>
-      <!-- 10 Kreise für Punkte -->
+
       <div class="rating-circles">
-        <div *ngFor="let punkt of [1,2,3,4,5,6,7,8,9,10]" class="circle" [class.rated]="punkt <= item.punktzahl" (click)="bewerteAussage(item, punkt)"></div>
+        <div *ngFor="let punkt of [1,2,3,4,5,6,7,8,9,10]"
+             class="circle"
+             [class.rated]="punkt <= item.punktzahl"
+             (click)="bewerteAussage(item, punkt)">
+        </div>
       </div>
-      <!-- aktuell vergebene Punkte -->
+
       <b class="text-light">Aktuelle Punktzahl: {{ item.punktzahl }} / 10</b>
     </div>
-    <!-- unten Buttons zum Speichern/Zurücksetzen -->
+
+    <!-- Buttons -->
     <div *ngIf="buttonsVisible" class="buttons-container">
-      <!-- <button class="btn btn-primary save-button"
-              [class.disabled-button]="!darfSpeichern"
-              [attr.disabled]="!darfSpeichern ? '' : null"
-              (click)="speichereBewertung()">Bewertung speichern</button> -->
-
-              <button class="btn btn-primary save-button"
-        [disabled]="bewertungFinal"
-        (click)="speichereBewertung()">
-  Bewertung speichern
-</button>
-
+      <button class="btn btn-primary save-button"
+              [disabled]="bewertungFinal"
+              (click)="speichereBewertung()">
+        Bewertung speichern
+      </button>
 
       <button class="btn btn-success reset-button" (click)="abbrechen()">Abbrechen</button>
     </div>
+
   </div>
 </main>
