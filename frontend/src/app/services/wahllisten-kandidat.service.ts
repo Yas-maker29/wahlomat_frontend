@@ -4,6 +4,15 @@ import {HttpClient} from '@angular/common/http';
 import { catchError } from 'rxjs/operators';
 
 
+
+// Definiere das DTO für die Kandidaten, die vom Backend kommen
+export interface KandidatListenDto {
+  kandidatenId: string;
+  vorname: string;
+  nachname: string;
+  matrikelnummer: string;
+}
+
 export interface WahllisteDto {
   id: string;
   name: string;
@@ -76,6 +85,12 @@ export class WahllistenKandidatService {
       .post(`${this.baseUrl}/api/wahlliste/${wahllisteId}/kandidat/${kandidatId}`, {})
       .pipe(map(() => void 0));
   }
+  // ... in der WahllistenKandidatService Klasse
+
+  public getKandidatenFuerWahlliste(wahllisteId: string): Observable<KandidatListenDto[]> {
+    return this.http.get<KandidatListenDto[]>(`${this.baseUrl}/api/wahllisten/${wahllisteId}/kandidaten` );
+  }
+
 
   /** Austreten */
   austreten(kandidatId: string, wahllisteId: string): Observable<void> {
