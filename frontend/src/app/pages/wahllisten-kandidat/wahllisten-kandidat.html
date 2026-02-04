@@ -35,34 +35,61 @@
     </div>
 
 
-    <div class="list" *ngIf="!loading && gefilterteWahllisten.length > 0">
-      <div class="card" *ngFor="let w of gefilterteWahllisten">
-        <div class="card-left">
-          <div class="title">{{ w.name }}</div>
+    <!-- wahllisten-kandidat.html -->
 
-          <div class="meta" *ngIf="w.gremiumName || w.fachbereichName">
-            <span *ngIf="w.gremiumName">Gremium: {{ w.gremiumName }}</span>
-            <span *ngIf="w.fachbereichName"> • Fachbereich: {{ w.fachbereichName }}</span>
+    <!-- ... (dein bisheriges HTML bis zur Liste) ... -->
+
+    <div class="list" *ngIf="!loading && gefilterteWahllisten.length > 0">
+      <!-- Wir iterieren weiterhin über die gefilterten Wahllisten -->
+      <div class="card-wrapper" *ngFor="let w of gefilterteWahllisten">
+
+        <!-- Die "card" wird jetzt zum klickbaren Element -->
+        <div class="card" (click)="toggleKandidatenAnzeige(w.id)" [class.active]="geoeffneteWahllisteId === w.id">
+          <div class="card-left">
+            <div class="title">{{ w.name }}</div>
+            <div class="meta" *ngIf="w.gremiumName || w.fachbereichName">
+              <span *ngIf="w.gremiumName">Gremium: {{ w.gremiumName }}</span>
+              <span *ngIf="w.fachbereichName"> • Fachbereich: {{ w.fachbereichName }}</span>
+            </div>
+          </div>
+          <div class="card-right">
+            <!-- Die Buttons bleiben unverändert -->
+            <button *ngIf="!kandidatHatBewertet && !istEingetragen(w.id)" class="btn btn-add" (click)="hinzufuegen(w); $event.stopPropagation()">
+              Hinzufügen
+            </button>
+            <button *ngIf="!kandidatHatBewertet && istEingetragen(w.id)" class="btn btn-delete" (click)="loeschen(w); $event.stopPropagation()">
+              Entfernen
+            </button>
           </div>
         </div>
 
-        <div class="card-right">
-          <button
-            *ngIf="!kandidatHatBewertet && !istEingetragen(w.id)"
-            class="btn btn-add"
-            (click)="hinzufuegen(w)">
-            Hinzufügen
-          </button>
 
-          <button
-            *ngIf="!kandidatHatBewertet && istEingetragen(w.id)"
-            class="btn btn-delete"
-            (click)="loeschen(w)">
-            Entfernen
-          </button>
-        </div>
+
+
       </div>
     </div>
+
+
+    <!-- ✅ POPUP EINMAL, GLOBAL -->
+    <div class="popup-overlay" *ngIf="geoeffneteWahllisteId">
+      <div class="popup" (click)="$event.stopPropagation()">
+
+        <h3>{{ popupWahllistenName }}</h3>
+
+        <div *ngIf="kandidatenLaden">Lade Kandidaten…</div>
+
+        <ul *ngIf="!kandidatenLaden">
+          <li *ngFor="let k of kandidaten">
+            {{ k.vorname }} {{ k.nachname }}
+          </li>
+        </ul>
+
+        <button class="btn btn-close" (click)="schliesseKandidatenFenster()">
+          Schließen
+        </button>
+      </div>
+    </div>
+
 
   </div>
 </div>
