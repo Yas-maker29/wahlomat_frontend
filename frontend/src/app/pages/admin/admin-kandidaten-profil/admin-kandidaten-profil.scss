@@ -133,14 +133,57 @@
   cursor: default;
 }
 
-// Admin-Aktionen (Loeschen) – absolut positioniert unten rechts
+// Admin-Aktionen – unten in der Karte: Zurück links, Löschen rechts
 .profile-actions {
   position: absolute;
+  left: 50px;
   right: 50px;
   bottom: 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.profile-container {
+  padding-bottom: 110px; // Platz für Button-Leiste unten
+}
+
+/* Zurück-Button – kräftiges HTW-Grün */
+.btn-back {
+  background: #6dbf2a;              /* sattes HTW-Grün */
+  border: 1px solid #5cab24;
+  color: #ffffff;
+
+  border-radius: 10px;
+  font-weight: 600;
+  padding: 10px 20px;
+
+  box-shadow: 0 6px 18px rgba(109, 191, 42, 0.45);
+  transition: background 0.15s ease, transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.btn-back:hover {
+  background: #5cab24;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(109, 191, 42, 0.55);
+}
+
+.btn-back:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 10px rgba(109, 191, 42, 0.4);
+}
+
+
+
+
+// Rechte Gruppe (Freitext/Kandidat löschen)
+.profile-actions .actions-right {
   display: flex;
   gap: 15px;
 }
+
 
 // Grundstil fuer Schaltflaechen
 .btn {

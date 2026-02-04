@@ -33,7 +33,10 @@
       >
         {{ k.vorname }} {{ k.nachname }}
         <!-- Matrikelnummer in Klammern, falls vorhanden -->
-        <span class="matrikelnummer" *ngIf="k.matrikelnummer">({{ k.matrikelnummer }})</span>
+        <span class="matrikelnummer" *ngIf="k.matrikelnummer">
+         MatrNr. {{ k.matrikelnummer }}
+        </span>
+
       </div>
     </div>
 
