@@ -4,12 +4,15 @@ import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../services/auth.service';
 import { WahllistenKandidatService, WahllisteDto , KandidatListenDto} from '../../services/wahllisten-kandidat.service';
 import { HttpClient } from '@angular/common/http';
+import {MatFormFieldModule} from '@angular/material/form-field';
+import {MatSelectModule} from '@angular/material/select';
+import {MatOptionModule} from '@angular/material/core';
 
 
 @Component({
   selector: 'app-wahllisten-kandidat',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, MatFormFieldModule, MatSelectModule, MatOptionModule],
 
   templateUrl: './wahllisten-kandidat.html',
   styleUrls: ['./wahllisten-kandidat.scss']

@@ -197,6 +197,83 @@
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
 }
 
+/* ===== mat-select / mat-form-field (Wahllisten) ===== */
+
+/* 1) Outline im Normalzustand unsichtbar */
+::ng-deep .filterbar .mdc-notched-outline__leading,
+::ng-deep .filterbar .mdc-notched-outline__notch,
+::ng-deep .filterbar .mdc-notched-outline__trailing {
+  border-color: transparent !important;
+}
+
+/* 2) Feld-Hintergrund (hell, glasig) */
+::ng-deep .filterbar .mat-mdc-text-field-wrapper {
+  background: rgba(255, 255, 255, 0.75);
+  border-radius: 14px;
+}
+
+/* 3) Text im geschlossenen Select */
+::ng-deep .mat-mdc-select-value-text {
+  color: #2f2f2f !important;
+  font-weight: 500 !important;
+}
+
+/* 4) Fokus / geöffnet → grüner Rand */
+::ng-deep .filterbar .mat-mdc-form-field.mat-focused
+.mdc-notched-outline__leading,
+::ng-deep .filterbar .mat-mdc-form-field.mat-focused
+.mdc-notched-outline__notch,
+::ng-deep .filterbar .mat-mdc-form-field.mat-focused
+.mdc-notched-outline__trailing {
+  border-color: #6dbf2a !important;
+  border-width: 2px;
+}
+
+/* 5) Sanfter Fokus-Glow */
+::ng-deep .filterbar .mat-mdc-form-field.mat-focused
+.mat-mdc-text-field-wrapper {
+  box-shadow: 0 0 0 3px rgba(109, 191, 42, 0.18);
+}
+
+/* ===== Dropdown-Liste ===== */
+
+/* Panel */
+::ng-deep .mat-mdc-select-panel {
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 14px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+}
+
+/* Optionen – normal */
+::ng-deep .mat-mdc-option {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: #3a3a3a;
+}
+
+/* Hover */
+::ng-deep .mat-mdc-option:hover {
+  background: rgba(109, 191, 42, 0.10);
+}
+
+/* Ausgewählte Option (sehr dezent) */
+::ng-deep .mat-mdc-option.mdc-list-item--selected {
+  background: rgba(109, 191, 42, 0.12) !important;
+  color: #2f2f2f;
+  font-weight: 500;
+}
+
+/* Pfeil */
+::ng-deep .mat-mdc-select-arrow {
+  color: #4a4a4a;
+}
+
+
+
+
+
+
+
 .filter-label {
   font-weight: 800;
   color: #111;

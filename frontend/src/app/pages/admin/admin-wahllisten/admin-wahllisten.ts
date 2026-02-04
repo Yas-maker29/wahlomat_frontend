@@ -171,9 +171,14 @@ private ladeKandidaten(wahllisteId: string): void {
 
   this.store.getKandidatenVonWahlliste(wahllisteId).subscribe({
     next: (data) => {
-      this.kandidatenByListeId[wahllisteId] = data ?? [];
+      const kandidaten = (data ?? []).slice().sort((a, b) =>
+        (a.nachname ?? '').localeCompare((b.nachname ?? ''), 'de', { sensitivity: 'base' })
+      );
+
+      this.kandidatenByListeId[wahllisteId] = kandidaten;
       this.kandidatenLoading[wahllisteId] = false;
     },
+
     error: (err) => {
       console.error('GET Kandidaten fehlgeschlagen', err);
       this.kandidatenByListeId[wahllisteId] = [];

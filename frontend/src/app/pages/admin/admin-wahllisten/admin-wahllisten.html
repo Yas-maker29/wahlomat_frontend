@@ -113,19 +113,22 @@
               && !kandidatenError[liste.id]
               && (kandidatenByListeId[liste.id]?.length ?? 0) > 0">
           <div class="kandidat-row" *ngFor="let k of kandidatenByListeId[liste.id]">
-            <span>
-              {{ k.vorname }} {{ k.nachname }} ({{ k.matrikelnummer || '-' }})
-               </span>
 
+            <div class="kandidat-text">
+              <div class="k-name">{{ k.vorname }} {{ k.nachname }}</div>
+              <div class="k-mat">Matrikelnummer: {{ k.matrikelnummer || '-' }}</div>
+            </div>
 
-
-            <!-- Löschen-Button zum Entfernen eines Kandidaten aus der Wahlliste -->
+            <!-- Button zum Entfernen des Kandidaten aus der aktuellen Wahlliste -->
             <button
               class="btn-danger"
               type="button"
               (click)="$event.stopPropagation(); kandidatLoeschenFragen(liste.id, k.kandidatenId, k.vorname, k.nachname)">
               Löschen
             </button>
+          </div>
+
+
 
           </div>
 
@@ -134,7 +137,7 @@
 
 
     </div>
-  </div>
+
 
     <div class="footer">
     <button class="btn-primary" routerLink="/admin/wahllisten/neu"><!-- route zur folgeseite (wahlliste erstellen)-->

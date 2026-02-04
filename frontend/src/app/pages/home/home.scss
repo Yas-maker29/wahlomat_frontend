@@ -97,17 +97,19 @@
   padding: 2rem;
   border-radius: 20px;
 
-  background: rgba(255, 255, 255, 0.18);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  backdrop-filter: blur(18px);
 
-  color: #ffffff;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+  background: rgba(255, 255, 255, 0.60);
+  border: 1px solid rgba(255, 255, 255, 0.70);
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  color: #111; /* statt weiß */
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+
   display: flex;
   flex-direction: column;
-
 }
-
 .modal h2 {
   margin-top: 0;
   text-align: center;
@@ -134,8 +136,8 @@
   cursor: pointer;
 
   background: rgba(255, 255, 255, 0.18);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,0.25);
+  backdrop-filter: none;
 
   transition: transform 0.08s ease, background 0.2s ease;
 }

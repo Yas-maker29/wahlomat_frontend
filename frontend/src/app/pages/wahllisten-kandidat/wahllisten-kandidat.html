@@ -9,9 +9,15 @@
     </div>
     <div *ngIf="!loading && !errorMsg" class="filterbar">
       <label class="filter-label">Gremium</label>
-      <select class="filter-select" [(ngModel)]="selectedGremium">
-        <option *ngFor="let g of gremien" [value]="g">{{ g }}</option>
-      </select>
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-select [(ngModel)]="selectedGremium">
+          <mat-option *ngFor="let g of gremien" [value]="g">
+            {{ g }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+
     </div>
 
     <div *ngIf="kandidatHatBewertet" class="info">
