@@ -2,47 +2,52 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../services/auth.service';
-import { WahllistenKandidatService, WahllisteDto , KandidatListenDto} from '../../services/wahllisten-kandidat.service';
+import {
+  WahllistenKandidatService,
+  WahllisteDto,
+  KandidatListenDto
+} from '../../services/wahllisten-kandidat.service';
 import { HttpClient } from '@angular/common/http';
-import {MatFormFieldModule} from '@angular/material/form-field';
-import {MatSelectModule} from '@angular/material/select';
-import {MatOptionModule} from '@angular/material/core';
-
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatSelectModule } from '@angular/material/select';
+import { MatOptionModule } from '@angular/material/core';
 
 @Component({
   selector: 'app-wahllisten-kandidat',
   standalone: true,
   imports: [CommonModule, FormsModule, MatFormFieldModule, MatSelectModule, MatOptionModule],
-
   templateUrl: './wahllisten-kandidat.html',
   styleUrls: ['./wahllisten-kandidat.scss']
 })
 export class WahllistenKandidatComponent implements OnInit {
   loading = true;
   public popupWahllistenName: string = '';
-
   errorMsg = '';
-// cache damit fachbereichName nach reload nicht verloren geht
 
+  // ✅ DAS ist die Liste, die im UI angezeigt wird (joined + verfügbare, bereits gefiltert)
   wahllisten: WahllisteDto[] = [];
+
+  // Cache: alle Listen (nur zum "anreichern" von Namen/fachbereichName etc.)
   private alleListenCache: WahllisteDto[] = [];
-  joined = new Set<string>(); // IDs der Wahllisten, wo Kandidat drin ist
+
+  // IDs der Wahllisten, wo Kandidat drin ist
+  joined = new Set<string>();
+
   // dropdown filter
   selectedGremium: string = 'Alle';
   gremien: string[] = ['Alle'];
+
   kandidatHatBewertet = false;
   private readonly apiBase = 'http://localhost:8080';
-  // Speichert die ID der aktuell geöffneten Wahlliste
+
+  // Popup Kandidatenliste
   public geoeffneteWahllisteId: string | null = null;
-  // Speichert die Liste der Kandidaten für die geöffnete Wahlliste
   public kandidaten: KandidatListenDto[] = [];
-  // Ladezustand für die Kandidatenliste
   public kandidatenLaden = false;
 
   constructor(
     private auth: AuthService,
     private service: WahllistenKandidatService,
-
     private http: HttpClient
   ) {}
 
@@ -56,58 +61,29 @@ export class WahllistenKandidatComponent implements OnInit {
 
     this.checkBewertungenFinal(kandidatId);
 
-    // 1) alle Wahllisten laden
+    // 1) alle Wahllisten laden (Cache)
     this.service.getAlleWahllisten().subscribe({
       next: (listen) => {
         const alleListen = listen ?? [];
-        this.alleListenCache = alleListen;  // merken für später (reload)
+        this.alleListenCache = alleListen;
 
-
-        // joined ids bestimmen (damit Entfernen geht)
+        // 2) joined ids bestimmen (damit Entfernen immer geht)
         this.service.getMeineWahllistenIds(kandidatId, alleListen).subscribe({
           next: (ids) => {
+            this.joined.clear();
             (ids ?? []).forEach(id => this.joined.add(id));
 
-            // jetzt die gefilterten Listen vom Backend holen
-            // backend filter: nur passende + globale wahllisten
+            // 3) verfügbare Listen vom Backend holen (FB-Filter macht Backend)
             this.service.getVerfuegbareWahllisten(kandidatId).subscribe({
               next: (verfuegbar: WahllisteDto[]) => {
+                const result = this.mergeJoinedUndVerfuegbar(alleListen, verfuegbar ?? []);
 
-                // merge: joined + verfügbare (ohne duplikate)
-                const byId = new Map<string, WahllisteDto>();
-                alleListen.forEach((w: WahllisteDto) => byId.set(w.id, w));// anreichern aus cache, damit fachbereichName bleibt
+                // ✅ pro Gremium nur 1 Liste (wenn bereits gewählt)
+                this.wahllisten = this.filterNurEineListeProGremium(result);
 
-// joined + verfügbare zusammenbauen (damit entfernen immer geht)
+                // ✅ Dropdown aus sichtbaren Listen
+                this.gremien = this.buildGremien(this.wahllisten);
 
-                const result: WahllisteDto[] = [];
-
-                // 1) joined listen rein (voll mit fachbereichName)
-                for (const id of this.joined) {
-                  const full = byId.get(id);
-                  if (full) result.push({ ...full });
-                }
-
-                // 2) verfügbare listen rein
-                for (const v of (verfuegbar ?? [])) {
-                  if (this.joined.has(v.id)) continue;
-
-                  const full = byId.get(v.id);
-                  result.push({
-                    id: v.id,
-                    name: full?.name ?? v.name,
-                    gremiumName: full?.gremiumName ?? v.gremiumName,
-                    fachbereichName: full?.fachbereichName,
-                    gremiumId: v.gremiumId
-                  });
-                }
-
-                // dropdown options aus listen bauen
-
-
-                this.gremien = this.buildGremien(this.alleListenCache);
-
-
-                this.wahllisten = result;
                 this.loading = false;
               },
               error: () => {
@@ -118,64 +94,81 @@ export class WahllistenKandidatComponent implements OnInit {
           },
           error: () => {
             this.loading = false;
+            this.errorMsg = 'Fehler beim Laden deiner Wahllisten.';
           }
         });
       },
-
       error: () => {
         this.loading = false;
         this.errorMsg = 'Fehler beim Laden der Wahllisten.';
       }
     });
   }
-// NEUE METHODE: Wird aufgerufen, wenn eine Wahlliste angeklickt wird
+
+  // =======================
+  // Popup Kandidatenanzeige
+  // =======================
   public toggleKandidatenAnzeige(wahllisteId: string): void {
-    // Wahlliste aus dem Cache holen (für den Namen)
     const w = this.alleListenCache.find(x => x.id === wahllisteId);
     if (!w) return;
 
-    // Popup-Daten setzen
     this.popupWahllistenName = w.name;
     this.geoeffneteWahllisteId = wahllisteId;
     this.kandidatenLaden = true;
     this.kandidaten = [];
 
-    // Kandidaten laden
     this.service.getKandidatenFuerWahlliste(wahllisteId).subscribe({
       next: (kandidaten: KandidatListenDto[]) => {
-        this.kandidaten = kandidaten
-          .slice() // Kopie, damit Originaldaten nicht verändert werden
+        this.kandidaten = (kandidaten ?? [])
+          .slice()
           .sort((a, b) =>
             a.nachname.localeCompare(b.nachname, 'de', { sensitivity: 'base' })
           );
-
         this.kandidatenLaden = false;
       },
-
+      error: () => {
+        this.kandidatenLaden = false;
+        this.errorMsg = 'Fehler beim Laden der Kandidaten.';
+      }
     });
   }
 
-
-  // NEUE METHODE: Schliesst das Kandidatenfenster
   public schliesseKandidatenFenster(): void {
     this.geoeffneteWahllisteId = null;
     this.kandidaten = [];
   }
+
+  // =======================
+  // UI Helfer
+  // =======================
   istEingetragen(wahllisteId: string): boolean {
     return this.joined.has(wahllisteId);
   }
-  get gefilterteWahllisten(): WahllisteDto[] {
-    let basis = this.alleListenCache;
 
+  // ✅ Template nutzt diesen Getter
+  get gefilterteWahllisten(): WahllisteDto[] {
+    // ✅ Nach dem Bewerten: nur noch eigene Listen anzeigen
+    let basis: WahllisteDto[];
+
+    if (this.kandidatHatBewertet) {
+      basis = this.alleListenCache.filter(w => this.joined.has(w.id));
+    } else {
+      // ✅ Vor dem Bewerten: aktuelles Verhalten beibehalten
+      basis = this.wahllisten;
+    }
+
+    // Gremium-Dropdown weiterhin anwenden
     if (this.selectedGremium !== 'Alle') {
-      basis = basis.filter(
-        w => (w.gremiumName ?? '') === this.selectedGremium
-      );
+      basis = basis.filter(w => (w.gremiumName ?? '') === this.selectedGremium);
     }
 
     return basis;
   }
 
+
+  // =======================
+  // Aktionen: Hinzufügen / Entfernen
+  // =======================
   hinzufuegen(w: WahllisteDto): void {
     const kandidatId = this.auth.getId();
     if (!kandidatId) return;
@@ -184,12 +177,10 @@ export class WahllistenKandidatComponent implements OnInit {
     this.errorMsg = '';
 
     this.service.beitreten(kandidatId, w.id).subscribe({
-      // nach join neu laden, damit liste korrekt ist
       next: () => {
         this.joined.add(w.id);
         this.reload();
       },
-
       error: () => {
         this.errorMsg = 'Konnte nicht beitreten. Bitte nochmal versuchen.';
       }
@@ -206,53 +197,28 @@ export class WahllistenKandidatComponent implements OnInit {
     this.service.austreten(kandidatId, w.id).subscribe({
       next: () => {
         this.joined.delete(w.id);
-        // nach leave neu laden
         this.reload();
       },
-
       error: () => {
         this.errorMsg = 'Konnte nicht austreten. Bitte nochmal versuchen.';
       }
     });
   }
 
-
-  private buildWahllisten(): void {
-    const result: WahllisteDto[] = [];
-    const byId = new Map<string, WahllisteDto>();
-    this.alleListenCache.forEach(w => byId.set(w.id, w));
-
-    // 1️⃣ Alle joined Listen zuerst
-    for (const id of this.joined) {
-      const full = byId.get(id);
-      if (full) result.push({ ...full });
-    }
-
-    // 2️⃣ Alle übrigen Listen hinzufügen
-    this.alleListenCache.forEach(w => {
-      if (!this.joined.has(w.id)) result.push({ ...w });
-    });
-
-    this.wahllisten = result;
-  }
-
-  // sammelt alle gremien für dropdown
-  private buildGremien(listen: WahllisteDto[]): string[] {
-    const set = new Set<string>();
-    for (const w of listen) {
-      if (w.gremiumName) set.add(w.gremiumName);
-    }
-    return ['Alle', ...Array.from(set)];
-  }
-// refresh nach ändern (holt verfügbare neu)
+  // =======================
+  // Reload: korrekt neu bauen
+  // =======================
   private reload(): void {
     const kandidatId = this.auth.getId();
     if (!kandidatId) return;
 
     this.service.getVerfuegbareWahllisten(kandidatId).subscribe({
       next: (verfuegbar: WahllisteDto[]) => {
-        // wir bauen die wahllisten neu aus Cache + joined IDs
-        this.buildWahllisten();
+        const result = this.mergeJoinedUndVerfuegbar(this.alleListenCache, verfuegbar ?? []);
+
+        this.wahllisten = this.filterNurEineListeProGremium(result);
+        this.updateGremienDropdown();
+
       },
       error: () => {
         this.errorMsg = 'Fehler beim Neuladen der Wahllisten.';
@@ -260,7 +226,91 @@ export class WahllistenKandidatComponent implements OnInit {
     });
   }
 
+  // =======================
+  // Merge-Logik (joined + verfügbare)
+  // =======================
+  private mergeJoinedUndVerfuegbar(alleListen: WahllisteDto[], verfuegbar: WahllisteDto[]): WahllisteDto[] {
+    const byId = new Map<string, WahllisteDto>();
+    (alleListen ?? []).forEach(w => byId.set(w.id, w));
 
+    const result: WahllisteDto[] = [];
+
+    // 1) joined listen rein (voll mit fachbereichName)
+    for (const id of this.joined) {
+      const full = byId.get(id);
+      if (full) result.push({ ...full });
+    }
+
+    // 2) verfügbare listen rein (ohne duplikate), angereichert aus cache
+    for (const v of (verfuegbar ?? [])) {
+      if (this.joined.has(v.id)) continue;
+
+      const full = byId.get(v.id);
+      result.push({
+        id: v.id,
+        name: full?.name ?? v.name,
+        gremiumName: full?.gremiumName ?? v.gremiumName,
+        fachbereichName: full?.fachbereichName,
+        gremiumId: v.gremiumId
+      });
+    }
+
+    return result;
+  }
+
+  // =======================
+  //  Pro Gremium nur 1 Liste sichtbar, wenn Kandidat dort schon eingetragen ist
+  // =======================
+
+  private filterNurEineListeProGremium(listen: WahllisteDto[]): WahllisteDto[] {
+
+    //  Solange Kandidat auf keiner Liste ist → NICHT filtern
+    if (this.joined.size === 0) {
+      return listen;
+    }
+
+    const joinedByGremium = new Map<string, string>();
+
+    for (const id of this.joined) {
+      const w = this.alleListenCache.find(x => x.id === id);
+      if (!w) continue;
+
+      const gId = w.gremiumId != null ? String(w.gremiumId) : null;
+      if (gId) joinedByGremium.set(gId, w.id);
+    }
+
+    return (listen ?? []).filter(w => {
+      const gId = w?.gremiumId != null ? String(w.gremiumId) : null;
+      if (!gId) return true;
+
+      const joinedId = joinedByGremium.get(gId);
+      return !joinedId || joinedId === w.id;
+    });
+  }
+
+
+
+  // sammelt alle gremien für dropdown
+  private buildGremien(listen: WahllisteDto[]): string[] {
+    const set = new Set<string>();
+    for (const w of (listen ?? [])) {
+      if (w.gremiumName) set.add(w.gremiumName);
+    }
+    return ['Alle', ...Array.from(set)];
+  }
+
+  private updateGremienDropdown(): void {
+    const basis = this.kandidatHatBewertet
+      ? this.alleListenCache.filter(w => this.joined.has(w.id))
+      : this.wahllisten;
+
+    this.gremien = this.buildGremien(basis);
+
+    // falls ausgewähltes Gremium nicht mehr existiert → zurück auf "Alle"
+    if (!this.gremien.includes(this.selectedGremium)) {
+      this.selectedGremium = 'Alle';
+    }
+  }
 
 
   private checkBewertungenFinal(kandidatId: string): void {
@@ -275,5 +325,4 @@ export class WahllistenKandidatComponent implements OnInit {
       }
     });
   }
-
 }
