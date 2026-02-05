@@ -101,20 +101,22 @@ export class WaehlerComponent implements OnInit {
   }
 
   bewerteAussage(aussage: Aussage, punktzahl: number): void {
-    // optional: wenn schon final gespeichert, dann blocken
     if (this.isBewertungAbgeschlossen) return;
 
     const alt = aussage.punktzahl || 0;
-    const neueGesamtPunkte = this.genutztePunkte - alt + punktzahl;
+
+     const neu = (alt === punktzahl) ? 0 : punktzahl;
+
+    const neueGesamtPunkte = this.genutztePunkte - alt + neu;
 
     if (neueGesamtPunkte <= this.maxGesamtPunkte) {
-      aussage.punktzahl = punktzahl;
+      aussage.punktzahl = neu;
       this.berechneGenutztePunkte();
     } else {
-      // statt alert -> schönes Modal
       this.openLimitModal(neueGesamtPunkte, alt);
     }
   }
+
 
   toggleTheme(): void {
     this.themeService.toggleTheme();
