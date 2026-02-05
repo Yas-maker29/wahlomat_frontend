@@ -26,14 +26,10 @@
   gap: 10px;
   align-items: center;
 
-  strong {
-    font-weight: 700;
-  }
+  strong { font-weight: 700; }
 }
 
-.sep {
-  opacity: 0.6;
-}
+.sep { opacity: 0.6; }
 
 .section-title {
   margin: 18px 0 12px 0;
@@ -55,11 +51,6 @@
   border-color: rgba(255, 80, 80, 0.25);
 }
 
-.empty {
-  margin: 10px 0;
-  opacity: 0.8;
-}
-
 .k-list {
   display: grid;
   gap: 12px;
@@ -71,26 +62,34 @@
   border: 1px solid rgba(0, 0, 0, 0.07);
   border-radius: 14px;
   padding: 14px 16px;
+  transition: all 0.3s ease;
 }
 
 .k-name {
   font-weight: 800;
   color: #222;
   margin-bottom: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-
-
-.muted {
-  opacity: 0.7;
+/* Markierung für das Match */
+.k-item.highlighted {
+  border: 2px solid #6fbf2f;
+  background: rgba(111, 191, 47, 0.1);
+  transform: scale(1.02);
 }
 
-.back {
-  display: inline-block;
-  margin-top: 18px;
-  text-decoration: underline;
-  font-weight: 700;
+.match-badge {
+  background: #6fbf2f;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: bold;
 }
+
 .footer-actions {
   display: flex;
   justify-content: flex-end;
@@ -98,7 +97,7 @@
 }
 
 .back-btn {
-  background-color: #6fbf2f; // passend zu eurem Grün
+  background-color: #6fbf2f;
   color: #fff;
   border: none;
   border-radius: 12px;
@@ -112,8 +111,4 @@
 .back-btn:hover {
   background-color: #5aa226;
   transform: translateY(-1px);
-}
-
-.back-btn:active {
-  transform: translateY(0);
 }

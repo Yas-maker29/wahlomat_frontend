@@ -10,21 +10,11 @@
     <div class="gremium-card" *ngFor="let res of allResults">
       <h2 class="gremium-header" [title]="res.name">{{ res.name }}</h2>
 
-      
       <div class="top-candidate" *ngIf="res.candidates[0]">
         <div class="img-box" [routerLink]="['/kandidaten', res.candidates[0].id]">
-         
-          <div class="rank-star">
-            <span>1</span>
-          </div>
-          
+          <div class="rank-star"><span>1</span></div>
           <div class="stars-container">
-            <div class="star"></div>
-            <div class="star"></div>
-            <div class="star"></div>
-            <div class="star"></div>
-            <div class="star"></div>
-            <div class="star"></div>
+            <div class="star" *ngFor="let s of [1,2,3,4,5,6]"></div>
           </div>
           <img [src]="res.candidates[0].imageUrl" onerror="this.src='assets/img/default.png'">
         </div>
@@ -35,7 +25,10 @@
           </span>
 
           <div class="list-links" *ngIf="res.candidates[0].wahllisten?.length">
-            <button class="list-info-btn" *ngFor="let w of res.candidates[0].wahllisten">
+            <!-- Navigation zur Wahlliste mit Highlight-ID -->
+            <button class="list-info-btn" *ngFor="let w of res.candidates[0].wahllisten"
+                    [routerLink]="['/wahlliste', w.id]" 
+                    [queryParams]="{ highlight: res.candidates[0].id }">
               {{ w.listenname }}
             </button>
           </div>
@@ -50,7 +43,10 @@
           <div class="c-details">
             <span class="c-name" [routerLink]="['/kandidaten', c.id]">{{ c.name }}</span>
             <div class="c-list-links" *ngIf="c.wahllisten?.length">
-              <button class="c-list-btn" *ngFor="let w of c.wahllisten">
+              <!-- Navigation zur Wahlliste mit Highlight-ID -->
+              <button class="c-list-btn" *ngFor="let w of c.wahllisten"
+                      [routerLink]="['/wahlliste', w.id]"
+                      [queryParams]="{ highlight: c.id }">
                 {{ w.listenname }}
               </button>
             </div>
