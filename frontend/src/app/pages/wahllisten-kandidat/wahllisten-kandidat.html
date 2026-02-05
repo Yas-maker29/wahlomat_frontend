@@ -3,12 +3,18 @@
 
     <div class="page-header">
       <h2>Wahllisten</h2>
-      <p class="subtitle">
+      <p class="subtitle" *ngIf="!kandidatHatBewertet">
         Tritt einer oder mehreren Wahllisten bei, damit deine Kandidatur gültig ist.
       </p>
+
+      <p class="subtitle" *ngIf="kandidatHatBewertet">
+        Das sind deine Wahllisten.
+      </p>
+
     </div>
-    <div *ngIf="!loading && !errorMsg" class="filterbar">
-      <label class="filter-label">Gremium</label>
+
+    <div *ngIf="!loading && !errorMsg && !kandidatHatBewertet" class="filterbar">
+    <label class="filter-label">Gremium</label>
       <mat-form-field appearance="outline" class="filter-field">
         <mat-select [(ngModel)]="selectedGremium">
           <mat-option *ngFor="let g of gremien" [value]="g">
@@ -74,7 +80,8 @@
     <div class="popup-overlay" *ngIf="geoeffneteWahllisteId">
       <div class="popup" (click)="$event.stopPropagation()">
 
-        <h3>{{ popupWahllistenName }}</h3>
+        <h3>Alle Kandidaten der {{ popupWahllistenName }}</h3>
+
 
         <div *ngIf="kandidatenLaden">Lade Kandidaten…</div>
 
