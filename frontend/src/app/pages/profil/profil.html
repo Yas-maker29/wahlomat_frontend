@@ -7,7 +7,7 @@
         <div class="profile-image-section">
           <div class="profile-image-box">
             <img *ngIf="profileImage" [src]="profileImage" class="uploaded-image"
-              onerror="this.src='img/default.png'" />
+                 onerror="this.src='img/default.png'" />
             <span *ngIf="!profileImage">Bild</span>
           </div>
 
@@ -65,12 +65,12 @@
 
             <!-- Anzeige -->
             <input *ngIf="!isEditingStudiengang" type="text" class="click-edit"
-              [value]="studiengang || 'Zum Bearbeiten klicken…'" readonly (click)="beginEditStudiengang()" />
+                   [value]="studiengang || 'Zum Bearbeiten klicken…'" readonly (click)="beginEditStudiengang()" />
 
             <!-- Edit -->
             <input *ngIf="isEditingStudiengang" type="text" [(ngModel)]="studiengangInput"
-              placeholder="Studiengang eingeben" (keyup.enter)="openSaveConfirm('studiengang')"
-              (keyup.escape)="cancelEditStudiengang()" (blur)="openSaveConfirm('studiengang')" autofocus />
+                   placeholder="Studiengang eingeben" (keyup.enter)="openSaveConfirm('studiengang')"
+                   (keyup.escape)="cancelEditStudiengang()" (blur)="openSaveConfirm('studiengang')" autofocus />
           </div>
 
 
@@ -80,13 +80,13 @@
 
             <!-- Anzeige -->
             <input *ngIf="!isEditingMatrikelnummer" type="text" class="click-edit"
-              [value]="matrikelnummer || 'Zum Bearbeiten klicken…'" readonly
-              (click)="!matrikelnummer && beginEditMatrikelnummer()" />
+                   [value]="matrikelnummer || 'Zum Bearbeiten klicken…'" readonly
+                   (click)="!matrikelnummer && beginEditMatrikelnummer()" />
 
             <!-- Edit -->
             <input *ngIf="isEditingMatrikelnummer" type="text" [(ngModel)]="matrikelnummerInput"
-              placeholder="Matrikelnummer eingeben" (keyup.enter)="openSaveConfirm('matrikelnummer')"
-              (keyup.escape)="cancelEditMatrikelnummer()" (blur)="openSaveConfirm('matrikelnummer')" autofocus />
+                   placeholder="Matrikelnummer eingeben" (keyup.enter)="openSaveConfirm('matrikelnummer')"
+                   (keyup.escape)="cancelEditMatrikelnummer()" (blur)="openSaveConfirm('matrikelnummer')" autofocus />
           </div>
 
           <!-- Fachbereich rechts unter Matrikelnummer -->
@@ -95,30 +95,24 @@
 
             <mat-form-field appearance="outline" class="fachbereich-field">
               <mat-select placeholder="Bitte wählen…" [(ngModel)]="ausgewaehlterFachbereich"
-                [disabled]="fachbereichGespeichert" [compareWith]="compareFb" panelClass="fachbereich-panel">
+                          [disabled]="fachbereichGespeichert" [compareWith]="compareFb" panelClass="fachbereich-panel"
+                          (selectionChange)="onFachbereichSelected($event)">
                 <mat-option *ngFor="let fb of fachbereiche" [value]="fb">
                   {{ fb.name }}
                 </mat-option>
               </mat-select>
             </mat-form-field>
 
-            <button *ngIf="!fachbereichGespeichert" class="btn btn-secondary fachbereich-save" type="button"
-              (click)="openSaveConfirm('fachbereich')" [disabled]="!ausgewaehlterFachbereich">
-              Speichern
-            </button>
+            <!-- Speichern-Button entfernt -->
           </div>
-
-
-
-
 
         </div>
       </div>
 
       <div class="profile-actions">
         <a class="btn btn-primary" (click)="onAussagenBewertenClick($event)">Aussagen bewerten</a>
-        <a class="btn btn-primary" [routerLink]="ausgewaehlterFachbereich ? '/wahllisten-kandidat' : null"
-           (click)="onWahllisteVerwaltenClick($event)">Wahlliste verwalten</a>
+        <a class="btn btn-primary" [routerLink]="ausgewaehlterFachbereich && fachbereichGespeichert ? '/wahllisten-kandidat' : null"
+           (click)="onWahllisteVerwaltenClick($event)" [class.disabled]="!ausgewaehlterFachbereich || !fachbereichGespeichert">Wahlliste verwalten</a>
 
       </div>
     </div>

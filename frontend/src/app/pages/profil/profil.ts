@@ -30,8 +30,6 @@ export class ProfilComponent implements OnInit {
   compareFb = (a: Fachbereich | null, b: Fachbereich | null) =>
     a?.id === b?.id;
 
-
-
   studiengangInput = '';
   matrikelnummerInput = '';
 
@@ -44,19 +42,17 @@ export class ProfilComponent implements OnInit {
   private prevStudiengangInput = '';
   private prevMatrikelnummerInput = '';
 
-
   infoText = '';
-
   infoLocked = false;
-
   infoMessage = '';
-
   profileImage: any = null;
 
   private infoKeyText = '';
   private infoKeyLocked = '';
   private fachbereichKey = '';
 
+  // Temporärer Speicher für Fachbereich-Auswahl vor Bestätigung
+  private tempFachbereich: Fachbereich | null = null;
 
   constructor(
     private themeService: ThemeToggle,
@@ -68,7 +64,6 @@ export class ProfilComponent implements OnInit {
   ngOnInit(): void {
     this.email = this.auth.getEmail() || '';
     const userId = this.auth.getId();
-
 
     const keySuffix = userId || this.email || 'unknown';
     this.infoKeyText = `profil_info_text_${keySuffix}`;
@@ -83,7 +78,6 @@ export class ProfilComponent implements OnInit {
       this.studiengang = storedStudiengang;
       this.studiengangInput = storedStudiengang;
     }
-
 
     const storedMatrikel = localStorage.getItem(this.matrikelKey);
     if (storedMatrikel) {
@@ -123,8 +117,6 @@ export class ProfilComponent implements OnInit {
       });
     }
 
-
-    // Fachbereich aus localStorage laden
     if (this.auth.getRolle() === 'KANDIDAT' && userId) {
       this.auth.getKandidatenName().subscribe({
         next: (daten) => {
@@ -190,7 +182,6 @@ export class ProfilComponent implements OnInit {
 
     this.auth.uploadProfilImage(input.files[0]).subscribe({
       next: (resp: any) => {
-
         if (resp && resp.ok) {
           this.auth.getProfilImage().subscribe({
             next: (newResp: any) => {
@@ -263,14 +254,12 @@ export class ProfilComponent implements OnInit {
     });
   }
 
-
   // Inline Edit: Studiengang
   beginEditStudiengang() {
     this.isEditingStudiengang = true;
     this.prevStudiengangInput = this.studiengangInput;
     this.studiengangInput = this.studiengang ?? this.studiengangInput ?? '';
   }
-
 
   cancelEditStudiengang() {
     this.isEditingStudiengang = false;
@@ -309,7 +298,6 @@ export class ProfilComponent implements OnInit {
     });
   }
 
-
   //  Inline Edit: Matrikelnummer
   beginEditMatrikelnummer() {
     this.isEditingMatrikelnummer = true;
@@ -317,7 +305,6 @@ export class ProfilComponent implements OnInit {
     this.matrikelnummerInput =
       this.matrikelnummer ?? this.matrikelnummerInput ?? '';
   }
-
 
   cancelEditMatrikelnummer() {
     this.isEditingMatrikelnummer = false;
@@ -404,6 +391,16 @@ export class ProfilComponent implements OnInit {
       });
   }
 
+  // Neue Methode: Wird aufgerufen, wenn ein Fachbereich ausgewählt wird
+  onFachbereichSelected(event: any): void {
+    if (!this.fachbereichGespeichert) {
+      // Temporären Fachbereich speichern
+      this.tempFachbereich = event.value;
+      // Modal öffnen
+      this.openSaveConfirm('fachbereich');
+    }
+  }
+
   // ===== Confirm Modal (für Speichern/Abbrechen) =====
   showSaveConfirm = false;
   confirmText = 'Speichern?';
@@ -432,6 +429,13 @@ export class ProfilComponent implements OnInit {
   }
 
   cancelSaveConfirm() {
+    // Wenn es sich um Fachbereich handelt und noch nicht gespeichert wurde
+    if (this.pendingSaveAction === 'fachbereich' && !this.fachbereichGespeichert) {
+      // Auswahl zurücksetzen
+      this.ausgewaehlterFachbereich = null;
+      this.tempFachbereich = null;
+    }
+
     this.pendingSaveAction = null;
     this.showSaveConfirm = false;
   }
@@ -447,7 +451,14 @@ export class ProfilComponent implements OnInit {
     if (action === 'studiengang') this.saveStudiengang();
     if (action === 'matrikelnummer') this.saveMatrikelnummer();
     if (action === 'info') this.saveInfo();
-    if (action === 'fachbereich') this.speichereFachbereich();
+    if (action === 'fachbereich') {
+      // Temporären Fachbereich übernehmen und speichern
+      if (this.tempFachbereich) {
+        this.ausgewaehlterFachbereich = this.tempFachbereich;
+        this.tempFachbereich = null;
+        this.speichereFachbereich();
+      }
+    }
   }
 
   showFbPopup = false;
@@ -459,7 +470,7 @@ export class ProfilComponent implements OnInit {
     'Trage dich in deine Wahllisten ein bevor du die Aussagen bewertest!';
 
   onWahllisteVerwaltenClick(event: MouseEvent): void {
-    if (!this.ausgewaehlterFachbereich) {
+    if (!this.ausgewaehlterFachbereich || !this.fachbereichGespeichert) {
       event.preventDefault();
       event.stopPropagation();
       (event as any).stopImmediatePropagation?.();
