@@ -24,8 +24,15 @@
           <div class="info-section info-section--left">
             <h3>Info :</h3>
             <div class="form-group">
-              <textarea id="info" name="info" rows="6" [(ngModel)]="infoText" [readonly]="infoLocked"
-                placeholder="Stell dich kurz vor (Studiengang, Semester, Interessen)…"></textarea>
+<textarea
+  id="info"
+  name="info"
+  rows="6"
+  [(ngModel)]="infoText"
+  [readonly]="infoLocked"
+  placeholder="Stell dich kurz vor, damit der Wähler dich besser kennenlernt…"
+></textarea>
+
             </div>
 
             <div class="info-actions">
@@ -111,7 +118,8 @@
       <div class="profile-actions">
         <a class="btn btn-primary" (click)="onAussagenBewertenClick($event)">Aussagen bewerten</a>
         <a class="btn btn-primary" [routerLink]="ausgewaehlterFachbereich ? '/wahllisten-kandidat' : null"
-          (click)="onWahllisteVerwaltenClick($event)">Wahlliste verwalten</a>
+           (click)="onWahllisteVerwaltenClick($event)">Wahlliste verwalten</a>
+
       </div>
     </div>
   </div>
