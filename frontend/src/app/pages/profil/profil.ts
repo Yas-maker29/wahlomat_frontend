@@ -16,7 +16,7 @@ import { MatOptionModule } from '@angular/material/core';
   standalone: true,
   templateUrl: './profil.html',
   styleUrls: ['./profil.scss'],
-  imports: [RouterLink, FormsModule, CommonModule ,MatFormFieldModule, MatSelectModule, MatOptionModule]
+  imports: [RouterLink, FormsModule, CommonModule, MatFormFieldModule, MatSelectModule, MatOptionModule]
 })
 export class ProfilComponent implements OnInit {
   firstName = '';
@@ -124,7 +124,7 @@ export class ProfilComponent implements OnInit {
     }
 
 
-// Fachbereich aus localStorage laden
+    // Fachbereich aus localStorage laden
     if (this.auth.getRolle() === 'KANDIDAT' && userId) {
       this.auth.getKandidatenName().subscribe({
         next: (daten) => {
@@ -154,11 +154,17 @@ export class ProfilComponent implements OnInit {
       });
 
       this.auth.getProfilImage().subscribe({
-        next: (blob: Blob) => {
-          const url = URL.createObjectURL(blob);
-          this.profileImage = url;
+        next: (resp: any) => {
+          console.log('Profil Image Response:', resp);
+          if (resp && resp.ok && resp.url) {
+            console.log('Setting profileImage to:', resp.url);
+            this.profileImage = resp.url;
+          } else {
+            console.log('Profile image response not OK or missing URL');
+          }
         },
-        error: () => {
+        error: (err) => {
+          console.error('Error loading profile image:', err);
         }
       })
     } else {
@@ -187,9 +193,10 @@ export class ProfilComponent implements OnInit {
 
         if (resp && resp.ok) {
           this.auth.getProfilImage().subscribe({
-            next: (blob: Blob) => {
-              const url = URL.createObjectURL(blob);
-              this.profileImage = url;
+            next: (newResp: any) => {
+              if (newResp && newResp.ok && newResp.url) {
+                this.profileImage = newResp.url;
+              }
             },
             error: (err) => {
               this.infoMessage = err.message;
@@ -257,7 +264,7 @@ export class ProfilComponent implements OnInit {
   }
 
 
-// Inline Edit: Studiengang
+  // Inline Edit: Studiengang
   beginEditStudiengang() {
     this.isEditingStudiengang = true;
     this.prevStudiengangInput = this.studiengangInput;
@@ -303,7 +310,7 @@ export class ProfilComponent implements OnInit {
   }
 
 
-//  Inline Edit: Matrikelnummer
+  //  Inline Edit: Matrikelnummer
   beginEditMatrikelnummer() {
     this.isEditingMatrikelnummer = true;
     this.prevMatrikelnummerInput = this.matrikelnummerInput;

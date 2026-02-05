@@ -10,12 +10,8 @@
         <!-- LINKS -->
         <div class="profile-image-section">
           <div class="profile-image-box">
-            <img
-              *ngIf="profileImage"
-              [src]="profileImage"
-              class="uploaded-image"
-              onerror="this.src='assets/img/default.png'"
-            />
+            <img *ngIf="profileImage" [src]="profileImage" class="uploaded-image"
+              onerror="this.src='img/default.png'" />
             <span *ngIf="!profileImage">Bild</span>
           </div>
 

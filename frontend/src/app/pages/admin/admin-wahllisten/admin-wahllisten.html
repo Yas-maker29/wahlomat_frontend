@@ -2,6 +2,10 @@
   <!-- Seitenüberschrift der Wahlliste verwalten Seite -->
   <div class="page-header">
     <h1>Wahllisten verwalten</h1>
+
+    <button class="btn-primary create-btn" routerLink="/admin/wahllisten/neu"><!-- route zur folgeseite (wahlliste erstellen)-->
+      + Neue Wahlliste
+    </button>
   </div>
 
   <!--  Anzeige, wenn noch keine Wahllisten existieren -->
@@ -126,24 +130,15 @@
               (click)="$event.stopPropagation(); kandidatLoeschenFragen(liste.id, k.kandidatenId, k.vorname, k.nachname)">
               Löschen
             </button>
-          </div>
+             </div>
 
+           </div>
 
+         </div>
+       </div>
 
-          </div>
+   </div>
 
-        </div>
-      </div>
-
-
-    </div>
-
-
-    <div class="footer">
-    <button class="btn-primary" routerLink="/admin/wahllisten/neu"><!-- route zur folgeseite (wahlliste erstellen)-->
-      Neue Wahlliste erstellen
-    </button>
-  </div>
 
   <!--Box zum Löschen einer Wahlliste -->
   <div class="modal-backdrop" *ngIf="confirmOpen" (click)="abbrechenLoeschen()">

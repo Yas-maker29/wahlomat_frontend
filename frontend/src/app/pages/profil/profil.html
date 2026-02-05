@@ -1,4 +1,3 @@
-
 <main class="auth-main">
   <div class="auth-content profile-content">
     <div class="profile-container">
@@ -7,26 +6,17 @@
       <div class="profile-body">
         <div class="profile-image-section">
           <div class="profile-image-box">
-            <img *ngIf="profileImage" [src]="profileImage" class="uploaded-image" />
+            <img *ngIf="profileImage" [src]="profileImage" class="uploaded-image"
+              onerror="this.src='img/default.png'" />
             <span *ngIf="!profileImage">Bild</span>
           </div>
 
           <label class="upload-btn">
             Bild auswählen
-            <input
-              type="file"
-              id="fileInput"
-              accept="image/*"
-              (change)="onFileSelected($event)"
-            />
+            <input type="file" id="fileInput" accept="image/*" (change)="onFileSelected($event)" />
           </label>
 
-          <button
-            *ngIf="profileImage"
-            class="upload-btn upload-btn--gray-dark"
-            type="button"
-            (click)="deleteImage()"
-          >
+          <button *ngIf="profileImage" class="upload-btn upload-btn--gray-dark" type="button" (click)="deleteImage()">
             Bild löschen
           </button>
 
@@ -34,32 +24,18 @@
           <div class="info-section info-section--left">
             <h3>Info :</h3>
             <div class="form-group">
-    <textarea
-      id="info"
-      name="info"
-      rows="6"
-      [(ngModel)]="infoText"
-      [readonly]="infoLocked"
-      placeholder="Stell dich kurz vor (Studiengang, Semester, Interessen)…"
-    ></textarea>
+              <textarea id="info" name="info" rows="6" [(ngModel)]="infoText" [readonly]="infoLocked"
+                placeholder="Stell dich kurz vor (Studiengang, Semester, Interessen)…"></textarea>
             </div>
 
             <div class="info-actions">
-              <button
-                *ngIf="!infoLocked"
-                class="btn btn-secondary"
-                type="button"
-                (click)="openSaveConfirm('info')"
-              >
+              <button *ngIf="!infoLocked" class="btn btn-secondary" type="button" (click)="openSaveConfirm('info')">
                 Speichern
               </button>
             </div>
           </div>
 
-          <p
-            class="info-message"
-            [class.info-locked]="infoLocked"
-            *ngIf="infoMessage">
+          <p class="info-message" [class.info-locked]="infoLocked" *ngIf="infoMessage">
             {{ infoMessage }}
           </p>
 
@@ -68,24 +44,12 @@
         <div class="profile-info-section">
           <div class="form-group">
             <label for="name">Name und Nachname</label>
-            <input
-              type="text"
-              id="name"
-              name="name"
-              [value]="firstName + ' ' + lastName"
-              readonly
-            >
+            <input type="text" id="name" name="name" [value]="firstName + ' ' + lastName" readonly>
           </div>
 
           <div class="form-group">
             <label for="email">Email</label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              [value]="email"
-              readonly
-            >
+            <input type="email" id="email" name="email" [value]="email" readonly>
           </div>
 
           <!-- Studiengang Button -->
@@ -93,26 +57,13 @@
             <label>Studiengang</label>
 
             <!-- Anzeige -->
-            <input
-              *ngIf="!isEditingStudiengang"
-              type="text"
-              class="click-edit"
-              [value]="studiengang || 'Zum Bearbeiten klicken…'"
-              readonly
-              (click)="beginEditStudiengang()"
-            />
+            <input *ngIf="!isEditingStudiengang" type="text" class="click-edit"
+              [value]="studiengang || 'Zum Bearbeiten klicken…'" readonly (click)="beginEditStudiengang()" />
 
             <!-- Edit -->
-            <input
-              *ngIf="isEditingStudiengang"
-              type="text"
-              [(ngModel)]="studiengangInput"
-              placeholder="Studiengang eingeben"
-              (keyup.enter)="openSaveConfirm('studiengang')"
-              (keyup.escape)="cancelEditStudiengang()"
-              (blur)="openSaveConfirm('studiengang')"
-              autofocus
-            />
+            <input *ngIf="isEditingStudiengang" type="text" [(ngModel)]="studiengangInput"
+              placeholder="Studiengang eingeben" (keyup.enter)="openSaveConfirm('studiengang')"
+              (keyup.escape)="cancelEditStudiengang()" (blur)="openSaveConfirm('studiengang')" autofocus />
           </div>
 
 
@@ -121,27 +72,14 @@
             <label>Matrikelnummer</label>
 
             <!-- Anzeige -->
-            <input
-              *ngIf="!isEditingMatrikelnummer"
-              type="text"
-              class="click-edit"
-              [value]="matrikelnummer || 'Zum Bearbeiten klicken…'"
-              readonly
-              (click)="!matrikelnummer && beginEditMatrikelnummer()"
-
-            />
+            <input *ngIf="!isEditingMatrikelnummer" type="text" class="click-edit"
+              [value]="matrikelnummer || 'Zum Bearbeiten klicken…'" readonly
+              (click)="!matrikelnummer && beginEditMatrikelnummer()" />
 
             <!-- Edit -->
-            <input
-              *ngIf="isEditingMatrikelnummer"
-              type="text"
-              [(ngModel)]="matrikelnummerInput"
-              placeholder="Matrikelnummer eingeben"
-              (keyup.enter)="openSaveConfirm('matrikelnummer')"
-              (keyup.escape)="cancelEditMatrikelnummer()"
-              (blur)="openSaveConfirm('matrikelnummer')"
-              autofocus
-            />
+            <input *ngIf="isEditingMatrikelnummer" type="text" [(ngModel)]="matrikelnummerInput"
+              placeholder="Matrikelnummer eingeben" (keyup.enter)="openSaveConfirm('matrikelnummer')"
+              (keyup.escape)="cancelEditMatrikelnummer()" (blur)="openSaveConfirm('matrikelnummer')" autofocus />
           </div>
 
           <!-- Fachbereich rechts unter Matrikelnummer -->
@@ -149,26 +87,16 @@
             <label>Fachbereich</label>
 
             <mat-form-field appearance="outline" class="fachbereich-field">
-              <mat-select
-                placeholder="Bitte wählen…"
-                [(ngModel)]="ausgewaehlterFachbereich"
-                [disabled]="fachbereichGespeichert"
-                [compareWith]="compareFb"
-                panelClass="fachbereich-panel"
-              >
+              <mat-select placeholder="Bitte wählen…" [(ngModel)]="ausgewaehlterFachbereich"
+                [disabled]="fachbereichGespeichert" [compareWith]="compareFb" panelClass="fachbereich-panel">
                 <mat-option *ngFor="let fb of fachbereiche" [value]="fb">
                   {{ fb.name }}
                 </mat-option>
               </mat-select>
             </mat-form-field>
 
-            <button
-              *ngIf="!fachbereichGespeichert"
-              class="btn btn-secondary fachbereich-save"
-              type="button"
-              (click)="openSaveConfirm('fachbereich')"
-              [disabled]="!ausgewaehlterFachbereich"
-            >
+            <button *ngIf="!fachbereichGespeichert" class="btn btn-secondary fachbereich-save" type="button"
+              (click)="openSaveConfirm('fachbereich')" [disabled]="!ausgewaehlterFachbereich">
               Speichern
             </button>
           </div>
@@ -182,7 +110,8 @@
 
       <div class="profile-actions">
         <a class="btn btn-primary" (click)="onAussagenBewertenClick($event)">Aussagen bewerten</a>
-        <a class="btn btn-primary" [routerLink]="ausgewaehlterFachbereich ? '/wahllisten-kandidat' : null" (click)="onWahllisteVerwaltenClick($event)" >Wahlliste verwalten</a>
+        <a class="btn btn-primary" [routerLink]="ausgewaehlterFachbereich ? '/wahllisten-kandidat' : null"
+          (click)="onWahllisteVerwaltenClick($event)">Wahlliste verwalten</a>
       </div>
     </div>
   </div>

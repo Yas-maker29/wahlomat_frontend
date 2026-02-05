@@ -118,9 +118,7 @@ export class AuthService {
       throw new Error('Kein Login: Benutzer-ID fehlt im LocalStorage');
     }
 
-    return this.http.get(`${this.apiUrl}/profil/kandidaten/${id}/profilbild`, {
-      responseType: 'blob'
-    });
+    return this.http.get(`${this.apiUrl}/profil/kandidaten/${id}/profilbild`);
   }
 
   uploadProfilImage(bild: File): Observable<any> {

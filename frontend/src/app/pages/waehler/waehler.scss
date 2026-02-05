@@ -9,6 +9,26 @@
   min-height: 100vh;
 }
 
+/* =========================================================
+   Intro-Text (wie Voting)
+   ========================================================= */
+.intro-text {
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(6px);
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.intro-text p {
+  margin: 0.35rem 0;
+  line-height: 1.5;
+}
+
+
+
 .wahl-container {
   max-width: 900px;
   width: 100%;
@@ -325,5 +345,37 @@
   .circle {
     width: 24px;
     height: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* bleibt FIXED */
+  .points-display-body {
+    position: fixed !important;
+    top: 95px !important;     /* unter Navbar */
+    right: 12px !important;
+    left: auto !important;
+    z-index: 9999 !important;
+
+    /* ✅ Mini-Kreis */
+    padding: 0 !important;
+    width: 64px !important;
+    height: 64px !important;
+    border-radius: 999px !important;
+    justify-content: center !important;
+    gap: 0 !important;
+  }
+
+  /* ✅ alles weg außer Zahl */
+  .points-display-body .points-text,
+  .points-display-body .help-button-container,
+  .points-display-body .points-tooltip {
+    display: none !important;
+  }
+
+  .points-display-body .points-value {
+    font-weight: 700 !important;
+    font-size: 0.95rem !important;
+    color: #222 !important;
   }
 }

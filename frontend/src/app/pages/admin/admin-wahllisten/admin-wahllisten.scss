@@ -3,17 +3,15 @@
 }
 
 
-.page-header h1 {/*ueberschrift*/
+.page-header h1 {/*ueberschrift */
   font-size: 1.7rem;/*groesse*/
   font-weight: 700;/*fett*/
-  margin-bottom: 24px;/*abstand nach unten*/
-  padding: 10px 14px;/*Innenabstand, damit Text Luft hat*/
+  margin: 0;/*kein abstand nach unten, weil header jetzt als block formatiert ist*/
+  padding: 0;/*kein innenabstand mehr, weil das padding jetzt am .page-header hängt*/
 
   color: #222;/*sehr dunkles grau*/
-  background-color: rgba(255, 255, 255, 0.60);  /*leicht weiß-transparent*/
-  border-radius: 12px;/*abgerundete ecken*/
-  border: 1px solid rgba(0, 0, 0, 0.08);  /* feine Abgrenzung von ueberschrift zum rest*/
 }
+
 .info-box {
   background-color: rgba(255, 255, 255, 0.55); /* fast weiß, leicht transparent */
   border-left: 6px solid #6dbf2a;              /* HTW-Grün */
@@ -329,3 +327,27 @@ button {/*gilt fuer alle butten dieser seite*/
   opacity: 0.8;
 }
 
+
+.page-header {/*kopfbereich: ueberschrift links + "neue wahlliste" button rechts in gemeinsamer box*/
+  display: flex;/*flexbox sorgt dafuer, dass titel und button nebeneinander stehen*/
+  align-items: center;/*vertikal mittig ausgerichtet*/
+  justify-content: space-between;/*titel links, button rechts*/
+  gap: 12px;/*abstand zwischen titel und button*/
+
+
+  margin-bottom: 24px;/*abstand nach unten zum rest der seite*/
+  padding: 18px 14px;/*mehr innenabstand*/
+  background-color: rgba(255, 255, 255, 0.60);/*leichte weiße kachel */
+  border-radius: 12px;/*abgerundete ecken*/
+  border: 1px solid rgba(0, 0, 0, 0.08);/*feine abgrenzung vom rest*/
+}
+
+.create-btn {/*button darf nicht umbrechen, damit er kompakt bleibt*/
+  white-space: nowrap;
+  }
+
+.create-btn {/*button im header leicht hoeher*/
+  padding: 9px 16px;/*mehr innenabstand als standard-button*/
+  font-size: 0.95rem;/*leicht angepasste schriftgroesse */
+
+}
