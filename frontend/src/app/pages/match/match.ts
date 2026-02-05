@@ -23,7 +23,7 @@ interface MatchKandidat {
   imports: [CommonModule, RouterModule],
   templateUrl: './match.html',
   styleUrls: ['./match.scss']
-} )
+})
 export class MatchComponent implements OnInit {
   allResults: {
     name: string;
@@ -40,7 +40,7 @@ export class MatchComponent implements OnInit {
   constructor(
     private waehlerService: WaehlerService,
     private http: HttpClient
-   ) {}
+  ) { }
 
   ngOnInit(): void {
     this.loadMatchingResults();
@@ -55,7 +55,7 @@ export class MatchComponent implements OnInit {
       return;
     }
 
-    this.http.get<any>(`${this.apiUrl}/${waehlerId}` ).subscribe({
+    this.http.get<any>(`${this.apiUrl}/${waehlerId}`).subscribe({
       next: (data) => {
         if (data && data.ergebnisse) {
           this.allResults = data.ergebnisse.map((g: any) => ({
@@ -66,8 +66,8 @@ export class MatchComponent implements OnInit {
               name: k.name,
               matchPercentage: k.prozent,
               wahllisten: k.wahllisten ?? [],
-              imageUrl: `http://localhost:8080/api/profil/kandidaten/${k.kandidatId}/profilbild`
-            } ))
+              imageUrl: k.profilbildUrl
+            }))
           }));
         }
         this.isLoading = false;
