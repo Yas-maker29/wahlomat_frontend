@@ -220,7 +220,7 @@
   background: transparent !important;
 }
 
-/* Fachbereich: Select + Button ohne Abstand */
+/* Fachbereich: Select ohne Button */
 .form-group.fachbereich-group {
   display: flex;
   flex-direction: column;
@@ -245,9 +245,11 @@
   display: none !important;
 }
 
-/* Button wirklich direkt dran */
-.form-group.fachbereich-group .fachbereich-save {
-  margin-top: 0 !important;
+/* Disabled state für Wahlliste verwalten Button */
+.profile-actions .btn.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+  cursor: not-allowed;
 }
 
 
@@ -620,12 +622,6 @@
     width: 100%;
   }
 
-  /* Fachbereich-Speichern: NICHT full width */
-  .form-group .fachbereich-field + .btn-secondary {
-    width: auto !important;
-    min-width: 140px;
-  }
-
 }
 
 @media only screen and (max-width: 480px) {
@@ -690,7 +686,3 @@
     margin-top: 15px;
   }
 }
-
-
-
-
