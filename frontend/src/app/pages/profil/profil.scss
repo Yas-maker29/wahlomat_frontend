@@ -52,7 +52,7 @@
 .profile-container {
   width: 100%;
   max-width: 1000px;
-  padding: 50px 50px 0;
+  padding: 50px 50px 40px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -130,9 +130,7 @@
 
 
 
-/* =========================
-   Angular Material Fachbereich (mat-select)
-   ========================= */
+
 
 .fachbereich-field {
   width: 100%;
