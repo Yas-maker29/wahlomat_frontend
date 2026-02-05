@@ -37,6 +37,18 @@
       </div>
     </div>
 
+
+    <!-- Intro-Text (wie bei Voting, aber für Wähler) -->
+    <div class="intro-text">
+      <p>
+        Unten sehen Sie verschiedene Aussagen zur HTW. Bewerten Sie jede Aussage mit
+        <strong>0 bis 10 Punkten</strong>, um zu zeigen, wie wichtig Ihnen das Thema ist.
+      </p>
+      <p>
+        Insgesamt stehen Ihnen bis zu <strong>{{ maxGesamtPunkte }} Punkte</strong> zur Verfügung.
+      </p>
+    </div>
+
     <!-- Erfolgsmeldung nach dem Speichern -->
     <div *ngIf="saveSuccessMessage" class="message success">
       {{ saveSuccessMessage }}
