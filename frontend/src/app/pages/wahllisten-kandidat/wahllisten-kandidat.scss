@@ -606,6 +606,46 @@
   box-shadow: 0 0 0 3px rgba(99, 179, 0, 0.25);
 }
 
+/* ===== Messages wie im Voting (hellgrün / rot) ===== */
+.message {
+  margin: 10px 0 16px;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.message.success {
+  background: #d4edda;
+  color: #155724;
+}
+
+.message.error {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+/* ===== Status-Banner Layout (wie Voting, aber nicht fett & linksbündig) ===== */
+.status-banner {
+  width: 100%;
+  margin: 10px 0 16px;
+  padding: 10px 14px;
+
+  border-radius: 12px;
+  text-align: left;        /* nicht zentriert */
+  font-weight: 500;       /* nicht fett (wie normaler Text im Voting) */
+  font-size: 0.95rem;
+  line-height: 1.4;
+
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* Optional: noch klarer absetzen (wie Hinweisbalken) */
+.status-banner {
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+
 
 
 

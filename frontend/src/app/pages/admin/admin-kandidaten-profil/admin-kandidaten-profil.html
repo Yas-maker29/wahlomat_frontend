@@ -40,21 +40,13 @@
 
         <!-- Admin-spezifische Aktionen: Nur sichtbar, wenn Profil geladen ist -->
         <div class="profile-actions" *ngIf="profil && !laden && !fehler">
-          <button class="btn btn-back" (click)="zurueckZurListe()">
-            ← Zurück zur Kandidatenverwaltung
+          <button class="btn btn-secondary" (click)="oeffneModal('freitext')">
+            Freitext löschen
           </button>
-
-          <div class="actions-right">
-            <button class="btn btn-secondary" (click)="oeffneModal('freitext')">
-              Freitext löschen
-            </button>
-            <button class="btn btn-danger" (click)="oeffneModal('kandidat')">
-              Kandidaten löschen
-            </button>
-          </div>
+          <button class="btn btn-danger" (click)="oeffneModal('kandidat')">
+            Kandidaten löschen
+          </button>
         </div>
-
-
       </div>
     </div>
   </main>
