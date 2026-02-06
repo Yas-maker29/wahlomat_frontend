@@ -1,3 +1,5 @@
+<div class="auth-background"></div>
+
 <main class="auth-main">
   <!-- Hauptbereich fuer Authentifizierung und Profil -->
   <div class="auth-content profile-content">
@@ -19,22 +21,25 @@
             <span *ngIf="!profileImage">Bild</span>
           </div>
 
-          <!-- Button zum Hochladen eines Profilbildes -->
-          <label class="upload-btn">
-            Bild auswählen
-            <input type="file"
-                   id="fileInput"
-                   accept="image/*"
-                   (change)="onFileSelected($event)" />
-          </label>
+          <!-- Container für Bild-Aktionen mit Abstand -->
+          <div class="profile-image-actions">
+            <!-- Button zum Hochladen eines Profilbildes -->
+            <label class="upload-btn">
+              Bild auswählen
+              <input type="file"
+                     id="fileInput"
+                     accept="image/*"
+                     (change)="onFileSelected($event)" />
+            </label>
 
-          <!-- Button zum Loeschen des Profilbildes -->
-          <button *ngIf="profileImage"
-                  class="upload-btn upload-btn--gray-dark"
-                  type="button"
-                  (click)="deleteImage()">
-            Bild löschen
-          </button>
+            <!-- Button zum Loeschen des Profilbildes -->
+            <button *ngIf="profileImage"
+                    class="upload-btn upload-btn--gray-dark"
+                    type="button"
+                    (click)="deleteImage()">
+              Bild löschen
+            </button>
+          </div>
 
           <!-- Infotext unter den Bild-Buttons -->
           <div class="info-section info-section--left">

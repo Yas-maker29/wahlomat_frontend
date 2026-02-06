@@ -15,6 +15,32 @@
   transition: background-color 0.3s;
 }
 
+.auth-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('../../../../public/img/background.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-attachment: fixed;
+  filter: blur(5px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.auth-background::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.05);
+}
+
 /* Hauptbereich mit zentriertem Inhalt */
 .auth-main {
   flex-grow: 1;
@@ -23,22 +49,8 @@
   justify-content: center;
   padding: 50px 20px;
   position: relative;
+  z-index: 1;
   overflow: hidden;
-}
-
-/* Unscharfer Hintergrund im Hauptbereich */
-.auth-main::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  @include bg-cover-center('../../../../public/img/background.png');
-  filter: blur(5px);
-  opacity: 1;
-  z-index: 0;
-  transform: scale(1.05);
 }
 
 /* Wrapper fuer den Profilinhalt */
@@ -49,14 +61,13 @@
   justify-content: center;
   width: 100%;
   max-width: 1600px;
-  padding: 20px;
+  padding: 10px;
 }
 
 /* Hauptcontainer des Profils */
 .profile-container {
   width: 100%;
-  max-width: 1000px;
-  padding: 50px 50px 40px;
+  padding: 30px 25px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -78,17 +89,25 @@
   gap: 30px;
   flex-grow: 0;
   align-items: flex-start;
+  flex-wrap: wrap;
 }
 
 /* Linke Spalte fuer Profilbild */
 .profile-image-section {
   flex-shrink: 0;
+  width: 100%;
+  max-width: 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 /* Box fuer Profilbild */
 .profile-image-box {
-  width: 250px;
-  height: 250px;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1/1;
+  max-width: 250px;
   border-radius: 15px;
   background: rgba(255, 255, 255, 0.15);
   display: flex;
@@ -96,11 +115,58 @@
   justify-content: center;
   font-weight: bold;
   color: white;
+  margin: 0 auto;
+}
+
+/* Container für Bild-Aktion-Buttons */
+.profile-image-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 250px;
+  margin-top: 20px;
+}
+
+/* Upload Button Styling */
+.upload-btn {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 6px;
+  background-color: #555;
+  color: #fff;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border: none;
+  text-align: center;
+  width: 100%;
+  transition: background-color 0.3s;
+  font-weight: 500;
+}
+
+.upload-btn:hover {
+  background-color: #777;
+}
+
+/* Versteckt File Input */
+.upload-btn input[type='file'] {
+  display: none;
+}
+
+/* Dunkler Button fuer Bild loeschen */
+.upload-btn--gray-dark {
+  background-color: #5a5a5a;
+  margin-top: 5px;
+}
+
+.upload-btn--gray-dark:hover {
+  background-color: #666;
 }
 
 /* Rechte Spalte mit Profildaten */
 .profile-info-section {
   flex-grow: 1;
+  min-width: 300px;
 }
 
 /* Allgemeine Formulargruppe */
@@ -261,12 +327,14 @@
 
 /* Info Bereich links */
 .info-section {
-  margin-top: 20px;
+  margin-top: 30px;
+  width: 100%;
 
   h3 {
     color: #1f1f1f;
     font-size: 1.2rem;
     padding-bottom: 5px;
+    text-align: center;
   }
 
   textarea {
@@ -284,7 +352,7 @@
     color: #090808;
     font-size: 1rem;
     line-height: 1.5;
-    resize: none;
+    resize: vertical;
 
     box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
     transition: 0.2s;
@@ -300,23 +368,45 @@
   }
 }
 
+/* Aktionen unter Textarea */
+.info-actions {
+  margin-top: 15px;
+  text-align: center;
+}
+
 /* Buttons unten rechts */
 .profile-actions {
-  position: absolute;
-  right: 50px;
-  bottom: 20px;
+  position: static;
+  margin-top: 30px;
   display: flex;
   gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
 }
 
 /* Standard Button */
 .btn {
-  padding: 10px 20px;
+  padding: 12px 24px;
   border: none;
-  border-radius: 5px;
+  border-radius: 6px;
   cursor: pointer;
   font-size: 1rem;
-  transition: background-color 0.3s, color 0.3s;
+  font-weight: 500;
+  transition: all 0.3s;
+  min-width: 180px;
+  text-align: center;
+}
+
+/* Primaerer Button */
+.btn-primary {
+  background-color: #7fbf00;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background-color: #6ca000;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(127, 191, 0, 0.3);
 }
 
 /* Sekundaerer Button */
@@ -327,13 +417,15 @@
 
 .btn-secondary:hover {
   background-color: #777;
+  transform: translateY(-2px);
 }
 
 /* Infotext unter Textarea */
 .info-message {
-  margin-top: 0.5rem;
+  margin-top: 0.8rem;
   font-size: 0.9rem;
   color: #d9534f;
+  text-align: center;
 }
 
 /* Erfolgszustand */
@@ -347,29 +439,6 @@
   height: 100%;
   object-fit: cover;
   border-radius: 15px;
-}
-
-/* Upload Button */
-.upload-btn {
-  display: inline-block;
-  padding: 8px 16px;
-  border-radius: 6px;
-  background-color: #555;
-  color: #fff;
-  font-size: 0.9rem;
-  cursor: pointer;
-  border: none;
-  text-align: center;
-  width: 100%;
-}
-
-.upload-btn:hover {
-  background-color: #777;
-}
-
-/* Versteckt File Input */
-.upload-btn input[type='file'] {
-  display: none;
 }
 
 /* Modal Hintergrund */
@@ -392,6 +461,8 @@
   border-radius: 14px;
   padding: 22px 26px;
   min-width: 300px;
+  max-width: 90%;
+  margin: 20px;
 
   color: #111;
   text-align: center;
@@ -406,6 +477,7 @@
   display: flex;
   justify-content: center;
   gap: 12px;
+  flex-wrap: wrap;
 }
 
 /* Klickbarer Input */
@@ -417,13 +489,145 @@
   border-color: #fff;
 }
 
-/* Dunkler Button fuer Bild loeschen */
-.upload-btn--gray-dark {
-  background-color: #5a5a5a;
+/* =========== RESPONSIVE DESIGN =========== */
+
+/* Tablet - ab 768px */
+@media (max-width: 1024px) {
+  .profile-body {
+    gap: 40px;
+  }
+  
+  .profile-image-section {
+    max-width: 220px;
+  }
+  
+  .profile-info-section {
+    min-width: 280px;
+  }
 }
 
-.upload-btn--gray-dark:hover {
-  background-color: #666;
+/* Mobile - ab 768px */
+@media (max-width: 768px) {
+  .auth-main {
+    padding: 15px 10px;
+  }
+  
+  .profile-container {
+    padding: 25px 20px;
+    margin: 10px;
+  }
+  
+  .profile-body {
+    flex-direction: column;
+    gap: 30px;
+    align-items: center;
+  }
+  
+  .profile-image-section {
+    max-width: 100%;
+    width: 100%;
+  }
+  
+  .profile-image-box {
+    max-width: 200px;
+    margin: 0 auto;
+  }
+  
+  .profile-image-actions {
+    max-width: 200px;
+    margin: 20px auto 0;
+  }
+  
+  .profile-info-section {
+    width: 100%;
+    min-width: auto;
+  }
+  
+  .info-section h3 {
+    text-align: left;
+  }
+  
+  .info-actions {
+    text-align: left;
+  }
+  
+  .profile-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  
+  .btn {
+    min-width: auto;
+    width: 100%;
+  }
 }
 
-/* Responsive Anpassungen folgen unten */
+/* Kleine Mobile - ab 480px */
+@media (max-width: 480px) {
+  .auth-main {
+    padding: 10px 5px;
+  }
+  
+  .profile-container {
+    padding: 20px 15px;
+    border-radius: 12px;
+  }
+  
+  .profile-image-box {
+    max-width: 180px;
+  }
+  
+  .profile-image-actions {
+    max-width: 180px;
+  }
+  
+  .form-group input,
+  .fachbereich-field {
+    font-size: 0.95rem;
+  }
+  
+  .info-section textarea {
+    min-height: 100px;
+    font-size: 0.95rem;
+  }
+  
+  .modal {
+    padding: 18px 20px;
+    min-width: 280px;
+    max-width: 95%;
+  }
+  
+  .modal-actions {
+    flex-direction: column;
+  }
+  
+  .modal-actions .btn {
+    width: 100%;
+  }
+}
+
+/* Sehr kleine Mobile - ab 320px */
+@media (max-width: 320px) {
+  .profile-container {
+    padding: 15px 10px;
+  }
+  
+  .profile-image-box {
+    max-width: 150px;
+  }
+  
+  .profile-image-actions {
+    max-width: 150px;
+  }
+  
+  .btn {
+    padding: 10px 16px;
+    font-size: 0.9rem;
+  }
+  
+  .upload-btn {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+  }
+}
