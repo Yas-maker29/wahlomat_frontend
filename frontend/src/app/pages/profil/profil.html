@@ -24,13 +24,15 @@
           <!-- Container für Bild-Aktionen mit Abstand -->
           <div class="profile-image-actions">
             <!-- Button zum Hochladen eines Profilbildes -->
-            <label class="upload-btn">
+            <label class="upload-btn"
+                   *ngIf="!profileImage">
               Bild auswählen
               <input type="file"
                      id="fileInput"
                      accept="image/*"
                      (change)="onFileSelected($event)" />
             </label>
+
 
             <!-- Button zum Loeschen des Profilbildes -->
             <button *ngIf="profileImage"
