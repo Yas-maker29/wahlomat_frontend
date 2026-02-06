@@ -47,7 +47,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 50px 20px;
+  padding: 50px 15px;
   position: relative;
   z-index: 1;
   overflow: hidden;
@@ -327,7 +327,7 @@
 
 /* Info Bereich links */
 .info-section {
-  margin-top: 30px;
+  margin-top: 70px;
   width: 100%;
 
   h3 {
@@ -370,9 +370,14 @@
 
 /* Aktionen unter Textarea */
 .info-actions {
-  margin-top: 15px;
+  position: absolute;
+  bottom: 30px;              // exakt gleiche Höhe wie profile-actions
+  left: 13%;
+  transform: translateX(-50%);
+  margin: 0;
   text-align: center;
 }
+
 
 /* Buttons unten rechts */
 .profile-actions {
@@ -386,6 +391,7 @@
 
 /* Standard Button */
 .btn {
+
   padding: 12px 24px;
   border: none;
   border-radius: 6px;
@@ -397,10 +403,14 @@
   text-align: center;
 }
 
+
+
 /* Primaerer Button */
 .btn-primary {
+  margin-top: 15px;
   background-color: #7fbf00;
   color: #fff;
+
 }
 
 .btn-primary:hover {
@@ -409,8 +419,10 @@
   box-shadow: 0 4px 12px rgba(127, 191, 0, 0.3);
 }
 
+
 /* Sekundaerer Button */
 .btn-secondary {
+  margin-top: 30px;
   background-color: #555;
   color: #fff;
 }
@@ -496,11 +508,11 @@
   .profile-body {
     gap: 40px;
   }
-  
+
   .profile-image-section {
     max-width: 220px;
   }
-  
+
   .profile-info-section {
     min-width: 280px;
   }
@@ -511,52 +523,52 @@
   .auth-main {
     padding: 15px 10px;
   }
-  
+
   .profile-container {
     padding: 25px 20px;
     margin: 10px;
   }
-  
+
   .profile-body {
     flex-direction: column;
     gap: 30px;
     align-items: center;
   }
-  
+
   .profile-image-section {
     max-width: 100%;
     width: 100%;
   }
-  
+
   .profile-image-box {
     max-width: 200px;
     margin: 0 auto;
   }
-  
+
   .profile-image-actions {
     max-width: 200px;
     margin: 20px auto 0;
   }
-  
+
   .profile-info-section {
     width: 100%;
     min-width: auto;
   }
-  
+
   .info-section h3 {
     text-align: left;
   }
-  
+
   .info-actions {
     text-align: left;
   }
-  
+
   .profile-actions {
     flex-direction: column;
     align-items: stretch;
     gap: 12px;
   }
-  
+
   .btn {
     min-width: auto;
     width: 100%;
@@ -568,40 +580,40 @@
   .auth-main {
     padding: 10px 5px;
   }
-  
+
   .profile-container {
     padding: 20px 15px;
     border-radius: 12px;
   }
-  
+
   .profile-image-box {
     max-width: 180px;
   }
-  
+
   .profile-image-actions {
     max-width: 180px;
   }
-  
+
   .form-group input,
   .fachbereich-field {
     font-size: 0.95rem;
   }
-  
+
   .info-section textarea {
     min-height: 100px;
     font-size: 0.95rem;
   }
-  
+
   .modal {
     padding: 18px 20px;
     min-width: 280px;
     max-width: 95%;
   }
-  
+
   .modal-actions {
     flex-direction: column;
   }
-  
+
   .modal-actions .btn {
     width: 100%;
   }
@@ -612,20 +624,20 @@
   .profile-container {
     padding: 15px 10px;
   }
-  
+
   .profile-image-box {
     max-width: 150px;
   }
-  
+
   .profile-image-actions {
     max-width: 150px;
   }
-  
+
   .btn {
     padding: 10px 16px;
     font-size: 0.9rem;
   }
-  
+
   .upload-btn {
     padding: 8px 12px;
     font-size: 0.85rem;
