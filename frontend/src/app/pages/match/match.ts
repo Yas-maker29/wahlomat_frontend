@@ -59,7 +59,7 @@ export class MatchComponent implements OnInit {
       next: (data) => {
         if (data && data.ergebnisse) {
           this.allResults = data.ergebnisse.map((g: any) => ({
-            name: g.gremiumName,
+            name: g.gremiumName.replace(/\s*\([^)]+\)\s*$/, ''),
             gremiumId: g.gremiumId,
             candidates: g.topKandidaten.map((k: any) => ({
               id: k.kandidatId,
