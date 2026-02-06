@@ -26,7 +26,8 @@ export const routes: Routes = [
   {
     path: 'voting',
     loadComponent: () =>
-      import('./pages/voting/voting').then(m => m.Voting)
+      import('./pages/voting/voting').then(m => m.Voting),
+    canActivate: [kandidatGuard]
   },
   {
     path: 'admin/aussagen',
