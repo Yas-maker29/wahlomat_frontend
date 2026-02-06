@@ -5,58 +5,85 @@
     <!-- '*ngIf="!accessGranted"' zeigt diese Box NUR an, wenn der Zugang noch NICHT gewährt wurde -->
     <div *ngIf="!accessGranted" class="register-form-container">
       <h2>Zugangsschlüssel eingeben</h2>
+
+      <!-- Formular fuer die Eingabe des Zugangsschluessels -->
       <form class="modern-form">
         <div class="form-group">
+          <!-- Eingabefeld fuer den Schluessel -->
+          <!-- '[(ngModel)]="accessKey"' bindet den Wert an die Variable 'accessKey' in register.ts -->
           <input type="password" placeholder="Zugangsschlüssel" [(ngModel)]="accessKey" name="accessKey" required>
         </div>
+
+        <!-- Button zur Bestaetigung -->
+        <!-- '(click)="checkAccess()"' ruft die Methode in register.ts auf, die den Schluessel prueft -->
         <button type="button" class="btn btn-primary" (click)="checkAccess()">Bestätigen</button>
+
+        <!-- Fehlermeldung bei falschem oder leerem Schluessel -->
+        <!-- '*ngIf="accessError"' zeigt den Text nur an, wenn ein Fehler gesetzt ist -->
         <p *ngIf="accessError" class="error">{{ accessError }}</p>
       </form>
     </div>
 
     <!-- Formular fuer die eigentliche Registrierung -->
-    <!-- '*ngIf="accessGranted"' zeigt diesen Container nur an, wenn die Variable 'accessGranted' true ist -->
+    <!-- '*ngIf="accessGranted"' zeigt diesen Container nur an, wenn der Zugang erfolgreich war -->
     <div *ngIf="accessGranted" class="register-form-container">
       <h2>Registrieren</h2>
+
+      <!-- Das Registrierungsformular -->
+      <!-- '#registerForm="ngForm"' erstellt eine lokale Referenz auf das Formular -->
+      <!-- '(ngSubmit)="submitRegister(registerForm)"' ruft die Methode in register.ts beim Absenden auf -->
       <form #registerForm="ngForm" (ngSubmit)="submitRegister(registerForm)" class="modern-form">
+
+        <!-- Eingabefeld fuer den Vornamen -->
+        <!-- '[(ngModel)]="firstName"' bindet den Wert an die Variable -->
+        <!-- '#firstNameRef="ngModel"' erlaubt die Ueberpruefung von Validitaet und Status -->
         <div class="form-group">
           <label for="firstName">Vorname</label>
           <input type="text" id="firstName" name="firstName" [(ngModel)]="firstName" #firstNameRef="ngModel" required>
+          <!-- Fehlermeldung, wenn Feld ungueltig und beruehrt -->
           <p *ngIf="firstNameRef.invalid && firstNameRef.touched" class="error">Bitte Vorname eingeben</p>
         </div>
 
+        <!-- Eingabefeld fuer den Nachnamen -->
+        <!-- Gleiche Logik wie beim Vornamen -->
         <div class="form-group">
           <label for="lastName">Nachname</label>
           <input type="text" id="lastName" name="lastName" [(ngModel)]="lastName" #lastNameRef="ngModel" required>
           <p *ngIf="lastNameRef.invalid && lastNameRef.touched" class="error">Bitte Nachname eingeben</p>
         </div>
 
+        <!-- Eingabefeld fuer die E-Mail -->
+        <!-- Typ email sorgt fuer einfache Validierung -->
         <div class="form-group">
           <label for="email">E-Mail</label>
           <input type="email" id="email" name="email" [(ngModel)]="email" #emailRef="ngModel" required>
           <p *ngIf="emailRef.invalid && emailRef.touched" class="error">Bitte gültige E-Mail eingeben</p>
         </div>
 
+        <!-- Eingabefeld fuer das Passwort -->
         <div class="form-group">
           <label for="password">Passwort</label>
           <input type="password" id="password" name="password" [(ngModel)]="password" #passwordRef="ngModel" required>
           <p *ngIf="passwordRef.invalid && passwordRef.touched" class="error">Bitte Passwort eingeben</p>
         </div>
 
+        <!-- Allgemeine Fehlermeldung vom Server -->
         <p *ngIf="registerError" class="error">{{ registerError }}</p>
 
+        <!-- Erfolgsanzeige nach erfolgreicher Registrierung -->
         <p *ngIf="success" class="success">
           <span style="font-size:1.2rem;">✔</span> {{ success }} für {{ email }}
         </p>
 
+        <!-- Unsichtbarer RouterLink fuer moegliche Weiterleitung -->
         <a routerLink="/login" class="hidden-routerlink"></a>
 
+        <!-- Absende-Button fuer die Registrierung -->
         <button type="submit" class="btn btn-primary">Registrieren</button>
       </form>
     </div>
 
-
-    <!-- Bilderstreifen -->
+    <!-- Bilderstreifen im Hintergrund -->
     <div class="strips-container">
       <div class="strip-column column-1">
         <div class="strip-content">
@@ -67,6 +94,7 @@
           <div class="strip-item"><img src="/img/strip_4.jpg" alt="Image 4"></div>
         </div>
       </div>
+
       <div class="strip-column column-2">
         <div class="strip-content">
           <div class="strip-item"><img src="/img/strip_2.jpg" alt="Image 2"></div>

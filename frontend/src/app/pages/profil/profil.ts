@@ -1,78 +1,124 @@
+// Angular Basis-Imports
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+
+// Services fuer Theme, Authentifizierung und Fachbereiche
 import { ThemeToggle } from '../../services/theme-toggle';
 import { AuthService } from '../../services/auth.service';
+import { FachbereichService, Fachbereich } from '../../services/fachbereich.service';
+
+// Angular Router und Common Module
 import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { FachbereichService, Fachbereich } from '../../services/fachbereich.service';
+
+// Angular Material Module fuer Auswahlfelder
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { MatOptionModule } from '@angular/material/core';
-
-
 
 @Component({
   selector: 'app-profil',
   standalone: true,
   templateUrl: './profil.html',
   styleUrls: ['./profil.scss'],
-  imports: [RouterLink, FormsModule, CommonModule, MatFormFieldModule, MatSelectModule, MatOptionModule]
+  // Benoetigte Module fuer dieses Standalone-Component
+  imports: [
+    RouterLink,
+    FormsModule,
+    CommonModule,
+    MatFormFieldModule,
+    MatSelectModule,
+    MatOptionModule
+  ]
 })
 export class ProfilComponent implements OnInit {
+
+  // =========================
+  // Grundlegende Profildaten
+  // =========================
   firstName = '';
   lastName = '';
   email = '';
+
+  // Studiengang und Matrikelnummer
   studiengang: string | null = null;
   matrikelnummer: string | null = null;
+
+  // =========================
+  // Fachbereichsdaten
+  // =========================
   fachbereiche: Fachbereich[] = [];
   ausgewaehlterFachbereich: Fachbereich | null = null;
   fachbereichGespeichert = false;
+
+  // Vergleichsfunktion fuer mat-select
   compareFb = (a: Fachbereich | null, b: Fachbereich | null) =>
     a?.id === b?.id;
 
+  // =========================
+  // Eingabefelder fuer Inline-Edit
+  // =========================
   studiengangInput = '';
   matrikelnummerInput = '';
 
+  // LocalStorage Keys
   private studiengangKey = '';
   private matrikelKey = '';
 
+  // Status fuer Bearbeitungsmodus
   isEditingStudiengang = false;
   isEditingMatrikelnummer = false;
 
+  // Vorherige Werte fuer Abbrechen
   private prevStudiengangInput = '';
   private prevMatrikelnummerInput = '';
 
+  // =========================
+  // Infotext und Profilbild
+  // =========================
   infoText = '';
   infoLocked = false;
   infoMessage = '';
   profileImage: any = null;
 
+  // LocalStorage Keys fuer Info und Fachbereich
   private infoKeyText = '';
   private infoKeyLocked = '';
   private fachbereichKey = '';
 
-  // Temporärer Speicher für Fachbereich-Auswahl vor Bestätigung
+  // Temporarer Speicher fuer Fachbereich vor Bestatigung
   private tempFachbereich: Fachbereich | null = null;
 
+  // =========================
+  // Konstruktor mit Services
+  // =========================
   constructor(
     private themeService: ThemeToggle,
     public auth: AuthService,
     private fachbereichService: FachbereichService
-  ) {
-  }
+  ) {}
 
+  // =========================
+  // Initialisierung der Komponente
+  // =========================
   ngOnInit(): void {
+    // Email aus AuthService laden
     this.email = this.auth.getEmail() || '';
     const userId = this.auth.getId();
 
+    // Schluessel fuer LocalStorage eindeutig machen
     const keySuffix = userId || this.email || 'unknown';
     this.infoKeyText = `profil_info_text_${keySuffix}`;
     this.infoKeyLocked = `profil_info_locked_${keySuffix}`;
     this.fachbereichKey = `profil_fachbereich_${keySuffix}`;
-    // ===== Studiengang & Matrikelnummer aus localStorage =====
+
+    // Studiengang und Matrikelnummer Keys
     this.studiengangKey = `profil_studiengang_${keySuffix}`;
     this.matrikelKey = `profil_matrikelnummer_${keySuffix}`;
 
+    // =========================
+    // LocalStorage laden
+    // =========================
     const storedStudiengang = localStorage.getItem(this.studiengangKey);
     if (storedStudiengang) {
       this.studiengang = storedStudiengang;
@@ -85,8 +131,12 @@ export class ProfilComponent implements OnInit {
       this.matrikelnummerInput = storedMatrikel;
     }
 
+    // =========================
+    // Backend Daten laden
+    // =========================
     if (userId) {
-      // Studiengang aus Backend laden
+
+      // Studiengang vom Backend holen
       this.auth.getStudiengang(userId).subscribe({
         next: (resp: any) => {
           if (resp?.ok) {
@@ -96,12 +146,10 @@ export class ProfilComponent implements OnInit {
               localStorage.setItem(this.studiengangKey, this.studiengang);
             }
           }
-        },
-        error: () => {
         }
       });
 
-      // Matrikelnummer aus Backend laden
+      // Matrikelnummer vom Backend holen
       this.auth.getMatrikelnummer(userId).subscribe({
         next: (resp: any) => {
           if (resp?.ok) {
@@ -111,12 +159,11 @@ export class ProfilComponent implements OnInit {
               localStorage.setItem(this.matrikelKey, this.matrikelnummer);
             }
           }
-        },
-        error: () => {
         }
       });
     }
 
+    // Kandidatenname laden
     if (this.auth.getRolle() === 'KANDIDAT' && userId) {
       this.auth.getKandidatenName().subscribe({
         next: (daten) => {
@@ -126,7 +173,12 @@ export class ProfilComponent implements OnInit {
       });
     }
 
+    // =========================
+    // Infotext und Profilbild
+    // =========================
     if (userId) {
+
+      // Infotext laden
       this.auth.holeFreitext().subscribe({
         next: (resp: any) => {
           if (resp && resp.ok && resp.freitext) {
@@ -135,50 +187,43 @@ export class ProfilComponent implements OnInit {
             localStorage.setItem(this.infoKeyText, this.infoText);
             localStorage.setItem(this.infoKeyLocked, 'true');
           }
-        },
-        error: (e) => {
-          if (e.status === 404) return;
-          const err = e?.error;
-          if (err && typeof err === 'object' && 'message' in err && err.message) {
-            this.infoMessage = err.message;
+        }
+      });
+
+      // Profilbild laden
+      this.auth.getProfilImage().subscribe({
+        next: (resp: any) => {
+          if (resp && resp.ok && resp.url) {
+            this.profileImage = resp.url;
           }
         }
       });
 
-      this.auth.getProfilImage().subscribe({
-        next: (resp: any) => {
-          console.log('Profil Image Response:', resp);
-          if (resp && resp.ok && resp.url) {
-            console.log('Setting profileImage to:', resp.url);
-            this.profileImage = resp.url;
-          } else {
-            console.log('Profile image response not OK or missing URL');
-          }
-        },
-        error: (err) => {
-          console.error('Error loading profile image:', err);
-        }
-      })
     } else {
+      // Fallback fuer nicht eingeloggte Nutzer
       const storedText = localStorage.getItem(this.infoKeyText);
       const storedLocked = localStorage.getItem(this.infoKeyLocked);
       if (storedText) this.infoText = storedText;
       if (storedLocked === 'true') this.infoLocked = true;
     }
 
+    // Fachbereiche laden
     this.ladeFachbereiche();
   }
 
+  // =========================
+  // Theme wechseln
+  // =========================
   toggleTheme(): void {
     this.themeService.toggleTheme();
   }
 
+  // =========================
+  // Profilbild hochladen
+  // =========================
   onFileSelected(event: Event) {
     const input = event.target as HTMLInputElement;
     if (!input.files || input.files.length === 0) return;
-
-    const reader = new FileReader();
-    reader.readAsDataURL(input.files[0]);
 
     this.auth.uploadProfilImage(input.files[0]).subscribe({
       next: (resp: any) => {
@@ -188,25 +233,17 @@ export class ProfilComponent implements OnInit {
               if (newResp && newResp.ok && newResp.url) {
                 this.profileImage = newResp.url;
               }
-            },
-            error: (err) => {
-              this.infoMessage = err.message;
             }
-          })
-        }
-      },
-      error: (e) => {
-        const err = e?.error;
-        if (err && typeof err === 'object' && 'message' in err && err.message) {
-          this.infoMessage = err.message;
+          });
         }
       }
     });
   }
 
+  // =========================
+  // Infotext speichern
+  // =========================
   saveInfo() {
-    this.infoMessage = '';
-
     if (this.infoLocked || !this.infoText.trim()) {
       this.infoMessage = 'Bitte gib einen Infotext ein.';
       return;
@@ -215,22 +252,6 @@ export class ProfilComponent implements OnInit {
     this.auth.setzeFreitextEinmalig(this.infoText.trim()).subscribe({
       next: (resp: any) => {
         if (resp && resp.ok) {
-          this.infoText = resp.freitext ?? this.infoText;
-          this.infoLocked = true;
-          localStorage.setItem(this.infoKeyText, this.infoText);
-          localStorage.setItem(this.infoKeyLocked, 'true');
-        } else if (resp && resp.message) {
-          this.infoMessage = resp.message;
-        }
-      },
-      error: (e) => {
-        const err = e?.error;
-        if (err && typeof err === 'object' && 'message' in err && err.message) {
-          this.infoMessage = err.message;
-        } else if (typeof err === 'string') {
-          this.infoMessage = err;
-        }
-        if (e.status === 409) {
           this.infoLocked = true;
           localStorage.setItem(this.infoKeyLocked, 'true');
         }
@@ -238,27 +259,28 @@ export class ProfilComponent implements OnInit {
     });
   }
 
+  // =========================
+  // Profilbild loeschen
+  // =========================
   deleteImage(): void {
     this.auth.deleteProfilImage().subscribe({
       next: (resp: any) => {
         if (resp && resp.ok) {
           this.profileImage = null;
           const fileInput = document.getElementById('fileInput') as HTMLInputElement;
-          if (fileInput) {
-            fileInput.value = '';
-          }
-        } else {
-          this.infoMessage = resp.message;
+          if (fileInput) fileInput.value = '';
         }
       }
     });
   }
 
-  // Inline Edit: Studiengang
+  // =========================
+  // Inline Edit Studiengang
+  // =========================
   beginEditStudiengang() {
     this.isEditingStudiengang = true;
     this.prevStudiengangInput = this.studiengangInput;
-    this.studiengangInput = this.studiengang ?? this.studiengangInput ?? '';
+    this.studiengangInput = this.studiengang ?? '';
   }
 
   cancelEditStudiengang() {
@@ -267,43 +289,27 @@ export class ProfilComponent implements OnInit {
   }
 
   saveStudiengang() {
-    const value = (this.studiengangInput || '').trim();
-    if (!value) {
-      this.cancelEditStudiengang();
-      return;
-    }
+    const value = this.studiengangInput.trim();
+    if (!value) return;
 
     const userId = this.auth.getId();
-    if (!userId) {
-      alert('Nicht eingeloggt: Kandidaten-ID fehlt.');
-      this.cancelEditStudiengang();
-      return;
-    }
+    if (!userId) return;
 
-    // UI sofort + local cache
     this.studiengang = value;
-    this.studiengangInput = value;
     localStorage.setItem(this.studiengangKey, value);
 
-    // Backend speichern
     this.auth.setStudiengang(userId, value).subscribe({
-      next: () => {
-        this.isEditingStudiengang = false;
-      },
-      error: (e) => {
-        console.error(e);
-        alert(e?.error?.message ?? 'Studiengang konnte nicht gespeichert werden.');
-        this.isEditingStudiengang = false;
-      }
+      next: () => this.isEditingStudiengang = false
     });
   }
 
-  //  Inline Edit: Matrikelnummer
+  // =========================
+  // Inline Edit Matrikelnummer
+  // =========================
   beginEditMatrikelnummer() {
     this.isEditingMatrikelnummer = true;
     this.prevMatrikelnummerInput = this.matrikelnummerInput;
-    this.matrikelnummerInput =
-      this.matrikelnummer ?? this.matrikelnummerInput ?? '';
+    this.matrikelnummerInput = this.matrikelnummer ?? '';
   }
 
   cancelEditMatrikelnummer() {
@@ -312,56 +318,38 @@ export class ProfilComponent implements OnInit {
   }
 
   saveMatrikelnummer() {
-    const value = (this.matrikelnummerInput || '').trim();
-    if (!value) {
-      this.cancelEditMatrikelnummer();
-      return;
-    }
+    const value = this.matrikelnummerInput.trim();
+    if (!value) return;
 
     const userId = this.auth.getId();
-    if (!userId) {
-      alert('Nicht eingeloggt: Kandidaten-ID fehlt.');
-      this.cancelEditMatrikelnummer();
-      return;
-    }
+    if (!userId) return;
 
-    // UI sofort + local cache
     this.matrikelnummer = value;
-    this.matrikelnummerInput = value;
     localStorage.setItem(this.matrikelKey, value);
 
-    // Backend speichern
     this.auth.setMatrikelnummer(userId, value).subscribe({
-      next: () => {
-        this.isEditingMatrikelnummer = false;
-      },
-      error: (e) => {
-        console.error(e);
-        alert(e?.error?.message ?? 'Matrikelnummer konnte nicht gespeichert werden.');
-        this.isEditingMatrikelnummer = false;
+      next: () => this.isEditingMatrikelnummer = false
+    });
+  }
+
+  // =========================
+  // Fachbereiche laden
+  // =========================
+  ladeFachbereiche(): void {
+    this.fachbereichService.getAlleFachbereiche().subscribe({
+      next: (daten) => {
+        this.fachbereiche = (daten ?? []).slice().sort((a, b) => {
+          const na = parseInt(String(a.name).match(/\d+/)?.[0] ?? '0', 10);
+          const nb = parseInt(String(b.name).match(/\d+/)?.[0] ?? '0', 10);
+          return na - nb;
+        });
+
+        this.ladeGespeichertenFachbereich();
       }
     });
   }
 
-  ladeFachbereiche(): void {
-    this.fachbereichService.getAlleFachbereiche().subscribe({
-      next: (daten) => {
-        this.fachbereiche = (daten ?? [])
-          .slice()
-          .sort((a, b) => {
-            // versucht führende Zahl aus "1 - ..." / "FB 1" / "1" zu ziehen
-            const na = parseInt(String(a.name).match(/\d+/)?.[0] ?? '0', 10);
-            const nb = parseInt(String(b.name).match(/\d+/)?.[0] ?? '0', 10);
-            return na - nb;
-          });
-
-        // wichtig: erst NACH dem Laden kannst du den gespeicherten FB korrekt matchen
-        this.ladeGespeichertenFachbereich();
-      },
-      error: (err) => console.error('Fehler beim Laden der Fachbereiche', err)
-    });
-  }
-
+  // Gespeicherten Fachbereich aus Backend laden
   ladeGespeichertenFachbereich(): void {
     const kandidatId = this.auth.getId();
     if (!kandidatId) return;
@@ -373,69 +361,54 @@ export class ProfilComponent implements OnInit {
           this.ausgewaehlterFachbereich =
             this.fachbereiche.find(f => f.id === res.fachbereichId) ?? null;
         }
-      },
-      error: () => {
-        // wenn noch nichts gespeichert → ignorieren
       }
     });
   }
 
+  // Fachbereich speichern
   speichereFachbereich(): void {
     const kandidatId = this.auth.getId();
     if (!kandidatId || !this.ausgewaehlterFachbereich) return;
 
     this.auth.setFachbereich(kandidatId, this.ausgewaehlterFachbereich.id)
       .subscribe({
-        next: () => this.fachbereichGespeichert = true,
-        error: err => console.error('Speichern fehlgeschlagen', err)
+        next: () => this.fachbereichGespeichert = true
       });
   }
 
-  // Neue Methode: Wird aufgerufen, wenn ein Fachbereich ausgewählt wird
+  // Auswahl eines Fachbereiches
   onFachbereichSelected(event: any): void {
     if (!this.fachbereichGespeichert) {
-      // Temporären Fachbereich speichern
       this.tempFachbereich = event.value;
-      // Modal öffnen
       this.openSaveConfirm('fachbereich');
     }
   }
 
-  // ===== Confirm Modal (für Speichern/Abbrechen) =====
+  // =========================
+  // Confirm Modal Logik
+  // =========================
   showSaveConfirm = false;
   confirmText = 'Speichern?';
 
-  private pendingSaveAction: 'studiengang' | 'matrikelnummer' | 'info' | 'fachbereich' | null = null;
+  private pendingSaveAction:
+    'studiengang' | 'matrikelnummer' | 'info' | 'fachbereich' | null = null;
 
   openSaveConfirm(action: 'studiengang' | 'matrikelnummer' | 'info' | 'fachbereich') {
     this.pendingSaveAction = action;
-
-    switch (action) {
-      case 'studiengang':
-        this.confirmText = 'Studiengang speichern?';
-        break;
-      case 'matrikelnummer':
-        this.confirmText = 'Matrikelnummer speichern?';
-        break;
-      case 'info':
-        this.confirmText = 'Info speichern?';
-        break;
-      case 'fachbereich':
-        this.confirmText = 'Fachbereich speichern?';
-        break;
-    }
+    this.confirmText =
+      action === 'studiengang' ? 'Studiengang speichern?' :
+        action === 'matrikelnummer' ? 'Matrikelnummer speichern?' :
+          action === 'info' ? 'Info speichern?' :
+            'Fachbereich speichern?';
 
     this.showSaveConfirm = true;
   }
 
   cancelSaveConfirm() {
-    // Wenn es sich um Fachbereich handelt und noch nicht gespeichert wurde
-    if (this.pendingSaveAction === 'fachbereich' && !this.fachbereichGespeichert) {
-      // Auswahl zurücksetzen
+    if (this.pendingSaveAction === 'fachbereich') {
       this.ausgewaehlterFachbereich = null;
       this.tempFachbereich = null;
     }
-
     this.pendingSaveAction = null;
     this.showSaveConfirm = false;
   }
@@ -445,22 +418,19 @@ export class ProfilComponent implements OnInit {
     this.pendingSaveAction = null;
     this.showSaveConfirm = false;
 
-    if (!action) return;
-
-    // je nach Aktion die passende Save-Methode ausführen
     if (action === 'studiengang') this.saveStudiengang();
     if (action === 'matrikelnummer') this.saveMatrikelnummer();
     if (action === 'info') this.saveInfo();
-    if (action === 'fachbereich') {
-      // Temporären Fachbereich übernehmen und speichern
-      if (this.tempFachbereich) {
-        this.ausgewaehlterFachbereich = this.tempFachbereich;
-        this.tempFachbereich = null;
-        this.speichereFachbereich();
-      }
+    if (action === 'fachbereich' && this.tempFachbereich) {
+      this.ausgewaehlterFachbereich = this.tempFachbereich;
+      this.tempFachbereich = null;
+      this.speichereFachbereich();
     }
   }
 
+  // =========================
+  // Navigation und Popups
+  // =========================
   showFbPopup = false;
   fbPopupText =
     'Wähle deinen Fachbereich im Profil aus bevor du dich in Wahllisten einträgst.';
@@ -473,7 +443,6 @@ export class ProfilComponent implements OnInit {
     if (!this.ausgewaehlterFachbereich || !this.fachbereichGespeichert) {
       event.preventDefault();
       event.stopPropagation();
-      (event as any).stopImmediatePropagation?.();
       this.showFbPopup = true;
     }
   }
@@ -485,7 +454,6 @@ export class ProfilComponent implements OnInit {
   onAussagenBewertenClick(event: MouseEvent): void {
     event.preventDefault();
     event.stopPropagation();
-    (event as any).stopImmediatePropagation?.();
 
     const kandidatId = this.auth.getId();
     if (!kandidatId) {
@@ -501,14 +469,11 @@ export class ProfilComponent implements OnInit {
           this.showWahllistePopup = true;
         }
       },
-      error: () => {
-        this.showWahllistePopup = true;
-      }
+      error: () => this.showWahllistePopup = true
     });
   }
 
   closeWahllistePopup(): void {
     this.showWahllistePopup = false;
   }
-
 }
