@@ -20,10 +20,8 @@
   overflow: hidden;
 }
 
-/* Background Image */
-.auth-main::before {
-  content: '';
-  position: absolute;
+.auth-background {
+  position: fixed;
   top: 0;
   left: 0;
   width: 100%;
@@ -31,11 +29,33 @@
   background-image: url('../../../../../public/img/background.png');
   background-size: cover;
   background-repeat: no-repeat;
-  background-position: center;
+  background-position: center center;
+  background-attachment: fixed;
   filter: blur(5px);
-  opacity: 1;
   z-index: 0;
-  transform: scale(1.05);
+  pointer-events: none;
+}
+
+.auth-background::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+/* Background Image */
+.auth-main {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 50px 20px;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
 }
 
 .auth-content {
@@ -80,12 +100,15 @@
 /* Vertical Strips/Cards Section */
 .strips-container {
   width: 40%;
+  min-width: 300px;
   display: flex;
   justify-content: space-between;
   gap: 20px;
   overflow: hidden;
   position: relative;
+  z-index: 2;
 }
+
 
 .strip-item {
   display: block;
@@ -180,13 +203,46 @@
     margin: 10px 0 !important;
     height: 400px;
   }
+
+    .strips-container {
+    display: none !important;
+    visibility: hidden;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    margin: 0 !important;
+    padding: 0;
+  }
+  
+  .auth-background {
+    background-attachment: scroll;
+  }
 }
 
 @media (max-width: 768px) {
   .login-form-container,
   .register-form-container { padding: 20px; }
-  .strips-container { display: none; }
+  .strips-container {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    position: absolute !important;
+    left: -9999px !important;
+  }
 }
+
+@media (max-width: 480px) { 
+  .strips-container {
+    display: none !important;
+  }
+}
+
 
 /* Dark Mode für Auth Pages */
 body.dark-mode .auth-page { background-color: #1a1a1a; }
