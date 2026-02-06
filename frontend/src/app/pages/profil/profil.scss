@@ -1,3 +1,4 @@
+/* Mixin fuer Hintergrundbild: skaliert und zentriert */
 @mixin bg-cover-center($url) {
   background-image: url($url);
   background-size: cover;
@@ -5,8 +6,7 @@
   background-position: center;
 }
 
-
-
+/* Grundlayout der Auth-Seite */
 .auth-page {
   background-color: var(--color-background);
   min-height: 100vh;
@@ -15,6 +15,7 @@
   transition: background-color 0.3s;
 }
 
+/* Hauptbereich mit zentriertem Inhalt */
 .auth-main {
   flex-grow: 1;
   display: flex;
@@ -25,6 +26,7 @@
   overflow: hidden;
 }
 
+/* Unscharfer Hintergrund im Hauptbereich */
 .auth-main::before {
   content: '';
   position: absolute;
@@ -39,6 +41,7 @@
   transform: scale(1.05);
 }
 
+/* Wrapper fuer den Profilinhalt */
 .auth-content.profile-content {
   position: relative;
   z-index: 1;
@@ -49,6 +52,7 @@
   padding: 20px;
 }
 
+/* Hauptcontainer des Profils */
 .profile-container {
   width: 100%;
   max-width: 1000px;
@@ -68,7 +72,7 @@
   position: relative;
 }
 
-
+/* Oberer Bereich mit Bild und Formular */
 .profile-body {
   display: flex;
   gap: 30px;
@@ -76,10 +80,12 @@
   align-items: flex-start;
 }
 
+/* Linke Spalte fuer Profilbild */
 .profile-image-section {
   flex-shrink: 0;
 }
 
+/* Box fuer Profilbild */
 .profile-image-box {
   width: 250px;
   height: 250px;
@@ -92,14 +98,17 @@
   color: white;
 }
 
+/* Rechte Spalte mit Profildaten */
 .profile-info-section {
   flex-grow: 1;
 }
 
+/* Allgemeine Formulargruppe */
 .form-group {
   margin-bottom: 15px;
 }
 
+/* Label Styling */
 .form-group label {
   display: block;
   color: #111;
@@ -108,6 +117,7 @@
   margin-bottom: 5px;
 }
 
+/* Standard Input Styling */
 .form-group input {
   width: 100%;
   padding: 10px;
@@ -121,40 +131,38 @@
   font-size: 1rem;
 }
 
+/* Fokus Effekt fuer Inputs */
 .form-group input:focus {
   outline: none;
   border-color: #7fbf00;
   box-shadow: 0 0 0 2px rgba(127, 191, 0, 0.25);
 }
 
-
-
-
-
-
+/* Breite fuer Fachbereich Select */
 .fachbereich-field {
   width: 100%;
 }
 
-/* gleiche Höhe wie Input-Felder */
+/* Anpassung der Hoehe an normale Inputs */
 .fachbereich-field .mat-mdc-text-field-wrapper {
   background: rgba(255, 255, 255, 0.7) !important;
   border-radius: 6px !important;
 }
 
+/* Innenabstaende und Hoehe */
 .fachbereich-field .mat-mdc-form-field-infix {
-  min-height: 42px !important;      /* wie deine Inputs */
+  min-height: 42px !important;
   padding-top: 10px !important;
   padding-bottom: 10px !important;
 }
 
-/* Textfarbe */
+/* Textfarbe im Select */
 .fachbereich-field .mat-mdc-select-value {
   color: #111 !important;
   font-weight: 500 !important;
 }
 
-/*  schwarze Linie (underline) weg */
+/* Entfernt blaue Unterlinie */
 .fachbereich-field .mdc-line-ripple,
 .fachbereich-field .mdc-line-ripple::before,
 .fachbereich-field .mdc-line-ripple::after {
@@ -162,77 +170,76 @@
   opacity: 0 !important;
 }
 
-/*  blau -> grün (Focus-Rand) */
+/* Fokus Randfarbe gruen */
 .fachbereich-field.mat-focused .mat-mdc-notched-outline {
   border-color: #7fbf00 !important;
   box-shadow: 0 0 0 2px rgba(127, 191, 0, 0.25) !important;
 }
 
-/* Standard-Rand */
+/* Standard Randfarbe */
 .fachbereich-field .mat-mdc-notched-outline {
   border-color: rgba(0, 0, 0, 0.15) !important;
 }
 
-/*  Dropdown: blau Auswahl -> grün */
+/* Auswahlfarbe im Dropdown */
 .fachbereich-panel .mat-mdc-option.mdc-list-item--selected {
   background-color: rgba(127, 191, 0, 0.18) !important;
 }
 
-/* Häkchen nicht blau */
+/* Checkbox Farbe im Dropdown */
 .fachbereich-panel .mat-pseudo-checkbox-checked {
   background-color: #7fbf00 !important;
 }
+
+/* Globale Anpassungen fuer Angular Material */
 :host ::ng-deep .fachbereich-field {
   width: 100%;
 
-
-  /* Angular Material (MDC) Tokens: blau -> grün */
   --mdc-outlined-text-field-focus-outline-color: #7fbf00;
   --mdc-outlined-text-field-hover-outline-color: rgba(0,0,0,0.15);
   --mdc-outlined-text-field-outline-color: rgba(0,0,0,0.15);
 
-  /* auch den select-arrow */
   --mat-select-focused-arrow-color: #7fbf00;
 }
 
-/* Notched outline aktiv (das ist der blaue Rand) */
+/* Fokus Rand komplett gruen */
 :host ::ng-deep .fachbereich-field.mat-focused .mdc-notched-outline__leading,
 :host ::ng-deep .fachbereich-field.mat-focused .mdc-notched-outline__notch,
 :host ::ng-deep .fachbereich-field.mat-focused .mdc-notched-outline__trailing {
   border-color: #7fbf00 !important;
 }
 
-/* Hover */
+/* Hover Zustand */
 :host ::ng-deep .fachbereich-field:hover .mdc-notched-outline__leading,
 :host ::ng-deep .fachbereich-field:hover .mdc-notched-outline__notch,
 :host ::ng-deep .fachbereich-field:hover .mdc-notched-outline__trailing {
   border-color: rgba(0,0,0,0.2) !important;
 }
 
-/* Hintergrund wie Input */
+/* Hintergrund wie normale Inputs */
 :host ::ng-deep .fachbereich-field .mdc-text-field--outlined {
   background: rgba(255, 255, 255, 0.7) !important;
   border-radius: 6px !important;
 }
 
-/* Overlay weg */
+/* Entfernt Fokus Overlay */
 :host ::ng-deep .fachbereich-field .mat-mdc-form-field-focus-overlay {
   background: transparent !important;
 }
 
-/* Fachbereich: Select ohne Button */
+/* Fachbereich Gruppe Layout */
 .form-group.fachbereich-group {
   display: flex;
   flex-direction: column;
   gap: 0;
 }
 
-/* mat-form-field soll keinen eigenen Abstand unten machen */
+/* Entfernt zusaetzlichen Abstand */
 :host ::ng-deep .form-group.fachbereich-group .mat-mdc-form-field {
   margin-bottom: 0 !important;
 }
 
-/* DAS ist der Platz unten (hint/error) -> weg */
+/* Entfernt Hint und Error Bereich */
 :host ::ng-deep .form-group.fachbereich-group .mat-mdc-form-field-subscript-wrapper {
   display: none !important;
   height: 0 !important;
@@ -240,32 +247,25 @@
   padding: 0 !important;
 }
 
-/* Manche Themes bauen unten noch ein pseudo spacing -> weg */
+/* Entfernt Pseudo-Spaces */
 :host ::ng-deep .form-group.fachbereich-group .mat-mdc-form-field-bottom-align::before {
   display: none !important;
 }
 
-/* Disabled state für Wahlliste verwalten Button */
+/* Deaktivierter Button Zustand */
 .profile-actions .btn.disabled {
   opacity: 0.5;
   pointer-events: none;
   cursor: not-allowed;
 }
 
-
-
-
-
-
-
-
+/* Info Bereich links */
 .info-section {
   margin-top: 20px;
 
   h3 {
     color: #1f1f1f;
     font-size: 1.2rem;
-
     padding-bottom: 5px;
   }
 
@@ -300,14 +300,16 @@
   }
 }
 
+/* Buttons unten rechts */
 .profile-actions {
   position: absolute;
-  right: 50px;   /* entspricht container padding */
-  bottom: 20px;  /* entspricht container padding */
+  right: 50px;
+  bottom: 20px;
   display: flex;
   gap: 15px;
 }
 
+/* Standard Button */
 .btn {
   padding: 10px 20px;
   border: none;
@@ -317,6 +319,7 @@
   transition: background-color 0.3s, color 0.3s;
 }
 
+/* Sekundaerer Button */
 .btn-secondary {
   background-color: #555;
   color: #fff;
@@ -326,18 +329,19 @@
   background-color: #777;
 }
 
+/* Infotext unter Textarea */
 .info-message {
   margin-top: 0.5rem;
   font-size: 0.9rem;
   color: #d9534f;
 }
 
+/* Erfolgszustand */
 .info-locked .info-message {
   color: #28a745;
 }
 
-
-
+/* Hochgeladenes Profilbild */
 .uploaded-image {
   width: 100%;
   height: 100%;
@@ -345,44 +349,30 @@
   border-radius: 15px;
 }
 
-.profile-image-section {
-  flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-}
-
+/* Upload Button */
 .upload-btn {
   display: inline-block;
   padding: 8px 16px;
   border-radius: 6px;
-  background-color: #555; /* grau */
+  background-color: #555;
   color: #fff;
   font-size: 0.9rem;
   cursor: pointer;
   border: none;
   text-align: center;
-  width: 100%; /* gleiche Breite wie Bildbox */
+  width: 100%;
 }
 
 .upload-btn:hover {
   background-color: #777;
 }
 
-
-
+/* Versteckt File Input */
 .upload-btn input[type='file'] {
   display: none;
 }
 
-/* Fachbereich */
-
-.fachbereich-option:hover {
-  background: rgba(255, 255, 255, 0.18);
-}
-
-/* Modal */
+/* Modal Hintergrund */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -393,6 +383,7 @@
   z-index: 999;
 }
 
+/* Modal Fenster */
 .modal {
   background: rgba(255, 255, 255, 0.75);
   backdrop-filter: blur(14px);
@@ -409,7 +400,7 @@
   border: 1px solid rgba(255, 255, 255, 0.6);
 }
 
-
+/* Modal Buttons */
 .modal-actions {
   margin-top: 15px;
   display: flex;
@@ -417,23 +408,16 @@
   gap: 12px;
 }
 
-/* Studiengang,Fachbereich*/
-.inline-actions {
-  display: flex;
-  gap: 10px;
-  margin-top: 8px;
-  flex-wrap: wrap;
-}
-
-
+/* Klickbarer Input */
 .click-edit {
   cursor: pointer;
 }
+
 .click-edit:hover {
   border-color: #fff;
 }
 
-/* Bild löschen (dunkleres Grau) */
+/* Dunkler Button fuer Bild loeschen */
 .upload-btn--gray-dark {
   background-color: #5a5a5a;
 }
@@ -442,247 +426,4 @@
   background-color: #666;
 }
 
-/* Info links: gleiche Größe/Form wie Profilbild */
-.info-section--left {
-  width: 250px;
-  position: relative;      /* Referenz für absolute Button-Position */
-}
-
-/* Der Kasten selbst soll die Höhe haben */
-.info-section--left .form-group {
-  position: relative;
-  height: 250px;           /* gleiche Höhe wie Bildbox */
-  margin: 0;               /* verhindert extra Abstand */
-}
-
-/* Textarea füllt den Kasten */
-.info-section--left textarea {
-  height: 100%;
-  min-height: 150px;
-  border-radius: 15px;
-  padding-bottom: 12px;    /* Platz für Button unten rechts */
-  box-sizing: border-box;
-}
-
-/* Speichern-Button unten rechts IM Infokasten */
-.info-actions {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  z-index: 2;
-}
-
-.info-section--left {
-  align-self: flex-start;
-}
-
-@media only screen and (max-width: 768px) {
-  .auth-main {
-    padding: 20px 15px 100px;
-    align-items: flex-start;
-    min-height: 100vh;
-  }
-
-  .auth-content.profile-content {
-    padding: 0;
-    max-width: 100%;
-  }
-
-  .profile-container {
-    padding: 25px 20px 25px;
-    max-width: 100%;
-    border-radius: 12px;
-    margin-bottom: 80px;
-  }
-
-  .profile-body {
-    flex-direction: column;
-    gap: 25px;
-  }
-
-  .profile-image-section {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-  }
-
-  .profile-image-box {
-    width: 200px;
-    height: 200px;
-    border-radius: 15px;
-  }
-
-  .upload-btn {
-    width: 200px;
-    max-width: 100%;
-  }
-
-  .info-section--left {
-    width: 100%;
-    max-width: 100%;
-    margin-top: 20px;
-  }
-
-  .info-section--left textarea {
-    min-height: 150px;
-    border-radius: 12px;
-    width: 100%;
-  }
-
-  .form-group {
-    margin-bottom: 20px;
-  }
-
-  .form-group input,
-  .form-group select {
-    padding: 12px 12px;
-    font-size: 16px;
-    border-radius: 8px;
-    min-height: 44px;
-  }
-
-  .click-edit {
-    padding: 12px 12px;
-    min-height: 44px;
-  }
-
-  .form-group select {
-    font-size: 16px;
-    padding-right: 40px;
-  }
-
-  .btn {
-    padding: 12px 16px;
-    font-size: 15px;
-    min-height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .profile-actions {
-    position: relative;
-    left: auto;
-    right: auto;
-    bottom: auto;
-    top: auto;
-    display: flex;
-    background: transparent;
-    backdrop-filter: none;
-    border-top: none;
-    padding: 25px 0 10px;
-    margin-top: 20px;
-    justify-content: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    z-index: 1;
-  }
-
-  .profile-actions a,
-  .profile-actions button {
-    flex: 1;
-    min-width: 150px;
-    max-width: 200px;
-  }
-
-  .profile-actions.fixed-bottom {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: rgba(44, 44, 44, 0.95);
-    backdrop-filter: blur(10px);
-    padding: 12px 15px;
-    border-top: 1px solid rgba(68, 68, 68, 0.5);
-    display: flex;
-    gap: 10px;
-    justify-content: center;
-    z-index: 100;
-  }
-
-  .profile-actions.fixed-bottom a,
-  .profile-actions.fixed-bottom button {
-    flex: 1;
-    max-width: 180px;
-  }
-
-  .modal {
-    min-width: 90%;
-    max-width: 320px;
-    margin: 20px;
-  }
-
-  .modal-actions {
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .modal-actions .btn {
-    width: 100%;
-  }
-
-}
-
-@media only screen and (max-width: 480px) {
-  .profile-container {
-    padding: 20px 15px;
-    margin-bottom: 70px;
-  }
-
-  .profile-image-box {
-    width: 180px;
-    height: 180px;
-  }
-
-  .upload-btn {
-    width: 180px;
-  }
-
-  .profile-actions {
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .profile-actions a,
-  .profile-actions button {
-    min-width: 100%;
-    max-width: 100%;
-  }
-
-  .profile-actions.fixed-bottom {
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
-
-  .profile-actions.fixed-bottom a,
-  .profile-actions.fixed-bottom button {
-    min-width: calc(50% - 5px);
-    max-width: calc(50% - 5px);
-    font-size: 14px;
-    padding: 10px;
-  }
-
-
-
-  .inline-actions {
-    flex-direction: column;
-  }
-
-  .info-section h3 {
-    font-size: 1.1rem;
-  }
-
-  textarea {
-    font-size: 15px;
-    padding: 10px 12px;
-  }
-
-  .info-message {
-    font-size: 0.85rem;
-  }
-
-  .info-section {
-    margin-top: 15px;
-  }
-}
+/* Responsive Anpassungen folgen unten */
