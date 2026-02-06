@@ -161,8 +161,10 @@
 .modal-actions {
   display: flex;
   justify-content: flex-end;
+  gap: 12px;        /* Abstand zwischen Buttons */
   margin-top: 1.8rem;
 }
+
 
 .btn[disabled] {
   opacity: 0.55;

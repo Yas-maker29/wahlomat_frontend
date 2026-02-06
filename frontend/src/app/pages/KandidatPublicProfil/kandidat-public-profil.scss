@@ -41,7 +41,7 @@
   padding: 50px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
   background: rgba(255, 255, 255, 0.55);
   backdrop-filter: blur(15px);
   -webkit-backdrop-filter: blur(15px);
@@ -49,7 +49,7 @@
   box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
   border-radius: 15px;
   position: relative;
-  padding-bottom: 0px;
+  padding-bottom: 50px;
 }
 
 .profile-body {
@@ -145,7 +145,8 @@
 }
 
 .profile-actions {
-  margin-top: 24px;
+  margin-top: 0 !important;
+  transform: translateY(-45px);
   display: flex;
   justify-content: flex-end;
   gap: 15px;
