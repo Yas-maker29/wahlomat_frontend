@@ -1,4 +1,3 @@
-// Hintergrund der gesamten Seite: dunkles Design
 .auth-page {
   background-color: #1e1e1e;
   min-height: 100vh;
@@ -6,7 +5,6 @@
   flex-direction: column;
 }
 
-// Zentrierter Hauptinhalt mit vertikalem Abstand
 .auth-main {
   flex-grow: 1;
   display: flex;
@@ -17,7 +15,6 @@
   overflow: hidden;
 }
 
-// Hintergrundbild mit Unschaerfe-Effekt (Blur)
 .auth-main::before {
   content: '';
   position: absolute;
@@ -35,7 +32,6 @@
   transform: scale(1.05);
 }
 
-// Inhalt des Profils – Ueber dem Hintergrund platziert
 .auth-content.profile-content {
   position: relative;
   z-index: 1;
@@ -46,7 +42,6 @@
   padding: 20px;
 }
 
-// Weisse, halbtransparente Karte fuer das Profil
 .profile-container {
   width: 100%;
   max-width: 1000px;
@@ -62,14 +57,12 @@
   position: relative;
 }
 
-// Flexibles Layout fuer Profilinhalt: Freitext links, Daten rechts
 .profile-body {
   display: flex;
   gap: 30px;
   align-items: flex-start;
 }
 
-// Fester Bereich fuer den Freitext (linke Spalte)
 .info-section--left {
   width: 250px;
   position: relative;
@@ -81,7 +74,6 @@
   margin: 0;
 }
 
-// Gestaltung des nur-lesbaren Textfelds
 .info-section--left textarea {
   width: 100%;
   height: 100%;
@@ -100,23 +92,18 @@
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
   opacity: 0.65;
   cursor: default;
-
-  // Sicherstellen, dass Text linksbuendig und blockartig angezeigt wird
   display: block !important;
   text-align: left !important;
 }
 
-// Rechter Bereich: strukturierte Profildaten
 .profile-info-section {
   flex-grow: 1;
 }
 
-// Allgemeiner Abstand zwischen Formularfeldern
 .form-group {
   margin-bottom: 15px;
 }
 
-// Beschriftung der Felder
 .form-group label {
   display: block;
   color: #434242;
@@ -124,7 +111,6 @@
   margin-bottom: 5px;
 }
 
-// Anzeige der Profilwerte (nicht editierbar)
 .click-edit {
   color: #434242;
   padding: 10px;
@@ -133,35 +119,33 @@
   cursor: default;
 }
 
-// Admin-Aktionen – unten in der Karte: Zurück links, Löschen rechts
 .profile-actions {
   position: absolute;
   left: 50px;
   right: 50px;
   bottom: 20px;
-
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 15px;
+  flex-wrap: nowrap;
 }
 
 .profile-container {
-  padding-bottom: 110px; // Platz für Button-Leiste unten
+  padding-bottom: 110px;
 }
 
-/* Zurück-Button – kräftiges HTW-Grün */
 .btn-back {
-  background: #6dbf2a;              /* sattes HTW-Grün */
+  background: #6dbf2a;
   border: 1px solid #5cab24;
   color: #ffffff;
-
   border-radius: 10px;
   font-weight: 600;
   padding: 10px 20px;
-
   box-shadow: 0 6px 18px rgba(109, 191, 42, 0.45);
   transition: background 0.15s ease, transform 0.12s ease, box-shadow 0.12s ease;
+  white-space: nowrap;
+  min-width: max-content;
 }
 
 .btn-back:hover {
@@ -175,26 +159,22 @@
   box-shadow: 0 4px 10px rgba(109, 191, 42, 0.4);
 }
 
-
-
-
-// Rechte Gruppe (Freitext/Kandidat löschen)
 .profile-actions .actions-right {
   display: flex;
   gap: 15px;
+  flex-wrap: nowrap;
 }
 
-
-// Grundstil fuer Schaltflaechen
 .btn {
   padding: 10px 20px;
   border: none;
   border-radius: 5px;
   cursor: pointer;
   font-size: 1rem;
+  white-space: nowrap;
+  min-width: max-content;
 }
 
-// Sekundaere Schaltflaeche (Freitext loeschen)
 .btn-secondary {
   background-color: #555;
   color: #fff;
@@ -204,7 +184,6 @@
   background-color: #777;
 }
 
-// Gefahren-Schaltflaeche (Kandidat loeschen)
 .btn-danger {
   background-color: #dc3545;
   color: white;
@@ -214,7 +193,6 @@
   background-color: #c82333;
 }
 
-// Lade- und Fehlerzustaende zentriert darstellen
 .loading-state,
 .error-state {
   text-align: center;
@@ -223,14 +201,10 @@
   font-style: italic;
 }
 
-
 .error-state {
   color: #ff6b6b;
 }
 
-/* ===== MODAL-FENSTER FUER BESTAETIGUNG ===== */
-
-// Halbtransparenter Hintergrund hinter dem Modal
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -241,7 +215,6 @@
   z-index: 9999;
 }
 
-// Weisse, abgerundete Modal-Box im Vordergrund
 .modal {
   width: min(520px, 92vw);
   background: rgba(235, 235, 235, 0.80);
@@ -255,7 +228,6 @@
   position: relative;
 }
 
-// Titel im Modal
 .modal-title {
   font-weight: 700;
   font-size: 1.1rem;
@@ -264,7 +236,6 @@
   color: #2b2b2b;
 }
 
-// Beschreibungstext im Modal
 .modal-text {
   text-align: center;
   color: #2b2b2b;
@@ -272,7 +243,6 @@
   margin-bottom: 16px;
 }
 
-// Schaltflaechen im Modal
 .modal-actions {
   display: flex;
   gap: 12px;
@@ -288,20 +258,15 @@
   min-width: 140px;
 }
 
-/* Abbrechen-Schaltfläche – clean, ohne Rand */
 .modal-btn.cancel {
   background: rgba(67, 66, 66, 0.62);
   color: #f0f0f0;
-
-
 }
-
 
 .modal-btn.cancel:hover {
   background: rgba(67, 66, 66, 0.46);
 }
 
-// Bestaetigen-Schaltflaeche (HTW-Gruen)
 .modal-btn.confirm {
   background: #6dbf2a;
   color: white;
@@ -311,7 +276,6 @@
   background: #5cab24;
 }
 
-/* ===== ANPASSUNG FUER MOBILE GERAETE ===== */
 @media only screen and (max-width: 768px) {
   .profile-body {
     flex-direction: column;
@@ -330,14 +294,59 @@
 
   .profile-container {
     padding: 25px 20px;
+    padding-bottom: 90px; 
   }
 
-  // Aktionen unterhalb des Inhalts auf Mobilgeraeten
   .profile-actions {
-    position: relative;
-    right: auto;
-    bottom: auto;
-    margin-top: 20px;
-    justify-content: center;
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    bottom: 15px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  
+  .profile-actions .actions-right {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .btn-back,
+  .btn-secondary,
+  .btn-danger {
+    width: 100%;
+    text-align: center;
+    padding: 12px 15px; 
+  }
+  
+  .btn {
+    width: 100%;
+  }
+}
+
+@media only screen and (max-width: 480px) {
+  .profile-actions {
+    left: 15px;
+    right: 15px;
+    bottom: 10px;
+  }
+  
+  .btn {
+    font-size: 0.95rem;
+    padding: 11px 15px;
+  }
+}
+
+
+@media only screen and (min-width: 769px) and (max-width: 1024px) {
+  .profile-actions {
+    left: 40px;
+    right: 40px;
+  }
+  
+  .btn {
+    padding: 10px 18px;
+    font-size: 0.95rem;
   }
 }
