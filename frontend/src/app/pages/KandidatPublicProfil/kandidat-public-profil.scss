@@ -49,7 +49,7 @@
   box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
   border-radius: 15px;
   position: relative;
-  padding-bottom: 50px;
+  padding-bottom: 80px;
 }
 
 .profile-body {
@@ -63,11 +63,12 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 20px;
+  width: 250px;
 }
 
 .profile-image-box {
-  width: 250px;
+  width: 100%;
   height: 250px;
   border-radius: 15px;
   background: rgba(255, 255, 255, 0.15);
@@ -76,6 +77,7 @@
   justify-content: center;
   font-weight: bold;
   color: white;
+  overflow: hidden;
 }
 
 .uploaded-image {
@@ -87,39 +89,43 @@
 
 .profile-info-section {
   flex-grow: 1;
+  min-width: 0; /* Prevents flex item from overflowing */
 }
 
 .form-group {
-  margin-bottom: 15px;
+  margin-bottom: 20px;
 }
 
 .form-group label {
   display: block;
   color: #434242;
   font-size: 0.9rem;
-  margin-bottom: 5px;
+  margin-bottom: 8px;
+  font-weight: 500;
 }
 
 .form-group input {
   width: 100%;
-  padding: 10px;
-  border: 1px solid #ffffff;
-  border-radius: 5px;
+  padding: 12px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
   background-color: rgba(255, 255, 255, 0.65);
   color: #434242;
   font-size: 1rem;
+  box-sizing: border-box;
 }
 
 .info-section--left {
-  width: 250px;
-  align-self: flex-start;
+  width: 100%;
+  align-self: stretch;
 }
 
 .info-section--left h3 {
   color: #434242;
   font-size: 1.2rem;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
   padding-bottom: 5px;
+  border-bottom: 1px solid rgba(68, 68, 68, 0.1);
 }
 
 .info-section--left .form-group {
@@ -130,80 +136,263 @@
 .info-section--left textarea {
   width: 100%;
   height: 100%;
-  padding: 12px 14px;
-  border-radius: 15px;
-  border: none;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
   outline: none;
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.15);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   color: #434242;
   font-size: 1rem;
-  line-height: 1.4;
+  line-height: 1.5;
   resize: none;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  box-sizing: border-box;
 }
 
 .profile-actions {
-  margin-top: 0 !important;
-  transform: translateY(-45px);
+  margin-top: 30px;
   display: flex;
   justify-content: flex-end;
   gap: 15px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(68, 68, 68, 0.1);
 }
 
 .btn {
-  padding: 10px 20px;
+  padding: 12px 25px;
   border: none;
-  border-radius: 5px;
+  border-radius: 8px;
   cursor: pointer;
   font-size: 1rem;
-  transition: background-color 0.3s, color 0.3s;
+  font-weight: 500;
+  transition: all 0.3s ease;
   text-decoration: none;
+  display: inline-block;
+  text-align: center;
 }
 
 .btn-primary {
   background-color: #6fbf00;
-  color: rgba(255, 255, 255, 0.83);
+  color: rgba(255, 255, 255, 0.95);
 }
 
 .btn-primary:hover {
   background-color: #7ed600;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(111, 191, 0, 0.3);
 }
 
-@media only screen and (max-width: 768px) {
-  .auth-main {
-    padding: 20px 15px;
-    align-items: flex-start;
-    padding-bottom: 100px;
+/* Tablet Landscape */
+@media only screen and (max-width: 1024px) {
+  .auth-content.profile-content {
+    padding: 15px;
   }
-
+  
   .profile-container {
-    padding: 25px 20px;
-    padding-bottom: 25px;
-    margin-bottom: 80px;
+    padding: 40px 35px;
+    max-width: 95%;
   }
-
+  
   .profile-body {
-    flex-direction: column;
     gap: 25px;
   }
+}
 
+/* Tablet Portrait */
+@media only screen and (max-width: 900px) {
+  .auth-main {
+    padding: 30px 15px;
+  }
+  
+  .profile-container {
+    padding: 35px 30px;
+  }
+  
+  .profile-body {
+    flex-direction: column;
+    gap: 30px;
+  }
+  
+  .profile-image-section {
+    width: 100%;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 30px;
+  }
+  
   .profile-image-box {
     width: 200px;
     height: 200px;
+    flex-shrink: 0;
   }
-
+  
   .info-section--left {
-    width: 100%;
-    max-width: 100%;
+    flex-grow: 1;
   }
-
+  
   .info-section--left .form-group {
     height: 200px;
   }
+}
 
+/* Mobile */
+@media only screen and (max-width: 768px) {
+  .auth-main {
+    padding: 20px 12px;
+    align-items: flex-start;
+    min-height: calc(100vh - 40px);
+  }
+  
+  .auth-content.profile-content {
+    padding: 10px;
+  }
+  
+  .profile-container {
+    padding: 25px 20px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+  }
+  
+  .profile-body {
+    gap: 25px;
+  }
+  
+  .profile-image-section {
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .profile-image-box {
+    width: 180px;
+    height: 180px;
+    align-self: center;
+  }
+  
+  .info-section--left {
+    width: 100%;
+  }
+  
+  .info-section--left .form-group {
+    height: 180px;
+  }
+  
+  .info-section--left h3 {
+    text-align: center;
+  }
+  
+  .form-group {
+    margin-bottom: 15px;
+  }
+  
+  .form-group input {
+    padding: 10px 12px;
+    font-size: 0.95rem;
+  }
+  
   .profile-actions {
     justify-content: center;
+    margin-top: 25px;
+    padding-top: 20px;
+  }
+  
+  .btn {
+    width: 100%;
+    padding: 12px 20px;
+    font-size: 0.95rem;
+  }
+}
+
+/* Small Mobile */
+@media only screen and (max-width: 480px) {
+  .auth-main {
+    padding: 15px 10px;
+  }
+  
+  .auth-main::before {
+    top: -20px;
+    left: -20px;
+    right: -20px;
+    bottom: -20px;
+  }
+  
+  .profile-container {
+    padding: 20px 15px;
+    border-radius: 10px;
+  }
+  
+  .profile-image-box {
+    width: 150px;
+    height: 150px;
+  }
+  
+  .info-section--left .form-group {
+    height: 160px;
+  }
+  
+  .info-section--left textarea {
+    padding: 12px;
+    font-size: 0.95rem;
+  }
+  
+  .profile-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .btn {
+    padding: 12px 15px;
+  }
+  
+  .form-group label {
+    font-size: 0.85rem;
+  }
+  
+  .form-group input {
+    font-size: 0.9rem;
+  }
+}
+
+/* Very Small Mobile */
+@media only screen and (max-width: 360px) {
+  .profile-container {
+    padding: 15px 12px;
+  }
+  
+  .profile-image-box {
+    width: 130px;
+    height: 130px;
+  }
+  
+  .info-section--left .form-group {
+    height: 140px;
+  }
+  
+  .btn {
+    padding: 10px 12px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Height adjustments for landscape mobile */
+@media only screen and (max-height: 600px) and (orientation: landscape) {
+  .auth-main {
+    padding: 15px;
+    align-items: flex-start;
+  }
+  
+  .profile-container {
+    padding: 20px;
+    margin-top: 20px;
+  }
+  
+  .profile-image-box {
+    width: 120px;
+    height: 120px;
+  }
+  
+  .info-section--left .form-group {
+    height: 140px;
   }
 }
