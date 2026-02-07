@@ -1,93 +1,177 @@
-# WAHLOMAT_FRONTEND
+# HTWAHL-O-MAT – FRONTEND
+
+## Überblick
+Dieses Repository enthält das Frontend des HTWahl-O-Mat-Projekts.
+
+Das Frontend stellt die Benutzeroberfläche der Anwendung bereit und
+kommuniziert über REST-Schnittstellen mit dem Backend. Es ist für die
+Darstellung der Inhalte sowie die Benutzerinteraktion zuständig.
+
+Die Anwendung basiert auf **Angular** und dient als Präsentationsschicht
+der Gesamtanwendung.
+
+---
+
+## Projektkontext
+Dieses Backend ist Teil eines universitären Softwareprojekts mit folgendem Rahmen:
+
+- **Modul:** Softwareentwicklungsprojekt
+- **Hochschule:** HTW Berlin
+- **Semester:** 3
+- **Projektform:** Gruppenprojekt (8 Personen)
+
+Ziel des Projekts ist die konzeptionelle und praktische Umsetzung einer
+mehrschichtigen Softwarearchitektur unter Anwendung moderner
+Softwareentwicklungs- und Versionsverwaltungspraktiken.
+
+---
+
+## Tech Stack
+
+| Technologie | Version | Beschreibung |
+|-------------|---------|--------------|
+| **Angular** | 20.3.0 | Frontend-Framework |
+| **Angular CLI** | 20.3.5 | Entwicklungstool |
+| **Angular Material** | 20.2.12 | UI-Komponenten |
+| **Angular CDK** | 20.2.12 | Component Dev Kit |
+| **TypeScript** | 5.9.2 | Programmiersprache |
+| **RxJS** | 7.8.0 | Reaktive Programmierung |
+| **Zone.js** | 0.15.0 | Change Detection |
+| **Prettier** | - | Code-Formatierung |
 
 
+---
 
-## Getting started
+## Build & Projektinfrastruktur
+- **Node.js** – Laufzeitumgebung für das Frontend
+- **npm** – Paketmanager und Script-Ausführung
+- **Angular CLI** – Entwicklung, Build und Testausführung
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+---
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+## Voraussetzungen
 
-## Add your files
+Bevor du mit der Installation und Ausführung des Frontends beginnst,
+stelle sicher, dass die folgenden Komponenten auf deinem System
+installiert sind:
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+**Node.js**  
+- Aktuelle LTS-Version empfohlen
+- Wird für Entwicklung und Build benötigt
 
+**npm**  
+- Wird mit Node.js installiert
+- Dient zur Verwaltung der Abhängigkeiten
+
+**IDE**  
+Eine Entwicklungsumgebung wie Visual Studio Code oder IntelliJ IDEA wird empfohlen,
+um das Projekt komfortabel bearbeiten zu können.
+
+---
+
+## Installation & Start
+
+### 1. Repository klonen
+**HTTPS:**
+   ```bash
+      git clone https://gitlab.rz.htw-berlin.de/Beheshta.Rahsepar/wahlomat_frontend.git
+   ```
+### 2. In das Frontend-Verzeichnis wechseln:
+   ```bash
+      cd frontend
+   ```
+### 3. Abhängigkeiten installieren:
+   ```bash
+      npm install
+   ```
+### 4. Entwicklungsserver starten:
+  ```bash
+     npm start
+   ```
+oder alternativ:
+ ```bash
+    ng serve
+   ```
+Die Anwendung ist anschließend unter folgender Adresse erreichbar:  
+**[http://localhost:4200](http://localhost:4200)**
+
+---
+
+## Build
+Erstellen eines Produktions-Builds:
+```bash
+   npm run build
 ```
-cd existing_repo
-git remote add origin https://gitlab.rz.htw-berlin.de/Beheshta.Rahsepar/wahlomat_frontend.git
-git branch -M main
-git push -uf origin main
+Die Build-Artefakte werden im Verzeichnis `dist/` abgelegt.
+
+---
+
+## Tests
+```bash
+   npm test
+```
+Die Tests werden mit Karma und Jasmine ausgeführt.
+
+---
+
+## Projektstruktur
+```text
+frontend/
+├── src
+│   ├── app
+│   │   ├── guards           # Route Guards (z. B. Zugriffsbeschränkungen)
+│   │   ├── pages            # Seiten-/View-Komponenten
+│   │   ├── services         # Services für API-Kommunikation & Logik
+│   │   ├── shared           # Wiederverwendbare Komponenten & Hilfen
+│   │   ├── app.config.ts    # Zentrale App-Konfiguration
+│   │   ├── app.routes.ts    # Routing-Konfiguration
+│   │   ├── app.ts           # Root-Komponente
+│   │   ├── app.html         # Root-Template
+│   │   ├── app.scss         # Globale Styles der App
+│   │   └── app.spec.ts      # Tests der Root-Komponente
+│   ├── index.html           # Einstiegspunkt der Anwendung
+│   ├── main.ts              # Bootstrap der Angular-App
+│   └── styles.scss          # Globale Styles
+├── public                   # Statische Assets
+├── angular.json             # Angular Projektkonfiguration
+├── package.json             # Abhängigkeiten & Skripte
+├── package-lock.json
+└── README.md
 ```
 
-## Integrate with your tools
+---
 
-- [ ] [Set up project integrations](https://gitlab.rz.htw-berlin.de/Beheshta.Rahsepar/wahlomat_frontend/-/settings/integrations)
+## Hinweise zur Weiterentwicklung
 
-## Collaborate with your team
+- **Neue Komponenten, Services und Module** sollten über die Angular CLI erzeugt werden
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+- **Die UI-Implementierung** erfolgt konsistent mit **Angular Material**
 
-## Test and Deploy
+- **Die Kommunikation mit dem Backend** erfolgt ausschließlich über definierte **REST-Schnittstellen**
 
-Use the built-in continuous integration in GitLab.
+---
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+## Zusammenarbeit & Versionsverwaltung
 
-***
+Die Entwicklung erfolgt teamorientiert mit Git und einer klaren
+Versionsverwaltungsstrategie:
 
-# Editing this README
+- **Branch-Strategie:**  
+  Entwicklung in Feature-Branches, die per Merge Request in den `main`-Branch
+  integriert werden
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+- **Commits:**  
+  Kurze, prägnante und beschreibende Commit-Messages zur besseren Nachvollziehbarkeit
 
-## Suggestions for a good README
+---
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+## Team
 
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+- Beheshta Rahsepar – Product Owner, Developer
+- Dana Klesly – SCRUM-Master, Developer
+- Erdelina Zenuni – Developer
+- Josephine Jorzig – Developer
+- Sára Ahmad – Developer
+- Yasmine Bergaoui – Developer
+- Silan Bulut – Developer
+- Jubayda Ali – Developer
