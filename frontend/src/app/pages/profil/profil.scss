@@ -320,10 +320,13 @@
 
 /* Deaktivierter Button Zustand */
 .profile-actions .btn.disabled {
-  opacity: 0.5;
-  pointer-events: none;
+  opacity: 1;
+  background-color: #7fbf00;
   cursor: not-allowed;
+
 }
+
+
 
 /* Info Bereich links */
 .info-section {
@@ -385,9 +388,11 @@
   margin-top: 30px;
   display: flex;
   gap: 15px;
-  justify-content: center;
+  justify-content: flex-end;
   flex-wrap: wrap;
+  padding-right: 40px;
 }
+
 
 /* Standard Button */
 .btn {
@@ -491,6 +496,19 @@
   gap: 12px;
   flex-wrap: wrap;
 }
+.modal-actions .btn {
+  margin-top: 0 !important;
+  flex: 0 0 180px;
+  width: 180px;
+  min-width: 180px;
+
+  padding: 12px 0;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+
+
 
 /* Klickbarer Input */
 .click-edit {
@@ -566,8 +584,11 @@
   .profile-actions {
     flex-direction: column;
     align-items: stretch;
-    gap: 12px;
+    justify-content: center;
+    padding-right: 0;
   }
+
+
 
   .btn {
     min-width: auto;
