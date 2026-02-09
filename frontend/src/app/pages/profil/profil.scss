@@ -320,10 +320,13 @@
 
 /* Deaktivierter Button Zustand */
 .profile-actions .btn.disabled {
-  opacity: 0.5;
-  pointer-events: none;
+  opacity: 1;
+  background-color: #7fbf00;
   cursor: not-allowed;
+
 }
+
+
 
 /* Info Bereich links */
 .info-section {
