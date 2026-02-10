@@ -146,6 +146,9 @@
   transition: background 0.15s ease, transform 0.12s ease, box-shadow 0.12s ease;
   white-space: nowrap;
   min-width: max-content;
+  text-decoration: none;
+
+
 }
 
 .btn-back:hover {
@@ -294,7 +297,7 @@
 
   .profile-container {
     padding: 25px 20px;
-    padding-bottom: 90px; 
+    padding-bottom: 90px;
   }
 
   .profile-actions {
@@ -306,20 +309,20 @@
     align-items: stretch;
     gap: 10px;
   }
-  
+
   .profile-actions .actions-right {
     flex-direction: column;
     gap: 10px;
   }
-  
+
   .btn-back,
   .btn-secondary,
   .btn-danger {
     width: 100%;
     text-align: center;
-    padding: 12px 15px; 
+    padding: 12px 15px;
   }
-  
+
   .btn {
     width: 100%;
   }
@@ -331,7 +334,7 @@
     right: 15px;
     bottom: 10px;
   }
-  
+
   .btn {
     font-size: 0.95rem;
     padding: 11px 15px;
@@ -344,7 +347,7 @@
     left: 40px;
     right: 40px;
   }
-  
+
   .btn {
     padding: 10px 18px;
     font-size: 0.95rem;
