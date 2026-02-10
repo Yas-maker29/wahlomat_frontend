@@ -224,18 +224,30 @@
 
 /* NUR die Info-Box: grüner Hintergrund wie Header + besser lesbar */
 .modal.info-modal {
-  background: #7fbf00;      /* HTW-Grün (ähnlich wie oben) */
-  border: none;             /* Glas-Rand weg */
-  backdrop-filter: none;    /* Blur aus -> Text wird schärfer */
-  color: #ffffff;           /* weiße Schrift */
+  background: rgba(141, 209, 0, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #ffffff;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+  background: rgba(127, 191, 0, 0.55);
 }
 
-/* Text im Info-Modal wirklich gut lesbar */
-.modal.info-modal h2,
-.modal.info-modal p {
-  color: #ffffff;
-  opacity: 1;               /* Subtitle war vorher leicht transparent */
+
+/* Überschrift: ruhig & modern (nicht plastisch) */
+.modal.info-modal h2 {
+  color: rgba(255, 255, 255, 0.95); /* leicht gebrochenes Weiß */
+  font-weight: 700;                /* nicht zu fett */
+  text-shadow: none;               /* GANZ wichtig */
+  letter-spacing: 0.2px;
 }
+
+/* Fließtext: etwas softer als die Überschrift */
+.modal.info-modal p {
+  color: rgba(255, 255, 255, 0.9);
+  opacity: 1;
+}
+
 
 /* Button im Info-Modal dezenter */
 .modal.info-modal .btn {
