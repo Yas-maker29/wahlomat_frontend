@@ -84,14 +84,15 @@
 
     <!-- Buttons -->
     <div *ngIf="buttonsVisible" class="buttons-container">
+      <button class="btn btn-success reset-button" (click)="abbrechen()">Abbrechen</button>
+
       <button class="btn btn-primary save-button"
               [disabled]="bewertungFinal"
               (click)="speichereBewertung()">
         Bewertung speichern
       </button>
-
-      <button class="btn btn-success reset-button" (click)="abbrechen()">Abbrechen</button>
     </div>
+
 
   </div>
 </main>
