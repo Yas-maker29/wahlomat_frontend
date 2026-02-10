@@ -1,15 +1,17 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Router} from '@angular/router';
 import { AdminKandidatenService, KandidatenProfilDto } from '../../../services/admin-kandidaten.service';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+
 
 @Component({
   selector: 'app-admin-kandidatenprofil',
   templateUrl: './admin-kandidaten-profil.html',
   styleUrls: ['./admin-kandidaten-profil.scss'],
   standalone: true,
-  imports: [CommonModule, FormsModule]
+  imports: [CommonModule, FormsModule, RouterLink]
+
 })
 export class AdminKandidatenProfil implements OnInit {
   // Enthaelt die Profildaten des Kandidaten oder null, falls nicht geladen
