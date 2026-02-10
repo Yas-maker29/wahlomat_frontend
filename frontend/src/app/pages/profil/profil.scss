@@ -372,14 +372,14 @@
 }
 
 /* Aktionen unter Textarea */
+/* Aktionen unter Textarea */
 .info-actions {
-  position: absolute;
-  bottom: 30px;              // exakt gleiche Höhe wie profile-actions
-  left: 13%;
-  transform: translateX(-50%);
-  margin: 0;
-  text-align: center;
+  margin-top: 15px;          // Abstand unter dem Freitext
+  display: flex;
+  justify-content: center;   // Button mittig
+  position: static;          // wichtig: kein absolute mehr
 }
+
 
 
 /* Buttons unten rechts */
