@@ -13,7 +13,7 @@ der Gesamtanwendung.
 ---
 
 ## Projektkontext
-Dieses Backend ist Teil eines universitären Softwareprojekts mit folgendem Rahmen:
+Dieses Frontend ist Teil eines universitären Softwareprojekts mit folgendem Rahmen:
 
 - **Modul:** Softwareentwicklungsprojekt
 - **Hochschule:** HTW Berlin
@@ -172,6 +172,18 @@ Versionsverwaltungsstrategie:
 - Erdelina Zenuni – Developer
 - Josephine Jorzig – Developer
 - Sára Ahmad – Developer
-- Yasmine Bergaoui – Developer
+- **Yasmine (Aya) Bergaoui – Developer**
 - Silan Bulut – Developer
 - Jubayda Ali – Developer
+
+### Mein Anteil (Yasmine Bergaoui)
+
+- **UI-Design und Frontend:** Gestaltung der Benutzeroberfläche und Umsetzung von Seiten in Angular mit Angular Material
+- **Datenbank:** Entwurf und Erstellung von Tabellen in PostgreSQL
+- **Backend:** Implementierung von REST-Endpunkten und Service-Methoden in Spring Boot ([wahlomat_backend](https://github.com/Yas-maker29/wahlomat_backend))
+
+---
+
+## Hinweis
+
+Kopie des Original-Repositorys aus dem GitLab der HTW Berlin, mit Zustimmung des Teams veröffentlicht. Studienprojekt ohne Verbindung zum offiziellen Wahl-O-Mat der Bundeszentrale für politische Bildung.
